@@ -16,6 +16,10 @@ Assets/
       LevelBuilding/
         Definitions/           # Definicje podłóg, wyposażenia i ścian
         Prefabs/               # Pełne powierzchnie pól i modele zastępcze
+      Restaurant/
+        Definitions/           # Surowe mięso, katalog i wyposażenie interaktywne
+        Prefabs/               # Lodówka, blat, wygląd mięsa i gracz prototypu online
+        Materials/
       Prefabs/
         Characters/            # Player
         Cameras/               # Kamera rozgrywki
@@ -61,6 +65,7 @@ Assets/
       Economy/
       LevelBuilding/           # Konfiguracja siatki i narzędzia Editor
       Camera/                  # Kamera restauracji niezależna od ruchu i Netcode
+      Restaurant/              # Items, Carrying, Stations, Interaction, Presentation, Networking, Editor, Tests
       Editor/ProjectStructure/ # Wspólne ścieżki, organizator i walidator
       Documentation/
   ThirdParty/                  # Dodatki od zewnętrznych autorów

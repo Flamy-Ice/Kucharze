@@ -1,0 +1,60 @@
+#if KUCHARZE_ONLINE
+using Unity.Netcode;
+using UnityEngine;
+
+namespace ModularMovement
+{
+    // Accepts owner interaction requests; only the server may change food ownership.
+    [DisallowMultipleComponent, RequireComponent(typeof(NetworkObject), typeof(RestaurantCarrier), typeof(RestaurantInteractionController))]
+    public sealed class RestaurantPlayerInteractionNetwork : NetworkBehaviour, IRestaurantInteractionRequester
+    {
+        private readonly NetworkVariable<RestaurantItemNetworkState> held = new NetworkVariable<RestaurantItemNetworkState>();
+        private RestaurantCarrier carrier;
+        private uint nextSequence;
+        private uint lastSequence;
+        private float nextAcceptedTime;
+        public bool CanRequest => IsSpawned && IsOwner;
+        private void Awake()
+        {
+            carrier = GetComponent<RestaurantCarrier>();
+            carrier.SetAuthority(false);
+            GetComponent<RestaurantInteractionController>().SetRequester(this);
+        }
+        public override void OnNetworkSpawn()
+        {
+            carrier.SetAuthority(IsServer);
+            if (IsServer) { carrier.ApplyReplica(default); carrier.ItemChanged += Publish; Publish(); }
+            else { held.OnValueChanged += Changed; Changed(default, held.Value); }
+        }
+        private void Publish() => held.Value = new RestaurantItemNetworkState(carrier.Item);
+        private void Changed(RestaurantItemNetworkState previous, RestaurantItemNetworkState current) => carrier.ApplyReplica(current.Resolve(carrier.Catalog));
+        public void RequestInteraction(RestaurantStation station)
+        {
+            if (!CanRequest || station == null) return;
+            var adapter = station.GetComponent<RestaurantStationNetwork>();
+            if (adapter == null || !adapter.IsSpawned) return;
+            InteractRpc(adapter.NetworkObjectId, station.Revision, carrier.Item.IsEmpty ? 0 : carrier.Item.Identifier, ++nextSequence);
+        }
+        [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Owner)]
+        private void InteractRpc(ulong stationIdentifier, uint expectedRevision, ulong expectedHeldIdentifier, uint sequence, RpcParams rpcParams = default)
+        {
+            if (!IsServer || rpcParams.Receive.SenderClientId != OwnerClientId || sequence <= lastSequence) return;
+            lastSequence = sequence;
+            if ((carrier.Item.IsEmpty ? 0 : carrier.Item.Identifier) != expectedHeldIdentifier) return;
+            if (Time.unscaledTime < nextAcceptedTime || !NetworkManager.SpawnManager.SpawnedObjects.TryGetValue(stationIdentifier, out NetworkObject target)) return;
+            RestaurantStation station = target.GetComponent<RestaurantStation>();
+            if (station == null || target.GetComponent<RestaurantStationNetwork>() == null
+                || station.Kind == RestaurantStationKind.Counter && expectedRevision != station.Revision) return;
+            nextAcceptedTime = Time.unscaledTime + 0.12f;
+            RestaurantInteractionRules.TryInteract(carrier, station);
+        }
+        public override void OnNetworkDespawn()
+        {
+            carrier.ItemChanged -= Publish;
+            held.OnValueChanged -= Changed;
+            carrier.SetAuthority(false);
+            carrier.ApplyReplica(default);
+        }
+    }
+}
+#endif

@@ -12,6 +12,7 @@ namespace ModularMovement
         {
             serializer.SerializeValue(ref Sample.Time);
             serializer.SerializeValue(ref Sample.Velocity);
+            serializer.SerializeValue(ref Sample.RequestedVelocity);
             serializer.SerializeValue(ref Sample.Facing);
             serializer.SerializeValue(ref Sample.Moving);
             serializer.SerializeValue(ref Sample.Grounded);

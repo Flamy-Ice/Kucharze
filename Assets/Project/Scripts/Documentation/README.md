@@ -1,5 +1,7 @@
 # Dokumentacja projektu
 
+- [Restauracja: pierwszy etap interakcji i plan przepisów](Restaurant/README.md)
+
 - [Budowanie restauracji: kafelki, ściany i kamera](LevelBuilding/README.md)
 
 - [Układ folderów i lokalizacja grywalnych scen](ProjectStructure.md)
@@ -10,6 +12,9 @@
 - [Wejście sterowania](Movement/PlayerInputActions.md)
 - [Koordynacja ruchu](Movement/PlayerMovementResolver.md)
 - [Stan gracza i repliki](Movement/PlayerStates.md)
+- [Obrót modelu, także przy zablokowanym ruchu](Movement/PlayerRotation.md)
+- [Dash i przepychanie graczy](Movement/PlayerDash.md)
+- [Motor i przepychanie podczas chodzenia](Movement/PlayerMotor.md)
 - [Animacja replik](Animation/PlayerAnimation.md)
 - [Wykonane sprawdzenia i ograniczenia](Movement/Validation.md)
 

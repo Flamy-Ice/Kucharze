@@ -15,6 +15,8 @@ public static class ProjectAssetPaths
     public const string GameScene = GameScenes + "/Kuba.unity";
     public const string GameplayExampleScene = GameScenes + "/Gameplay.unity";
     public const string LevelBuildingAssets = "Assets/Project/Gameplay/LevelBuilding";
+    public const string RestaurantAssets = "Assets/Project/Gameplay/Restaurant";
+    public const string RestaurantInteractionScene = PrototypeScenes + "/RestaurantInteractionOnline.unity";
     public const string LocalPrototypeScene = PrototypeScenes + "/Kuba.unity";
     public const string OnlineTestScene = PrototypeScenes + "/OnlineTest.unity";
     public const string NetworkPrefabs = "Assets/Project/Lobby/Prefabs/Networking";

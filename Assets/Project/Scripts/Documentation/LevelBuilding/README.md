@@ -22,7 +22,7 @@ Kod zachowuje namespace `ModularMovement`. Korzysta z istniejącego `PlayerMovem
 1. Zapisz własną pracę przez **File > Save** i wyjdź z Play Mode.
 2. W oknie **Project** otwórz **Assets > Project > Scenes > Debug > Kuba**. Kliknij dwukrotnie **Gameplay**.
 3. W **Hierarchy** rozwiń **Restaurant Grid**. Przykład ma 48 pól w siatce 8 × 6, każde o szerokości 2 m. Podłogi stykają się dokładnie krawędziami; nie mają pomniejszenia ani szczelin. Scena zawiera blaty, kuchenkę, zlew i 26 zewnętrznych ścian z wejściem szerokim na dwa pola.
-4. Włącz **Play**. `Player 1 - Keyboard` używa klawiatury zgodnie z istniejącymi wiązaniami PlayerControls. `Player 2 - Gamepad` używa pierwszego dostępnego pada. Bez pada druga postać pozostaje nieruchoma. Przypisanie odświeża się po podłączeniu urządzenia.
+4. Włącz **Play**. `Player 1 - Keyboard` używa WASD i E. `Player 2 - Arrows or Gamepad` domyślnie używa strzałek i Enter. W **Development Controls - Two Players > Restaurant Example Controls > Second Player Controls** wybierz **Gamepad**, aby drugą postać przełączyć na pierwszy dostępny pad. Przypisanie urządzeń odświeża się po podłączeniu urządzenia; prywatne wiązania klawiatury nie zmieniają zapisanego PlayerControls.inputactions.
 5. Obie postacie korzystają z istniejącego prefabu Player i oddzielnych stanów ruchu. Jest to narzędzie sprawdzania poziomu, a nie opcja gry jednoosobowej lub nowy lokalny tryb rozgrywki.
 
 Scenę wygenerowano z istniejących materiałów lobby i prefabu Player. Nowe proste modele wyposażenia, podłóg i ścian wraz z definicjami są w **Assets > Project > Gameplay > LevelBuilding**. Oryginalne prefaby i materiały pozostają współdzielonymi zasobami.

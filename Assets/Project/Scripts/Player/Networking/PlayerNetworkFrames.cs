@@ -39,6 +39,11 @@ namespace ModularMovement
             serializer.SerializeValue(ref CanSimulate);
             serializer.SerializeValue(ref Motor.Position);
             serializer.SerializeValue(ref Motor.Velocity);
+            serializer.SerializeValue(ref Motor.RequestedHorizontalVelocity);
+            serializer.SerializeValue(ref Motor.ImpulseVelocity);
+            serializer.SerializeValue(ref Motor.AppliedImpulseVelocity);
+            serializer.SerializeValue(ref Motor.ImpulseRemaining);
+            serializer.SerializeValue(ref Motor.ImpulseDuration);
             serializer.SerializeValue(ref Motor.VerticalVelocity);
             serializer.SerializeValue(ref Motor.Grounded);
             var source = new FixedString64Bytes(Motor.Source ?? "None");
@@ -55,6 +60,7 @@ namespace ModularMovement
             serializer.SerializeValue(ref Dash.Cooldown);
             serializer.SerializeValue(ref Dash.PressCount);
             serializer.SerializeValue(ref Dash.ResetVersion);
+            serializer.SerializeValue(ref Dash.BurstId);
         }
     }
 }

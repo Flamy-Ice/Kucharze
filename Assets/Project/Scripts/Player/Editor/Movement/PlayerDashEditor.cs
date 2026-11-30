@@ -66,6 +66,10 @@ namespace ModularMovement.Editor
                 "Horizontal burst speed. Zero prevents a new dash.");
             AddField(card, "dashDuration", "Dash Duration", "s",
                 "How long a dash lasts. Direction stays fixed during the burst.");
+            AddField(card, "pushSpeed", "Player Push Speed", "m/s",
+                "Initial speed of one player-contact impulse per dash. Zero disables pushing; maximum 10 m/s.");
+            AddField(card, "pushDuration", "Player Push Duration", "s",
+                "How long the player-contact impulse fades. Limited to 0.5 seconds; walls still stop the receiving motor.");
             AddField(card, "speedCurve", "Speed Curve", null,
                 "Speed multiplier over dash time (0–1). Held movement sets a speed floor, up to Dash Speed.");
             AddField(card, "cooldown", "Cooldown", "s",

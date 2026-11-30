@@ -1,0 +1,13 @@
+# PlayerRotation — wybrany kierunek niezależny od kolizji
+
+PlayerRotation obraca wyłącznie wizualne dziecko gracza w LateUpdate. Nie odczytuje klawiszy ani pada, nie rusza korzeniem postaci, nie wykonuje CharacterController.Move i nie wymaga konkretnej umiejętności.
+
+Kierunek modelu wynika z PlayerStates.RequestedHorizontalVelocity, czyli pełnego celu XZ zwycięskiej umiejętności. W+A oznacza kierunek (-X,+Z) również przy ścianie, blacie i innym graczu. Kolizja może zatrzymać ruch albo pozostawić tylko przesunięcie w lewo, ale nie zmienia wybranego obrotu na samą oś X. Puszczenie klawiszy zachowuje ostatni wybrany kierunek; hamowanie lub wypychanie przez collider nie wybiera nowej orientacji. IsMoving, prędkość rzeczywista i zdarzenia kroków nadal opisują wynik fizycznego przesunięcia. Animacja lokomocji może natomiast działać normalnie przy zablokowanej próbie ruchu, bez przesuwania korzenia.
+
+Resolver zapisuje cel zwycięskiego dostawcy przed wspólnym wygładzaniem. Nie jest to bezpośredni odczyt urządzenia. Dash i inne moduły zachowują własny kierunek i priorytet. Brak intencji albo zerowy cel usuwa żądanie. Bez nowego żądania Finish Rotation When Stopped określa, czy dokończyć ostatni obrót. Domyślna Rotation Speed wynosi 1080 stopni/s: obrót o 90° trwa około 0,083 s. Obrót jest szybki, ale stopniowy. Wartość 0 nadal pozwala jawnie wybrać obrót natychmiastowy. Konfiguracja przykładów zastępuje wcześniejsze domyślne wartości 0/720/800 przez 1080; inne jawnie wybrane wartości pozostają zachowane.
+
+Zaznacz gracza i znajdź **Player Rotation** w Inspectorze. **Model Transform** wskazuje obracany model; pozostaw puste dla automatycznego wyszukania. **Rotation Speed** ustawia szybkość obrotu. **Finish Rotation When Stopped** pozwala dokończyć obrót po puszczeniu sterowania. Korzeń i CharacterController pozostają nieobracane przez ten komponent.
+
+RequestedHorizontalVelocity jest zapisywane w PlayerMotorSnapshot i przesyłane w punkcie kontrolnym serwera, aby odtworzenie predykcji zachowywało także kierunek próby ruchu przy ścianie. Zmienia to format punktów kontrolnych: wszystkie procesy online muszą używać aktualnego buildu. Zdalne repliki nadal odbierają serwerowy obrót z istniejącego PlayerNetworkState i nie symulują lokalnej lokomocji.
+
+PlayerBlockedFacingTests sprawdza obrót bez przesunięcia korzenia/zdarzenia rozpoczęcia ruchu, odtworzenie kierunku z punktu kontrolnego, zachowanie skosu przy ślizganiu i po puszczeniu sterowania, wyłączenie Walk, blokowanie przez bryły i CharacterController innego gracza oraz tempo animacji lokalnej i zdalnej. Rzeczywiście wykonane wyniki są w [Validation.md](Validation.md).

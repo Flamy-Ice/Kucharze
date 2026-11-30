@@ -114,17 +114,17 @@ namespace ModularMovement
                 // Record the chosen source before the motor updates state and sends movement events.
                 string previousSource = context.States.ActiveMovementSource;
                 string source = intent.IsValid ? intent.SourceId : "None";
-                context.States.SetActiveMovementSource(this, source);
+                context.States.SetActiveMovementSource(this, source, intent.IsValid ? intent.PlanarVelocity : Vector3.zero);
                 // No valid proposal means zero horizontal velocity; the motor still applies gravity.
                 // Adjust speed gradually for the chosen ability, starting from the speed actually reached.
                 Vector3 velocity = intent.IsValid
                     ? (intent.UseSharedSmoothing
-                        ? context.HorizontalMovement.CalculateVelocity(context.States.ActualVelocity, intent.PlanarVelocity, deltaTime)
+                        ? context.HorizontalMovement.CalculateVelocity(context.Motor.GetLocomotionVelocity(context.States.ActualVelocity), intent.PlanarVelocity, deltaTime)
                         : intent.PlanarVelocity)
                     : Vector3.zero;
                 if (provider is ITimedMovementProvider timedProvider)
                     velocity = CalculateTimedVelocity(timedProvider, in continuation, velocity, deltaTime);
-                context.Motor.Move(velocity, deltaTime, previousSource);
+                context.Motor.Move(velocity, deltaTime, previousSource, intent.IsValid && intent.UseSharedSmoothing);
 
                 // Notify listeners only on a change, after this step's state is fully updated.
                 if (previousSource != source)

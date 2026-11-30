@@ -34,7 +34,7 @@ namespace ModularMovement.Editor
             title.style.unityTextAlign = TextAnchor.MiddleCenter;
             title.style.marginBottom = 3;
             header.Add(title);
-            var description = CreateLabel("Idle, Run and Dash from this player's completed movement.", 10,
+            var description = CreateLabel("Normal locomotion playback, including blocked attempts.", 10,
                 new Color(0.62f, 0.65f, 0.7f));
             description.style.unityTextAlign = TextAnchor.MiddleCenter;
             header.Add(description);

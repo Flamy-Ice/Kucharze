@@ -51,6 +51,7 @@ namespace ModularMovement.Editor
             card.Add(sectionTitle);
 
             AddField(card, "movingSpeedThreshold", "Moving Speed Threshold", "m/s");
+            AddField(card, "contactPushSpeed", "Contact Push Speed", "m/s");
             container.Add(card);
 
             MovementInspectorCheckboxes.Apply(root);

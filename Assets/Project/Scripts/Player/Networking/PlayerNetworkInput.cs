@@ -27,6 +27,7 @@ namespace ModularMovement
             originalSimulationEnabled = resolver.SimulationEnabled;
             resolver.SimulationEnabled = false;
             input.SetInputEnabled(false);
+            GetComponent<PlayerMotor>().CanApplyExternalImpulses = false;
             prediction = GetComponent<PlayerNetworkPrediction>();
             if (prediction == null) prediction = gameObject.AddComponent<PlayerNetworkPrediction>();
         }
@@ -35,6 +36,7 @@ namespace ModularMovement
         {
             resolver.SimulationEnabled = (IsServer || IsOwner) && originalSimulationEnabled;
             input.SetInputEnabled(IsOwner && originalInputEnabled);
+            GetComponent<PlayerMotor>().CanApplyExternalImpulses = IsServer;
             if (networkTransform != null)
             {
                 syncX = networkTransform.SyncPositionX;
@@ -82,6 +84,7 @@ namespace ModularMovement
 
         public override void OnNetworkDespawn()
         {
+            GetComponent<PlayerMotor>().CanApplyExternalImpulses = false;
             prediction.Stop();
             input.SetExternalSource(null);
             input.SetInputEnabled(false);

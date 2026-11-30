@@ -2,7 +2,7 @@ using UnityEngine;
 
 namespace ModularMovement
 {
-    // Chooses the model's animation from completed movement. Only PlayerMotor moves the player.
+    // Shows the chosen locomotion while collisions remain the motor's responsibility.
     // A component is a script attached to an object; allow only one copy of this one per player.
     [DisallowMultipleComponent, AddComponentMenu("Animation/Player Animation")]
     // Read the chosen movement after the movement system updates, before the Animator plays this frame.
@@ -129,10 +129,10 @@ namespace ModularMovement
         {
             if (!isActiveAndEnabled) return;
             if (states == null) states = GetComponent<PlayerStates>();
-            // Dash has priority. Otherwise, show Run while moving and Idle while standing still.
+            // A blocked or sliding attempt still plays normal locomotion, without moving the root.
             // Keep the dash animation for the last movement step, even if the dash ends during that step.
             CurrentState = states == null ? IdleState : states.ActiveMovementSource == "Dash"
-                ? DashState : states.IsMoving ? RunState : IdleState;
+                ? DashState : states.RequestedHorizontalVelocity.sqrMagnitude > 0.000001f ? RunState : IdleState;
             // An unfinished model setup must not stop the rest of the movement system.
             Animator animator = ResolvedAnimator;
             if (animator == null) return;
@@ -172,7 +172,7 @@ namespace ModularMovement
             animator.SetInteger(StateParameter, CurrentState);
         }
 
-        // Compare actual speed after collisions with the speed set on a local movement ability.
+        // Collision-reduced speed must not slow the clip while a movement target is active.
         private float GetRunPlaybackRate()
         {
             if (run == null) run = GetComponent<PlayerRun>();
@@ -183,7 +183,8 @@ namespace ModularMovement
                 ? run.RunSpeed
                 : walk != null && walk.isActiveAndEnabled && IsPositiveFinite(walk.WalkSpeed) ? walk.WalkSpeed : 0f;
             // Custom movement can still use this view without adding Walk or Run.
-            return referenceSpeed > 0f ? states.PlanarSpeed / referenceSpeed : 1f;
+            float speed = states.RequestedHorizontalVelocity.magnitude;
+            return referenceSpeed > 0f ? speed / referenceSpeed : 1f;
         }
 
         // Accept only this player's visual model, not the main collision object or another player.

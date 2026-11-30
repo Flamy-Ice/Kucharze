@@ -10,6 +10,7 @@ namespace ModularMovement
         {
             public double Time;
             public Vector3 Velocity;
+            public Vector3 RequestedVelocity;
             public Quaternion Facing;
             public bool Moving, Grounded;
             public string Source;

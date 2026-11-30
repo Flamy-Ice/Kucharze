@@ -60,6 +60,7 @@ namespace ModularMovement
             {
                 Time = NetworkManager.ServerTime.Time,
                 Velocity = states.ActualVelocity, Moving = states.IsMoving, Grounded = states.IsGrounded,
+                RequestedVelocity = states.RequestedHorizontalVelocity,
                 Source = states.ActiveMovementSource, DashProgress = dash != null ? dash.DashProgress : 0f,
                 DashDuration = dash != null ? dash.CaptureSimulation().Duration : 0f, DashId = dashId,
                 Facing = rotation != null && rotation.ResolvedModel != null ? rotation.ResolvedModel.rotation : Quaternion.identity
@@ -74,7 +75,7 @@ namespace ModularMovement
                 : Mathf.Max(1, NetworkManager.NetworkTimeSystem.TickLatency + NetworkTransform.InterpolationBufferTickOffset);
             double renderTime = NetworkManager.ServerTime.TimeTicksAgo(ticks).Time;
             if (!timeline.Evaluate(renderTime, out var sample)) return;
-            states.ApplyReplica(sample.Velocity, sample.Moving, sample.Grounded, sample.Source, sample.DashProgress);
+            states.ApplyReplica(sample.Velocity, sample.Moving, sample.Grounded, sample.Source, sample.DashProgress, sample.RequestedVelocity);
             if (rotation != null && rotation.ResolvedModel != null) rotation.ResolvedModel.rotation = sample.Facing;
             if (sample.Source == "Dash" && sample.DashId != presentedDashId)
             {

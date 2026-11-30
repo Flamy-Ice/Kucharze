@@ -13,6 +13,16 @@ namespace ModularMovement
         [SerializeField, Min(0.01f)] private float dashDuration = 0.15f;
         [SerializeField, Min(0f)] private float cooldown = 0.8f;
         [SerializeField] private AnimationCurve speedCurve = CreateDefaultSpeedCurve();
+        [SerializeField, Range(0f, 10f)] private float pushSpeed = 8f;
+        [SerializeField, Range(0.01f, 0.5f)] private float pushDuration = 0.4f;
+        private readonly PlayerDashContacts contacts = new PlayerDashContacts();
+        private uint burstId;
+        public float PushSpeed { get => pushSpeed; set => pushSpeed = Mathf.Clamp(NonNegative(value, 8f), 0, 10); }
+        public float PushDuration { get => pushDuration; set => pushDuration = Mathf.Clamp(NonNegative(value, 0.4f), 0.01f, 0.5f); }
+        internal bool IsDashStep => stepDuration > 0;
+        internal Vector3 ContactDirection => dashDirection;
+        internal uint BurstId => burstId;
+        private void OnControllerColliderHit(ControllerColliderHit hit) => contacts.TryPush(this, context, hit);
         // Keeps all references local, so each player uses only their own movement components.
         private PlayerContext context;
         // Remember where to dash after the stick is released. Before any input, use world forward.
@@ -51,13 +61,14 @@ namespace ModularMovement
             public Vector3 LastDirection, Direction;
             public float Remaining, Duration, Cooldown;
             public uint PressCount, ResetVersion;
+            public uint BurstId;
         }
 
         public SimulationState CaptureSimulation() => new SimulationState
         {
             LastDirection = lastDirection, Direction = dashDirection, Remaining = remainingDuration,
             Duration = activeDuration, Cooldown = CooldownRemaining, PressCount = lastPressCount,
-            ResetVersion = lastResetVersion
+            ResetVersion = lastResetVersion, BurstId = burstId
         };
 
         public void RestoreSimulation(SimulationState state)
@@ -69,6 +80,7 @@ namespace ModularMovement
             CooldownRemaining = state.Cooldown;
             lastPressCount = state.PressCount;
             lastResetVersion = state.ResetVersion;
+            burstId = state.BurstId;
             pendingDashStarted = false;
             stepDuration = 0;
         }
@@ -138,6 +150,7 @@ namespace ModularMovement
                 remainingDuration = dashDuration;
                 activeDuration = dashDuration;
                 pendingDashStarted = true;
+                unchecked { burstId++; }
             }
             if (!IsDashing)
                 return MovementIntent.None;
@@ -193,6 +206,8 @@ namespace ModularMovement
             activeDuration = 0f;
             pendingDashStarted = false;
             stepDuration = 0f;
+            contacts.Clear();
+            burstId = 0;
             lastDirection = Vector3.forward;
             lastPressCount = context != null && context.Input != null ? context.Input.DashPressCount : 0;
             lastResetVersion = context != null && context.Input != null ? context.Input.DashInputResetVersion : 0;
@@ -204,6 +219,8 @@ namespace ModularMovement
             DashSpeed = dashSpeed;
             DashDuration = dashDuration;
             Cooldown = cooldown;
+            PushSpeed = pushSpeed;
+            PushDuration = pushDuration;
             if (speedCurve == null || speedCurve.length == 0)
                 speedCurve = CreateDefaultSpeedCurve();
         }

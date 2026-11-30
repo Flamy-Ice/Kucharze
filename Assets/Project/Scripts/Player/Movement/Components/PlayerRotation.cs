@@ -2,7 +2,7 @@ using UnityEngine;
 
 namespace ModularMovement
 {
-    // Turns the visible model toward where the player is moving, without turning its collision object.
+    // Faces the chosen movement direction even when collisions stop or deflect the player.
     [DisallowMultipleComponent, AddComponentMenu("Movement/Player Rotation")]
     // Unity adds the shared movement readings this component needs, without adding movement abilities.
     [RequireComponent(typeof(PlayerStates))]
@@ -11,7 +11,7 @@ namespace ModularMovement
         // This is the visual child to turn, not the main object that handles collisions.
         [SerializeField] private Transform modelTransform;
         // Measured in degrees per second. Zero means turn instantly instead of gradually.
-        [SerializeField, Min(0f)] private float rotationSpeed = 720f;
+        [SerializeField, Min(0f)] private float rotationSpeed = 1080f;
         [SerializeField] private bool finishRotationWhenStopped;
         // Read this player's movement after collisions, rather than guessing from button presses.
         private PlayerStates states;
@@ -28,7 +28,7 @@ namespace ModularMovement
         public float RotationSpeed
         {
             get => rotationSpeed;
-            set => rotationSpeed = IsFinite(value) ? Mathf.Max(0f, value) : 720f;
+            set => rotationSpeed = IsFinite(value) ? Mathf.Max(0f, value) : 1080f;
         }
         // Turning this off cancels any turn still being completed after movement stopped.
         public bool FinishRotationWhenStopped
@@ -77,7 +77,7 @@ namespace ModularMovement
         // Search again if visual children are added, removed or moved to another parent.
         private void OnTransformChildrenChanged() => automaticModel = null;
 
-        // All movement steps finish in Update; LateUpdate reads their latest actual result.
+        // All movement steps finish in Update; LateUpdate reads their completed movement state.
         // Delta time is the elapsed time in seconds, keeping turn speed steady across frame rates.
         private void LateUpdate() => StepRotation(Time.deltaTime);
 
@@ -92,13 +92,13 @@ namespace ModularMovement
                 hasPendingTurn = false;
                 return;
             }
-            if (states.IsMoving)
+            Vector3 direction = states.RequestedHorizontalVelocity;
+            bool hasDirection = direction.x * direction.x + direction.z * direction.z > 0.000001f;
+            if (hasDirection)
             {
-                Vector3 velocity = states.ActualVelocity;
-                if (!IsFinite(velocity.x) || !IsFinite(velocity.z)) return;
-                // Only actual movement supplies a new direction; stopping keeps this last target.
-                // X and Z describe the ground plane. Falling along Y does not choose a new facing.
-                targetYaw = Mathf.Atan2(velocity.x, velocity.z) * Mathf.Rad2Deg;
+                if (!IsFinite(direction.x) || !IsFinite(direction.z)) return;
+                // A collision may remove one axis from displacement, but not from the chosen facing.
+                targetYaw = Mathf.Atan2(direction.x, direction.z) * Mathf.Rad2Deg;
                 hasPendingTurn = true;
             }
             else if (!finishRotationWhenStopped || !hasPendingTurn)
@@ -109,7 +109,7 @@ namespace ModularMovement
             }
             Transform model = ResolvedModel;
             // Replacing the model must not apply a turn remembered for the old one during a stop.
-            if (model == null || (!states.IsMoving && model != turningModel))
+            if (model == null || (!hasDirection && model != turningModel))
             {
                 hasPendingTurn = false;
                 return;

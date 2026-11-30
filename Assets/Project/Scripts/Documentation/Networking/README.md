@@ -1,5 +1,7 @@
 # Pierwsza gra online — host i kod Relay
 
+PlayerServerFrame przesyła RequestedHorizontalVelocity z PlayerMotorSnapshot, a PlayerPresentationFrame przesyła RequestedVelocity do animacji zdalnych graczy. Dzięki temu wybrany kierunek i normalne tempo animacji nie zmieniają się wskutek blokady ani ślizgania przy kolizji; rzeczywista prędkość i IsMoving nadal opisują fizyczny wynik ruchu. Żądania interakcji restauracji zawierają dodatkowo oczekiwaną tożsamość przedmiotu w rękach, aby odrzucać nieaktualne ponowienia zwrotu/pobrania. Zmienił się format danych: przed wspólnym testem zbuduj aktualną wersję dla wszystkich uczestników. Nie mieszaj wcześniejszych i nowych buildów.
+
 ## Planowane lobby — ustalone wymagania
 
 Docelowa gra jest wyłącznie wieloosobowa dla 2–4 graczy, licząc hosta. Host może czekać sam w lobby, ale nie może rozpocząć rozgrywki w pojedynkę. Działanie komponentów bez adapterów sieciowych pozostaje przydatne do testów i nie oznacza dostępnego trybu singleplayer.
@@ -318,3 +320,5 @@ Remote animation correction: PlayerNetworkState replicates velocity, facing, sou
 PlayerNetworkAppearance applies the replicated player palette to skinned material slots 0 (coat and sleeves) and 1 (hat), retaining the existing lighter floor-ring tint. Slot 2 is shared by the head and both hands, preserving the head skin color; boots stay unchanged. MaterialPropertyBlock keeps different players independent without cloning or recoloring shared materials at runtime. The mesh retains four submeshes, all vertices, skin weights, bind poses and animation bindings. The hand/sleeve boundary uses the average weights of hand.l and hand.r on each triangle (skin at 0.5 or higher), because the arm and hand are a connected surface. The existing HatAndGloves material asset/GUID is retained for compatibility but now covers the hat only.
 
 Tools > Kucharze > Online > Update Player Clothing Colors updates only generated character material regions and the hat material. It does not refit the prefab, replace its rig or rebuild Lobby. The normal character generator uses the same region split. The network palette and NetworkBehaviour layout are unchanged.
+
+Dash contact checkpoints additionally carry bounded fading impulse state and burst identity. Only the server originates player pushes; owning clients replay the authoritative impulse through their own motor without creating new impacts. All peers must use the updated checkpoint layout.

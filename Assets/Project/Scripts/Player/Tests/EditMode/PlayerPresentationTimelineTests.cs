@@ -6,6 +6,17 @@ namespace ModularMovement.Tests
     // Checks delayed remote animation and continuous dash playback between network packets.
     public sealed class PlayerPresentationTimelineTests
     {
+        [Test]
+        public void BlockedLocomotionIntentDoesNotFadeTowardAFutureStop()
+        {
+            var timeline = new PlayerPresentationTimeline();
+            timeline.Add(new PlayerPresentationTimeline.Sample { Time = 1, Source = "Walk", RequestedVelocity = new Vector3(-1, 0, 1).normalized * 5 });
+            timeline.Add(new PlayerPresentationTimeline.Sample { Time = 1.1, Source = "Walk", RequestedVelocity = Vector3.zero });
+            timeline.Evaluate(1.05, out var moving);
+            Assert.That(moving.RequestedVelocity.magnitude, Is.EqualTo(5).Within(0.001f));
+            timeline.Evaluate(1.1, out var stopped);
+            Assert.That(stopped.RequestedVelocity, Is.EqualTo(Vector3.zero));
+        }
         private static PlayerPresentationTimeline.Sample Sample(double time, string source, float progress = 0, uint id = 1)
             => new PlayerPresentationTimeline.Sample
             {

@@ -15,6 +15,8 @@ namespace ModularMovement
         public bool IsMoving { get; private set; }
         // Actual direction and speed after collisions, including vertical movement, in meters per second.
         public Vector3 ActualVelocity { get; private set; }
+        // The winning target remains readable even when a wall stops all actual movement.
+        public Vector3 RequestedHorizontalVelocity { get; private set; }
         // Horizontal speed on the XZ ground plane, in meters per second.
         public float PlanarSpeed { get; private set; }
         // The selected module's name. A selected module can still request zero velocity.
@@ -24,12 +26,13 @@ namespace ModularMovement
         public bool IsReplica { get; private set; }
         public float ReplicaDashProgress { get; private set; }
 
-        public void ApplyReplica(Vector3 velocity, bool moving, bool grounded, string source, float dashProgress)
+        public void ApplyReplica(Vector3 velocity, bool moving, bool grounded, string source, float dashProgress, Vector3 requestedVelocity = default)
         {
             PlayerMovementResolver resolver = GetComponent<PlayerMovementResolver>();
             if (resolver == null || resolver.SimulationEnabled) return;
             IsReplica = true;
             ActualVelocity = velocity;
+            RequestedHorizontalVelocity = new Vector3(requestedVelocity.x, 0, requestedVelocity.z);
             PlanarSpeed = new Vector2(velocity.x, velocity.z).magnitude;
             IsMoving = moving;
             IsGrounded = grounded;
@@ -38,7 +41,7 @@ namespace ModularMovement
         }
 
         // The resolver records its choice. Only the resolver on this player may write it.
-        internal void SetActiveMovementSource(PlayerMovementResolver owner, string sourceId)
+        internal void SetActiveMovementSource(PlayerMovementResolver owner, string sourceId, Vector3 requestedVelocity = default)
         {
             if (owner == null || owner != GetComponent<PlayerMovementResolver>())
             {
@@ -47,6 +50,7 @@ namespace ModularMovement
 
             // Use None when no source name was supplied.
             ActiveMovementSource = string.IsNullOrWhiteSpace(sourceId) ? "None" : sourceId;
+            RequestedHorizontalVelocity = new Vector3(requestedVelocity.x, 0, requestedVelocity.z);
         }
 
         // Read the result measured by PlayerMotor after it has moved the player.

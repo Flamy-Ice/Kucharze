@@ -37,7 +37,7 @@ namespace ModularMovement.Editor
             title.style.marginBottom = 3;
             header.Add(title);
 
-            var description = CreateLabel("Turns the visual model toward actual movement.", 10,
+            var description = CreateLabel("Faces the chosen direction, unaffected by collisions.", 10,
                 new Color(0.62f, 0.65f, 0.7f));
             description.style.unityTextAlign = TextAnchor.MiddleCenter;
             header.Add(description);

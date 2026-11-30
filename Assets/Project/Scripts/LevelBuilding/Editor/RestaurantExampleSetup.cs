@@ -199,12 +199,12 @@ public static class RestaurantExampleSetup
     {
         var prefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Project/Gameplay/Prefabs/Characters/Player.prefab");
         if (prefab == null) throw new InvalidOperationException("The existing player prefab is missing.");
-        var controls = new GameObject("Development Controls - Keyboard and Gamepad").AddComponent<RestaurantExampleControls>();
+        var controls = new GameObject("Development Controls - Two Players").AddComponent<RestaurantExampleControls>();
         var settings = new SerializedObject(controls);
         for (int index = 0; index < 2; index++)
         {
             var player = (GameObject)PrefabUtility.InstantiatePrefab(prefab);
-            player.name = index == 0 ? "Player 1 - Keyboard" : "Player 2 - Gamepad";
+            player.name = index == 0 ? "Player 1 - Keyboard" : "Player 2 - Arrows or Gamepad";
             player.transform.position = new Vector3(-2 + index * 4, 1.08f, -3);
             player.AddComponent<RestaurantCameraTarget>();
             PlayerMovementDebug debug = player.GetComponent<PlayerMovementDebug>();

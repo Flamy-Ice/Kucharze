@@ -13,6 +13,9 @@ Assets/
       Characters/              # LobbyPlayer
       Cameras/                 # LobbyCamera
     Gameplay/
+      LevelBuilding/
+        Definitions/           # Definicje podłóg, wyposażenia i ścian
+        Prefabs/               # Pełne powierzchnie pól i modele zastępcze
       Prefabs/
         Characters/            # Player
         Cameras/               # Kamera rozgrywki
@@ -45,6 +48,7 @@ Assets/
         Main Menu.unity        # Pierwsza scena buildu
         Lobby.unity
         Kuba.unity
+        Gameplay.unity         # Osobny przykład autorski poza listą buildów
         Prototypes/            # Wcześniejsze sceny poza zwykłym buildem
       Ada/                     # Zachowane foldery zespołu
       Mati/
@@ -55,6 +59,8 @@ Assets/
       Networking/              # Connection, Lobby, Editor i Tests
       UI/                      # MainMenu, Controls i HUD
       Economy/
+      LevelBuilding/           # Konfiguracja siatki i narzędzia Editor
+      Camera/                  # Kamera restauracji niezależna od ruchu i Netcode
       Editor/ProjectStructure/ # Wspólne ścieżki, organizator i walidator
       Documentation/
   ThirdParty/                  # Dodatki od zewnętrznych autorów

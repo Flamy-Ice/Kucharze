@@ -1,0 +1,101 @@
+# Budowanie restauracji
+
+System służy do budowania zapisanych scen w edytorze. Nie dodaje gotowania, zleceń, trybu jednoosobowego ani nowej integracji sieciowej. `Gameplay.unity` jest osobnym przykładem autorskim, poza dotychczasową listą scen gry i wyborem poziomów lobby.
+
+## Architektura i pliki
+
+- `LevelBuilding/RestaurantGrid.cs`: rozmiar pola, przeliczanie współrzędnych i granice restauracji.
+- `LevelBuilding/RestaurantTile.cs`: zapis konfiguracji jednego pola, adres `Cell`, podłoga, wyposażenie, ćwierćobroty, offset i cztery ściany.
+- `LevelBuilding/RestaurantEdge.cs`: wspólny adres krawędzi dla obu sąsiadujących kafelków.
+- `LevelBuilding/Definitions/`: definicje ScriptableObject prefabów podłóg, wyposażenia i ścian.
+- `LevelBuilding/Editor/`: aktualizacja zapisanej scenerii, Inspectory, generator przykładu i sprawdzenia edytorowe.
+- `LevelBuilding/Editor/RestaurantTileCopy.cs`: kopiowanie konfiguracji do wybranego pola, z zastępowaniem konfiguracji zajętego kafelka.
+- `Camera/RestaurantCameraTarget.cs`: znacznik gracza, którego uwzględnia kamera.
+- `Camera/RestaurantCameraFraming.cs`: obliczanie bezpiecznej odległości kamery.
+- `Camera/RestaurantCameraRig.cs`: spokojny ruch kamery Cinemachine i konfiguracja obiektywu.
+- `LevelBuilding/Development/`: przypisanie urządzeń dwóm postaciom przykładu oraz test uruchamiany wyłącznie jawnym argumentem.
+
+Kod zachowuje namespace `ModularMovement`. Korzysta z istniejącego `PlayerMovementSystem3D`, Input System, Cinemachine i URP. Nie zmienia wykonywania ruchu: lokomocję nadal realizuje wyłącznie istniejący PlayerMotor. Kod poziomów i kamery nie używa Netcode. Kod edytora pozostaje w `Editor/`, poza buildem gracza.
+
+## Otwieranie przykładu
+
+1. Zapisz własną pracę przez **File > Save** i wyjdź z Play Mode.
+2. W oknie **Project** otwórz **Assets > Project > Scenes > Debug > Kuba**. Kliknij dwukrotnie **Gameplay**.
+3. W **Hierarchy** rozwiń **Restaurant Grid**. Przykład ma 48 pól w siatce 8 × 6, każde o szerokości 2 m. Podłogi stykają się dokładnie krawędziami; nie mają pomniejszenia ani szczelin. Scena zawiera blaty, kuchenkę, zlew i 26 zewnętrznych ścian z wejściem szerokim na dwa pola.
+4. Włącz **Play**. `Player 1 - Keyboard` używa klawiatury zgodnie z istniejącymi wiązaniami PlayerControls. `Player 2 - Gamepad` używa pierwszego dostępnego pada. Bez pada druga postać pozostaje nieruchoma. Przypisanie odświeża się po podłączeniu urządzenia.
+5. Obie postacie korzystają z istniejącego prefabu Player i oddzielnych stanów ruchu. Jest to narzędzie sprawdzania poziomu, a nie opcja gry jednoosobowej lub nowy lokalny tryb rozgrywki.
+
+Scenę wygenerowano z istniejących materiałów lobby i prefabu Player. Nowe proste modele wyposażenia, podłóg i ścian wraz z definicjami są w **Assets > Project > Gameplay > LevelBuilding**. Oryginalne prefaby i materiały pozostają współdzielonymi zasobami.
+
+## Edycja kafelków
+
+1. Zaznacz dowolny `Tile_x_z` w **Hierarchy > Restaurant Grid**.
+2. W komponencie **Restaurant Tile** wybierz **Floor**. Dostępne przykładowe definicje to `FloorA` i `FloorB` w **Gameplay > LevelBuilding > Definitions**.
+3. Ustaw **Equipment** na `Counter`, `Stove` lub `Sink`. Wartość **None** oznacza **Empty**: pozostaje sama podłoga.
+4. Kliknij **Rotate Left** albo **Rotate Right**. Obrót dotyczy wyposażenia, co 90°. Podłoga i kierunki ścian nie obracają się. **Quarter Turns** przyjmuje 0–3.
+5. **Equipment Offset** przesuwa wyposażenie w metrach względem środka kafelka, w osiach siatki. Offset nie obraca się razem z modelem.
+6. Pola **North**, **East**, **South**, **West** wybierają definicję ściany albo **None**. Kierunki to odpowiednio +Z, +X, −Z, −X. W przykładzie `HighWall` ma wysokość 2,4 m, `SideWall` 1,2 m, a `LowWall` 0,6 m. Niskie ściany od strony kamery ułatwiają widoczność.
+7. Przesuwaj kafelek narzędziem **Move (W)** albo zmień **Cell**. Po ruchu obiekt przyciąga się do środka pola; Y, obrót i skala kafelka wracają do wartości siatki. Pozostaw kafelki bezpośrednio pod Restaurant Grid.
+8. W sekcji **Copy Tile** wybierz **Left (-X)**, **Right (+X)**, **Up (+Z)** albo **Down (-Z)**. Kopia trafia dokładnie do wskazanego sąsiada, także gdy pole jest zajęte. Możesz też wpisać dowolne współrzędne w **Target Cell (X, Z)** i kliknąć **Copy to Target Cell**. Pierwsza współrzędna to X, druga to Z. Nowy lub zmieniony kafelek zostaje zaznaczony, więc kolejne kliknięcie pozwala budować dalej w tym samym kierunku.
+9. **Ctrl+Z** cofa zmianę razem z podglądem, **Ctrl+Y** przywraca ją. **Ctrl+S** zapisuje konfigurację oraz wygenerowane obiekty. Aktualizacja podglądu odbywa się również przed zapisem sceny.
+
+Nie dodawaj własnych elementów do **Generated Tile Scenery** ani **Generated Shared Walls**: system zastępuje te grupy. Własne dekoracje trzymaj poza nimi. Dodatki dziecka kafelka poza generowaną grupą pozostają zachowane.
+
+Na pustym polu powstaje kopia kafelka. Na zajętym polu zastępowane są jego podłoga, wyposażenie, obrót, offset i cztery ustawienia ścian; adres, własne komponenty i ręcznie dodane dekoracje docelowego kafelka pozostają zachowane. **Ctrl+Z** przywraca poprzednią konfigurację, **Ctrl+Y** ponawia kopiowanie. Kopiowanie na pole źródłowe nic nie zmienia. Nie powstają nakładające się podłogi ani collidery. Ręczne **Ctrl+D** nadal można wykorzystać do duplikowania i przesuwania; istniejące błędne duplikaty tego samego adresu trzeba najpierw rozsunąć lub usunąć.
+
+## Ściany wspólne
+
+Wschodnia krawędź pola (0,0) i zachodnia krawędź pola (1,0) mają jeden wspólny adres. Wystarczy skonfigurować ścianę z jednej strony. Wybranie tej samej definicji po obu stronach nadal tworzy tylko jeden prefab. Dwie różne definicje na tej samej krawędzi dają ostrzeżenie; rozstrzygnięcie jest stałe: pierwszeństwo ma pierwszy kafelek w Hierarchy. Usuń sprzeczne ustawienie albo ustaw ten sam typ po obu stronach.
+
+Odcinki są umieszczane na wspólnych końcach krawędzi, również przy narożnikach. Długość dopasowuje się do pola; wysokość i grubość pozostają cechą prefabu. System nie dodaje automatycznie drzwi ani rozbudowanych wariantów narożników.
+
+## Tworzenie kolejnego poziomu
+
+Najłatwiej otworzyć `Gameplay` i wybrać **File > Save As…**. Zapisz własną scenę pod nową nazwą w **Assets/Project/Scenes/Debug/Kuba/**. Dostosuj kafelki, wyposażenie, ściany i początkowe pozycje postaci. Nie nadpisuj przykładów ani scen współpracowników.
+
+Możesz zacząć od pustego poziomu:
+
+1. Wybierz **GameObject > Create Empty**, nazwij obiekt `Restaurant Grid`.
+2. W **Inspector > Add Component** wyszukaj **Restaurant Grid**. Pozostaw **Transform > Rotation** (0,0,0), **Scale** (1,1,1). Pozycję siatki można przesunąć.
+3. W **Restaurant Grid** ustaw **Cell Size** na `2` m i **Framing Height** na `3` m. Zmiana Cell Size zachowuje adresy pól i skaluje podłogi oraz długości ścian. Wyposażenie zachowuje własne rozmiary.
+4. Kliknij **Add Tile at Free Cell**. Nowe pole zostanie zaznaczone. Wybierz definicję **Floor**, następnie wyposażenie i ściany.
+5. Powielaj pola, korzystając z ich Inspectora. Zaznaczenie siatki rysuje obrysy pól w Scene View.
+6. Skopiuj z przykładu obiekty **Main Camera**, **Restaurant Cinemachine Camera** i **Restaurant Light**. W komponencie **Restaurant Camera Rig** przypisz nowy **Room** i właściwą **Output Camera**. Upewnij się, że scena ma tylko jeden aktywny AudioListener i jedną główną kamerę.
+7. Dodaj **Restaurant Camera Target** na główny obiekt każdej postaci, którą ma uwzględniać kamera. W przyszłej integracji online znacznik może znajdować się w prefabie gracza; kamera nie wymaga NetworkManagera.
+8. Zapisz scenę. Sama scena autorska nie zmienia listy buildów ani wyboru scen w lobby; podłączenie pełnego poziomu online wymaga istniejącego przepływu lobby i sieciowych prefabów.
+
+Polecenie **Tools > Kucharze > Level Building > Create Gameplay Example** jest przeznaczone wyłącznie do pierwszego utworzenia przykładu. Odmawia nadpisania istniejącej sceny i zachowuje istniejące definicje/prefaby. Przed użyciem zapisz bieżącą scenę, również pustą Untitled.
+
+## Dodawanie nowych prefabów
+
+1. Utwórz model podłogi na osobnym głównym obiekcie z pozycją i obrotem zero oraz skalą jeden. Górna powierzchnia powinna być na Y = 0. Podłoga ma być wycentrowana na X/Z i wypełniać dokładnie kwadrat 2 × 2 m, bez pomniejszania. Dodaj collider podłogi.
+2. Przeciągnij obiekt z Hierarchy do folderu prefabów w Project. W folderze definicji kliknij prawym przyciskiem **Create > Kucharze > Level Building > Floor**. Ustaw **Prefab** i **Authored Cell Size** na `2`. Ten rozmiar opisuje model przed dopasowaniem do siatki.
+3. Wyposażenie twórz z punktem zaczepienia na środku pola, u podstawy na Y = 0. Dla przeszkód dodaj collidery. Utwórz definicję przez **Create > Kucharze > Level Building > Equipment** i przypisz prefab.
+4. Ścianę modeluj wzdłuż lokalnej osi X, wycentrowaną na krawędzi, u podstawy na Y = 0. Utwórz **Create > Kucharze > Level Building > Wall**, przypisz prefab i jego **Authored Length**, np. `2` m.
+5. Wybierz nową definicję na kafelku. Dodanie kolejnego modelu nie wymaga modyfikacji skryptu RestaurantTile. Zmiana definicji lub zależnego prefabu aktualizuje podgląd.
+
+## Kamera
+
+Wygląd bazuje na `LobbyCamera.prefab`: perspektywa, FOV 25°, nachylenie 45°, ten sam kolor tła, ustawienia URP i komponent LobbyCameraRendering. Kopia w Gameplay ma CinemachineBrain zamiast LobbyCameraFraming, aby tylko jeden system sterował pozycją. Oryginalna kamera lobby nie jest zmieniona.
+
+Zaznacz **Restaurant Cinemachine Camera > Restaurant Camera Rig**:
+
+- **Room**: siatka wyznaczająca pełną przestrzeń restauracji, łącznie z wysokością i wystającymi rendererami scenerii.
+- **Output Camera**: Main Camera z CinemachineBrain.
+- **Field Of View**: domyślnie `25` stopni, jak w lobby.
+- **Pitch**: domyślnie `45` stopni; screen-up wskazuje +Z, screen-right +X.
+- **Follow Strength**: `0.15`, udział przesunięcia średniej pozycji wszystkich aktywnych znaczników graczy w tej scenie.
+- **Maximum Offset**: X `0.6`, Y `0.4` m; drugie pole oznacza światową oś Z. Ogranicza ruch od środka restauracji.
+- **Smooth Time**: `0.8` s, czas łagodzenia reakcji.
+- **Framing Padding**: `0.25` m dodatkowej przestrzeni dookoła restauracji.
+- **Extra Distance**: `0` m. Dodatnia wartość oddala kamerę; nie pozwala przybliżyć jej poniżej bezpiecznej odległości.
+- **Minimum Distance**: `20` m, najmniejsza odległość od punktu kadrowania. Mała mapa nie przybliży kamery bardziej niż ten limit. Większa mapa automatycznie odsuwa kamerę dalej; nie ma limitu blokującego kadrowanie rozrastającej się restauracji.
+- **Bounds Refresh Interval**: `0.25` s, odstęp pomiędzy automatycznymi kontrolami rozmiaru planszy podczas Play Mode. W edytorze aktualizacja następuje od razu po zmianie scenerii.
+
+Bez graczy kamera płynnie wraca nad środek. Odległość uwzględnia cały dopuszczony zakres przesunięcia, więc ruch postaci nie powoduje pompowania zoomu. Zmiana proporcji ekranu ponownie dopasowuje odległość; widoczność całej restauracji ma pierwszeństwo. Dodawanie, kopiowanie, usuwanie i przesuwanie kafelków automatycznie zmienia granice kadru. Kamera obejmuje całą powiększoną planszę, a po jej zmniejszeniu wraca bliżej z zachowaniem Minimum Distance. Podczas gry środek kadru przesuwa się łagodnie, a odległość nadal chroni widoczność całej mapy. Nie jest potrzebne ręczne ustawianie rozmiaru restauracji. `RefreshRoomBounds()` pozwala dodatkowo wymusić natychmiastową aktualizację z kodu; automatyczne kontrole w runtime nie skanują scenerii w każdej klatce.
+
+## Sprawdzenia
+
+**Tools > Kucharze > Level Building > Validate Saved Gameplay Example** sprawdza zapisaną scenę przykładu, liczbę pól, wymiary podłóg, stykanie się krawędzi, ściany, brakujące skrypty i referencje kamery. Nie zastępuje sprawdzenia Play Mode ani wyglądu.
+
+`RestaurantLevelValidation.RunBatch` uruchamia dodatkowe testy edycji w osobnym procesie Unity, na tymczasowej kopii sceny. `RestaurantLevelSmokeProbe` uruchamia się wyłącznie po przekazaniu `-kucharze-level-probe`; nie jest zwykłym elementem sceny ani aktywną funkcją gry. Wyniki faktycznie wykonanych kontroli oraz ograniczenia są w [historii walidacji](../Movement/Validation.md).

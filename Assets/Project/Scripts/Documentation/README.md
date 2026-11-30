@@ -1,5 +1,7 @@
 # Dokumentacja projektu
 
+- [Budowanie restauracji: kafelki, ściany i kamera](LevelBuilding/README.md)
+
 - [Układ folderów i lokalizacja grywalnych scen](ProjectStructure.md)
 
 - [Pierwsze uruchomienie online: host i kod Relay](Networking/README.md)

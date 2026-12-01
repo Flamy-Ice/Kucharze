@@ -83,6 +83,10 @@ namespace ModularMovement
             yield return null;
             Require(actor.Item.Identifier == identity && counter.Item.IsEmpty, "Picking up changed the ingredient identity.");
             Require(FindObjectsByType<TMP_Text>().Any(label => label.text.Contains("Place on counter")), "The interaction prompt did not update.");
+            IEnumerator cooking = RestaurantCookingChecks.Run(actor, other);
+            while (cooking.MoveNext()) yield return cooking.Current;
+            IEnumerator disposal = RestaurantDisposalChecks.Run(actor, other);
+            while (disposal.MoveNext()) yield return disposal.Current;
             Capture(Camera.main);
         }
         private static void Place(RestaurantCarrier carrier, Vector3 position)
@@ -122,7 +126,7 @@ namespace ModularMovement
             Require(Mathf.Abs(animator.GetFloat(PlayerAnimation.RunSpeedParameterName) - 1) < 0.001f, "Diagonal sliding slowed the clip.");
             Debug.Log("PASS: actual Animator advances normally while blocked; diagonal facing is immediate and root collisions remain intact.");
         }
-        private static void Capture(Camera camera)
+        internal static void Capture(Camera camera, string filename = "Kucharze-Restaurant-preview.png")
         {
             var target = new RenderTexture(1280, 720, 24);
             var texture = new Texture2D(1280, 720, TextureFormat.RGB24, false);
@@ -131,7 +135,7 @@ namespace ModularMovement
             {
                 RenderPipeline.SubmitRenderRequest(camera, new UniversalRenderPipeline.SingleCameraRequest { destination = target });
                 RenderTexture.active = target; texture.ReadPixels(new Rect(0, 0, 1280, 720), 0, 0); texture.Apply();
-                File.WriteAllBytes(Path.Combine(Path.GetTempPath(), "Kucharze-Restaurant-preview.png"), texture.EncodeToPNG());
+                File.WriteAllBytes(Path.Combine(Path.GetTempPath(), filename), texture.EncodeToPNG());
             }
             finally { RenderTexture.active = previous; Destroy(target); Destroy(texture); }
         }

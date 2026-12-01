@@ -14,3 +14,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ModularMovement.RestaurantItemCatalog
   ingredients:
   - {fileID: 11400000, guid: b1a669e09fe4b89479b8581da060779e, type: 2}
+  - {fileID: 11400000, guid: 4e1d408cebc39ac439829fa664cec64a, type: 2}
+  - {fileID: 11400000, guid: 6e264f3b899eb554592d3e7d6427aec1, type: 2}

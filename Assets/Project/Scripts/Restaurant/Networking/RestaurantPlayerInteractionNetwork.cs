@@ -44,7 +44,8 @@ namespace ModularMovement
             if (Time.unscaledTime < nextAcceptedTime || !NetworkManager.SpawnManager.SpawnedObjects.TryGetValue(stationIdentifier, out NetworkObject target)) return;
             RestaurantStation station = target.GetComponent<RestaurantStation>();
             if (station == null || target.GetComponent<RestaurantStationNetwork>() == null
-                || station.Kind == RestaurantStationKind.Counter && expectedRevision != station.Revision) return;
+                || (station.Kind == RestaurantStationKind.Counter || station.Kind == RestaurantStationKind.Stove)
+                    && expectedRevision != station.Revision) return;
             nextAcceptedTime = Time.unscaledTime + 0.12f;
             RestaurantInteractionRules.TryInteract(carrier, station);
         }

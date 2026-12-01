@@ -9912,6 +9912,7 @@ GameObject:
   - component: {fileID: 3459199658079178907}
   - component: {fileID: 8195073485350355252}
   - component: {fileID: 6801571497087264994}
+  - component: {fileID: 2965827035028520793}
   m_Layer: 0
   m_Name: InteractionPlayer
   m_TagString: Untagged
@@ -10379,7 +10380,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ModularMovement.RestaurantCarrier
   catalog: {fileID: 11400000, guid: 1c5355648e745c94aadd19a4c52f3dc7, type: 2}
   interactionRange: 2.4
-  carryOffset: {x: 0, y: 0.85, z: 0.9}
+  carryOffset: {x: -0.18, y: 0.38, z: 0.48}
 --- !u!114 &8958806261561600057
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10444,6 +10445,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ModularMovement.RestaurantPlayerInteractionNetwork
   ShowTopMostFoldoutHeaderGroup: 1
+--- !u!114 &2965827035028520793
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8661271689289523295}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 15d81538e99e06940b1825c3e93e5a23, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ModularMovement.RestaurantCarryAnimation
+  blendSeconds: 0.12
 --- !u!1 &8689309866886531892
 GameObject:
   m_ObjectHideFlags: 0

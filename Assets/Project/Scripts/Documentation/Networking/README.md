@@ -322,3 +322,5 @@ PlayerNetworkAppearance applies the replicated player palette to skinned materia
 Tools > Kucharze > Online > Update Player Clothing Colors updates only generated character material regions and the hat material. It does not refit the prefab, replace its rig or rebuild Lobby. The normal character generator uses the same region split. The network palette and NetworkBehaviour layout are unchanged.
 
 Dash contact checkpoints additionally carry bounded fading impulse state and burst identity. Only the server originates player pushes; owning clients replay the authoritative impulse through their own motor without creating new impacts. All peers must use the updated checkpoint layout.
+
+Restaurant cooking adds HeatingSeconds to RestaurantItemNetworkState for both station and carried-item slots. The server alone advances RestaurantStove; clients show confirmed progress and definition changes. Slot revisions change on transfers and cooking-stage transitions, not every progress update. All peers require the updated food-state format. See Restaurant/Cooking.md for the isolated cooking increment and test prototype.

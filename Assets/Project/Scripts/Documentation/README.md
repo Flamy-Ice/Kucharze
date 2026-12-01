@@ -1,6 +1,7 @@
 # Dokumentacja projektu
 
-- [Restauracja: pierwszy etap interakcji i plan przepisów](Restaurant/README.md)
+- [Restauracja: interakcje, smażenie i plan przepisów](Restaurant/README.md)
+- [Kuchenka: reguły, konfiguracja i synchronizacja](Restaurant/Cooking.md)
 
 - [Budowanie restauracji: kafelki, ściany i kamera](LevelBuilding/README.md)
 

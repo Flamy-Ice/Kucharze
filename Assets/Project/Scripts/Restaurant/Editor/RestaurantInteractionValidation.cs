@@ -14,6 +14,7 @@ public static class RestaurantInteractionValidation
     {
         RestaurantInteractionSetup.PrepareBatch();
         CheckRules();
+        RestaurantCookingValidation.CheckRules();
         RestaurantInteractionSetup.BuildTest();
     }
 
@@ -22,6 +23,7 @@ public static class RestaurantInteractionValidation
         if (!Application.isBatchMode) throw new InvalidOperationException("PlayBatch is for an isolated test editor.");
         RestaurantInteractionSetup.PrepareBatch();
         CheckRules();
+        RestaurantCookingValidation.CheckRules();
         EditorApplication.EnterPlaymode();
     }
 

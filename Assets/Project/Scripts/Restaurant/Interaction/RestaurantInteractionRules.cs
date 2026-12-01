@@ -29,6 +29,13 @@ namespace ModularMovement
         {
             if (!CanReach(carrier, station) || !carrier.HasAuthority || !station.HasAuthority) return false;
             RestaurantItem held = carrier.Item;
+            if (station.Kind == RestaurantStationKind.Trash)
+            {
+                if (held.IsEmpty) return false;
+                carrier.SetItem(default);
+                carrier.NotifyChanged();
+                return true;
+            }
             if (station.Kind == RestaurantStationKind.IngredientSupply)
             {
                 if (station.SuppliedIngredient == null || carrier.Catalog == null
@@ -47,7 +54,11 @@ namespace ModularMovement
             }
             RestaurantItem stored = station.Item;
             if (held.IsEmpty == stored.IsEmpty) return false;
-            carrier.SetItem(stored);
+            if (!held.IsEmpty && station.Kind == RestaurantStationKind.Stove
+                && (!station.TryGetComponent(out RestaurantStove stove) || !stove.CanAccept(held))) return false;
+            // Removing food clears heating time, while keeping its identity and preparation stage.
+            carrier.SetItem(station.Kind == RestaurantStationKind.Stove && !stored.IsEmpty
+                ? new RestaurantItem(stored.Identifier, stored.Definition) : stored);
             station.SetItem(held);
             carrier.NotifyChanged();
             station.NotifyChanged();

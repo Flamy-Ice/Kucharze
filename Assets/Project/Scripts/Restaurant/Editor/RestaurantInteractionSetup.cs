@@ -35,6 +35,9 @@ public static class RestaurantInteractionSetup
         ProjectAssetPaths.EnsureFolder(Root + "/Definitions");
         ProjectAssetPaths.EnsureFolder(Root + "/Materials");
         RestaurantItemCatalog catalog = CreateIngredient();
+        RestaurantObjectDefinition stove = RestaurantCookingSetup.PrepareAssets(catalog);
+        RestaurantObjectDefinition trash = RestaurantTrashSetup.PrepareAssets(catalog);
+        RestaurantCarryAnimationSetup.Prepare();
         RestaurantObjectDefinition counter = CreateStation("InteractionCounter", catalog, false);
         RestaurantObjectDefinition fridge = CreateStation("MeatFridge", catalog, true);
         Scene previous = SceneManager.GetActiveScene();
@@ -47,6 +50,8 @@ public static class RestaurantInteractionSetup
             SceneManager.SetActiveScene(scene);
             var grid = Components<RestaurantGrid>(scene).Single();
             var originalCounter = AssetDatabase.LoadAssetAtPath<RestaurantObjectDefinition>(ProjectAssetPaths.LevelBuildingAssets + "/Definitions/Counter.asset");
+            RestaurantCookingSetup.UpgradeTiles(grid, stove);
+            RestaurantTrashSetup.UpgradeTiles(grid, trash);
             foreach (RestaurantTile tile in RestaurantLevelAuthoring.Tiles(grid))
             {
                 if (tile.Equipment != originalCounter && tile.Equipment != counter) continue;
@@ -165,14 +170,15 @@ public static class RestaurantInteractionSetup
         SetReference(carrier, "catalog", catalog);
         var carrySettings = new SerializedObject(carrier);
         SerializedProperty offset = carrySettings.FindProperty("carryOffset");
-        if (offset.vector3Value == new Vector3(0, 0.3f, 0.75f))
+        if (offset.vector3Value == new Vector3(0, 0.3f, 0.75f) || offset.vector3Value == new Vector3(0, 0.85f, 0.9f))
         {
-            offset.vector3Value = new Vector3(0, 0.85f, 0.9f);
+            offset.vector3Value = new Vector3(-0.18f, 0.38f, 0.48f);
             carrySettings.ApplyModifiedPropertiesWithoutUndo();
         }
         GetOrAdd<RestaurantInteractionController>(player);
         GetOrAdd<RestaurantInteractionInput>(player);
         GetOrAdd<RestaurantItemView>(player);
+        GetOrAdd<RestaurantCarryAnimation>(player);
         SetReference(GetOrAdd<RestaurantTargetHighlight>(player), "highlightMaterial", AssetDatabase.LoadAssetAtPath<Material>(Root + "/Materials/StationHighlight.mat"));
     }
 
@@ -252,6 +258,13 @@ public static class RestaurantInteractionSetup
         SceneManager.SetActiveScene(scene);
         try
         {
+            foreach (RestaurantGrid grid in Components<RestaurantGrid>(scene))
+            {
+                bool changed = RestaurantCookingSetup.UpgradeTiles(grid, AssetDatabase.LoadAssetAtPath<RestaurantObjectDefinition>(Root + "/Definitions/CookingStove.asset"));
+                changed |= RestaurantTrashSetup.UpgradeTiles(grid, AssetDatabase.LoadAssetAtPath<RestaurantObjectDefinition>(Root + "/Definitions/TrashBin.asset"));
+                if (changed)
+                    RestaurantLevelAuthoring.Rebuild(grid, false);
+            }
             foreach (RestaurantExampleControls controls in Components<RestaurantExampleControls>(scene)) Object.DestroyImmediate(controls.gameObject);
             foreach (RestaurantCarrier carrier in Components<RestaurantCarrier>(scene))
                 if (carrier.GetComponent<NetworkObject>() == null) Object.DestroyImmediate(carrier.gameObject);
@@ -302,20 +315,20 @@ public static class RestaurantInteractionSetup
 
     private static T[] Components<T>(Scene scene) where T : Component => scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<T>(true)).ToArray();
     private static T GetOrAdd<T>(GameObject target) where T : Component => target.TryGetComponent(out T value) ? value : target.AddComponent<T>();
-    private static T Asset<T>(string path) where T : ScriptableObject
+    internal static T Asset<T>(string path) where T : ScriptableObject
     {
         T asset = AssetDatabase.LoadAssetAtPath<T>(path);
         if (asset != null) return asset;
         asset = ScriptableObject.CreateInstance<T>(); AssetDatabase.CreateAsset(asset, path); return asset;
     }
-    private static Material Material(string name, Color color, string shader = "Universal Render Pipeline/Simple Lit")
+    internal static Material Material(string name, Color color, string shader = "Universal Render Pipeline/Simple Lit")
     {
         string path = Root + "/Materials/" + name + ".mat";
         Material material = AssetDatabase.LoadAssetAtPath<Material>(path);
         if (material != null) return material;
         material = new Material(Shader.Find(shader)) { color = color }; AssetDatabase.CreateAsset(material, path); return material;
     }
-    private static void Block(Transform parent, string name, Vector3 position, Vector3 scale, Material material, bool collider)
+    internal static void Block(Transform parent, string name, Vector3 position, Vector3 scale, Material material, bool collider)
     {
         var block = GameObject.CreatePrimitive(PrimitiveType.Cube); block.name = name; block.transform.SetParent(parent, false);
         block.transform.localPosition = position; block.transform.localScale = scale; block.GetComponent<Renderer>().sharedMaterial = material;

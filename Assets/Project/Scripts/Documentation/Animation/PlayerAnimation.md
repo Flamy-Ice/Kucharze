@@ -15,3 +15,11 @@ LobbyPlayer ma rodzica PlayerVisualScale nad PlayerModel. Zmiana proporcji odbyw
 Remote presentation uses PlayerPresentationTimeline: complete timestamped animation samples follow the same render clock as NetworkTransform. Dash progress advances between samples; dash effects start when the delayed animation reaches that dash. PlayerNetworkState applies readings before PlayerAnimation.Update. Owner prediction and local animation keep their existing path.
 
 PlayerPresentationFrame przesyła RequestedVelocity wraz z prędkością rzeczywistą, stanem, kierunkiem modelu i danymi dasha. Oś czasu zachowuje cel do jego znacznika czasu, zamiast wygaszać jego długość przed nadejściem przyszłego zatrzymania lub obrotu. ApplyReplica zapisuje go w RequestedHorizontalVelocity. Zdalna postać może dzięki temu pokazywać normalną animację przy IsMoving = false i zablokowanym przesunięciu. Zmiana formatu wymaga aktualnego buildu po obu stronach połączenia.
+
+## Poza trzymania jedzenia
+
+Restaurant/Presentation/RestaurantCarryAnimation czyta wyłącznie potwierdzony slot RestaurantCarrier, także na replikach. Steruje wagą osobnej warstwy **Restaurant Carry** w istniejącym Player.controller. Warstwa domyślnie ma wagę 0; opcjonalny komponent płynnie włącza ją przy zajętych rękach i wyłącza po odłożeniu, wyrzuceniu lub wyłączeniu komponentu. Nie wybiera ruchu ani nie zmienia PlayerAnimation, wejścia i pozycji gracza.
+
+Assets/Project/Gameplay/Restaurant/Animations/CarryPose.anim to stała poza rąk wyprowadzona ze środka istniejącego rig_interact.anim (0,4 s). Oryginalny klip pozostaje zachowany. Warstwa ma maskę CarryArms i nie nadpisuje nóg, tułowia ani korzenia: podstawowe Idle/Run/Dash pozostają odpowiedzialnością dotychczasowego adaptera. Poza działa również podczas biernego przepychania, a sama obecność jedzenia nie uruchamia animacji chodzenia. Brak zgodnej warstwy w własnym kontrolerze jest bezpiecznie pomijany.
+
+Domyślny Carry Offset (-0.18, 0.38, 0.48) m dopasowuje przedmiot do uniesionej lewej ręki w tej pozie. Generator zastępuje wcześniejsze domyślne offsety (0, 0.3, 0.75) i (0, 0.85, 0.9), zachowując inne jawnie skonfigurowane wartości. Pozycja pozostaje ustawieniem RestaurantCarrier, a warstwa rąk należy do osobnego widoku.

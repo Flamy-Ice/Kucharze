@@ -11,7 +11,7 @@ namespace ModularMovement
         [SerializeField, Min(0.1f), Tooltip("Maximum station-center distance on the XZ plane, in meters.")]
         private float interactionRange = 2.4f;
         [SerializeField, Tooltip("Item position relative to the player's center, in meters.")]
-        private Vector3 carryOffset = new Vector3(0, 0.85f, 0.9f);
+        private Vector3 carryOffset = new Vector3(-0.18f, 0.38f, 0.48f);
         private PlayerRotation rotation;
         public RestaurantItemCatalog Catalog => catalog;
         public RestaurantItem Item { get; private set; }

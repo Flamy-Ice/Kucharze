@@ -1,6 +1,6 @@
-# Restauracja — etap 1: składnik, ręce i blat
+# Restauracja — etap 2: smażenie mięsa
 
-Rozwijamy grę po jednym zatwierdzonym etapie. Obecny zakres to wyjęcie surowego mięsa z lodówki, noszenie jednego przedmiotu, odłożenie na pusty blat i ponowne podniesienie. Wskazanie stanowiska oraz serwerowe rozstrzyganie współdzielonych przedmiotów należą do tego etapu. Smażenie, przepisy, zamówienia, klienci, talerze, nagrody i wyniki są przyszłym zakresem, nie obecną implementacją.
+Rozwijamy grę po jednym zatwierdzonym etapie. Obecny zakres to wyjęcie surowego mięsa z lodówki, noszenie jednego przedmiotu, odłożenie na pusty blat oraz smażenie na kuchence. Wskazanie stanowiska oraz serwerowe rozstrzyganie współdzielonych przedmiotów należą do tego etapu. Składanie przepisów, zamówienia, klienci, talerze, nagrody i wyniki pozostają przyszłym zakresem.
 
 ## Sprawdzenie w Gameplay
 
@@ -16,7 +16,17 @@ Aby sterować drugą postacią padem, zaznacz **Hierarchy > Development Controls
 
 Obrót i animacja zachowują żądany kierunek i tempo również przy blokadzie oraz ślizganiu wzdłuż przeszkody. W+A zawsze oznacza obrót po skosie, nawet gdy collider pozwala przesuwać się tylko w lewo. W przykładzie Rotation Speed = 1080 stopni/s daje szybki, stopniowy obrót (90° w około 0,083 s). Dash wyraźnie przepycha drugiego gracza raz na zryw; domyślna droga swobodnego popchnięcia to około 1,6 m, a ściany nadal blokują ruch. Zwykłe chodzenie w drugiego gracza również go przesuwa, z osobną prędkością Contact Push Speed na PlayerMotor (domyślnie 2 m/s). Zderzenie z blatem, ścianą lub graczem zatrzymuje przesunięcie, ale nie spowalnia animacji. Puszczenie klawiszy zachowuje ostatnio wybrany kierunek. Nie zmienia to fizycznego ruchu, zasięgu interakcji ani zdarzeń kroków.
 
-Kuchenka i zlew pozostają dekoracją; jeszcze nie smażą ani nie myją. Zmiany ruchu, Dash, kamery i układu podłóg nie są częścią tego etapu.
+Kuchenka w tylnym rzędzie pośrodku jest interaktywna: 2 sekundy grzania dają gotowe mięso, następne 3 sekundy je przypalają. Zlew nadal pozostaje dekoracją. Zmiany ruchu, Dash, kamery i układu podłóg nie są częścią tego etapu.
+
+## Smażenie — instrukcja
+
+1. W Gameplay pobierz mięso z lodówki i podejdź do kuchenki w tylnym rzędzie pośrodku. Naciśnij **E / A** (P2: **Enter**), aby je położyć.
+2. Pomarańczowy pasek **COOKING** pokazuje smażenie. Po 2 sekundach mięso staje się brązowe, a zielony pasek **READY** pokazuje czas pozostały do przypalenia.
+3. Naciśnij ponownie, aby zdjąć mięso. Można je podnieść na każdym etapie i odłożyć na blat. Zdjęcie zeruje licznik grzania, zachowując stan mięsa: surowe pozostaje surowe, gotowe pozostaje gotowe, a spalone pozostaje spalone. Po ponownym położeniu surowe potrzebuje pełnych 2 s, a gotowe ma kolejne pełne 3 s do spalenia.
+4. Po łącznie 5 sekundach grzania mięso czernieje, a wskaźnik pokazuje **BURNT**. Nadal można je przenosić i odkładać na blat. Każdy rodzaj niesionego jedzenia można wyrzucić do śmietnika; podawanie potraw pozostaje przyszłym etapem.
+5. Zajęta kuchenka nie przyjmuje drugiej porcji. Gotowego i spalonego mięsa nie można zwrócić do lodówki z surowym zapasem.
+
+Aby zmienić czas: w Project otwórz **Assets > Project > Gameplay > Restaurant > Definitions > MeatCooking**. **Cook Seconds** to czas do gotowości (2 s), **Burn Seconds** to dodatkowy czas do spalenia (3 s). Definicja **CookingStove** działa z istniejącym systemem kafelków. Szczegóły konfiguracji są w [Cooking.md](Cooking.md).
 
 ## Osobny przykład online
 
@@ -34,9 +44,9 @@ Przycisk dotykowy pobrania/odłożenia wykorzystuje istniejący `pickup-button.p
 ## Budowanie własnych stanowisk
 
 - Nowe zasoby są w **Assets/Project/Gameplay/Restaurant/**: modele zastępcze, materiały, katalog składników i definicje kafelkowego wyposażenia.
-- Na kafelku wybierz **Equipment > MeatFridge** albo **InteractionCounter**. Zachowujesz dotychczasowe kopiowanie, obracanie i podgląd kafelków. Własny blat może mieć komponent RestaurantStation z **Kind: Counter**, katalog IngredientCatalog, collider i RestaurantItemView.
+- Na kafelku wybierz **Equipment > MeatFridge**, **InteractionCounter**, **CookingStove** albo **TrashBin**. Zachowujesz dotychczasowe kopiowanie, obracanie i podgląd kafelków. Własny blat może mieć komponent RestaurantStation z **Kind: Counter**, katalog IngredientCatalog, collider i RestaurantItemView.
 - Lodówka ma **Kind: Ingredient Supply** i **Supplied Ingredient: RawMeat**. Model ma punkt zaczepienia u podstawy, na Y = 0. **Item Offset** określa położenie mięsa na blacie w metrach.
-- Na lokalnym graczu znajdują się RestaurantCarrier, RestaurantInteractionController, RestaurantInteractionInput, RestaurantItemView i RestaurantTargetHighlight. Carrier ma **Interaction Range: 2.4 m**, katalog IngredientCatalog i **Carry Offset: (0, 0.85, 0.9) m** względem środka postaci i kierunku jej modelu. Podwyższone położenie poprawia widoczność składnika obok czapki kucharza. Nie dodaje zależności do modułów chodzenia.
+- Na lokalnym graczu znajdują się RestaurantCarrier, RestaurantInteractionController, RestaurantInteractionInput, RestaurantItemView i RestaurantTargetHighlight. Carrier ma **Interaction Range: 2.4 m**, katalog IngredientCatalog i **Carry Offset: (-0.18, 0.38, 0.48) m** względem środka postaci i kierunku jej modelu. Położenie dopasowuje składnik do uniesionej lewej ręki w pozie trzymania. Nie dodaje zależności do modułów chodzenia.
 - W scenie online gracz dodatkowo ma RestaurantPlayerInteractionNetwork na swoim NetworkObject, a każde stanowisko RestaurantStationNetwork i NetworkObject. Dane katalogu muszą być takie same we wszystkich buildach. Przy dodaniu stanowisk do prototypu online wybierz ponownie **Tools > Kucharze > Restaurant > Prepare Ingredient Interaction**, poza Play Mode i po zapisaniu scen. Otwarty prototyp również zapisz i zamknij przed przygotowaniem.
 - Prefab samego składnika zawiera wyłącznie wygląd, bez colliderów, skryptów interakcji ani dodatkowego NetworkObject. Widoki odtwarzają go z potwierdzonego stanu miejsca. Zmiana obrotu/pozycji wyglądu nie przenosi gracza ani nie zmienia właściciela przedmiotu.
 
@@ -44,13 +54,14 @@ Przycisk dotykowy pobrania/odłożenia wykorzystuje istniejący `pickup-button.p
 
 - `Restaurant/Items/`: definicja składnika, jawny katalog identyfikatorów i tożsamość konkretnego przedmiotu.
 - `Restaurant/Carrying/RestaurantCarrier`: jeden slot jednej postaci i parametry zasięgu/noszenia.
-- `Restaurant/Stations/RestaurantStation`: jeden slot blatu lub definicja źródła składnika.
+- `Restaurant/Stations/RestaurantStation`: jeden slot blatu/kuchenki lub definicja źródła składnika.
 - `Restaurant/Interaction/`: niezależne reguły transferu, wybór najbliższego osiągalnego stanowiska i osobny adapter przycisku E / Gamepad buttonSouth. Adapter respektuje przypisane urządzenia oraz blokadę istniejącego PlayerInputActions; nie dopisuje akcji do assetu sterowania ruchem.
-- `Restaurant/Presentation/`: model przedmiotu, lokalna ramka stanowiska i tekst/przycisk HUD.
+- `Restaurant/Cooking/`: definicja etapów, czyste reguły czasu i autorytatywna symulacja kuchenki.
+- `Restaurant/Presentation/`: model przedmiotu, wskaźnik smażenia, lokalna ramka stanowiska i tekst/przycisk HUD.
 - `Restaurant/Networking/`: adaptery NGO i dane replikacji, wszystkie pod `KUCHARZE_ONLINE`.
 - `Restaurant/Editor/` i `Restaurant/Tests/`: konfiguracja przykładów oraz jawnie uruchamiane sprawdzenia.
 
-Serwer sprawdza właściciela wywołującego gracza, aktywność stanowiska, zgodność scen, zasięg XZ i różnicę wysokości, kierunek patrzenia oraz brak przeszkód. Pozostałe postacie nie zasłaniają stanowiska. Żądania są ograniczone czasowo i oznaczone rosnącym numerem. Dla blatów klient podaje znaną rewizję miejsca, a każda akcja podaje oczekiwaną tożsamość przedmiotu w rękach. Nieaktualne żądanie jest odrzucane, więc ponowienie zwrotu nie pobiera przypadkowo nowej porcji. Klient nigdy nie podaje nowej pozycji przedmiotu ani nowego stanu rąk. Format punktów kontrolnych ruchu i żądania interakcji uległ zmianie; wszystkie procesy online muszą używać nowego buildu. Pakiet NGO automatycznie dopisuje nowy prefab InteractionPlayer również do istniejącej wspólnej listy DefaultNetworkPrefabs; prototyp używa dodatkowo własnej jawnej listy. Nie zmieniamy zachowania pakietu ani listy prefabów lobby.
+Serwer sprawdza właściciela wywołującego gracza, aktywność stanowiska, zgodność scen, zasięg XZ i różnicę wysokości, kierunek patrzenia oraz brak przeszkód. Pozostałe postacie nie zasłaniają stanowiska. Żądania są ograniczone czasowo i oznaczone rosnącym numerem. Dla blatów i kuchenek klient podaje znaną rewizję miejsca, a każda akcja podaje oczekiwaną tożsamość przedmiotu w rękach. Nieaktualne żądanie jest odrzucane, więc ponowienie zwrotu nie pobiera przypadkowo nowej porcji. Klient nigdy nie podaje nowej pozycji przedmiotu ani nowego stanu rąk. Format punktów kontrolnych ruchu i żądania interakcji uległ zmianie; wszystkie procesy online muszą używać nowego buildu. Pakiet NGO automatycznie dopisuje nowy prefab InteractionPlayer również do istniejącej wspólnej listy DefaultNetworkPrefabs; prototyp używa dodatkowo własnej jawnej listy. Nie zmieniamy zachowania pakietu ani listy prefabów lobby.
 
 Oba sloty są aktualizowane przed powiadomieniem widoków. Identyfikator mięsa pozostaje ten sam po odłożeniu i podniesieniu. Każde pobranie z lodówki otrzymuje nową tożsamość. Klienci i dołączające osoby dostają bieżący stan przez NetworkVariables. Przy zniszczeniu/despawnie gracza niesiony przedmiot jest usuwany wraz z jego slotem; nie ma jeszcze wyrzucania na ziemię ani odzyskiwania przedmiotu po rozłączeniu. Rozłączenie klienta nie usuwa przedmiotów już odłożonych na blatach.
 
@@ -65,7 +76,7 @@ Na podstawie przekazanego opisu:
 - **Its toilet time:** tortilla → zebranie mięsa z rusztu 1 s → mięso i sałatka → sos ostry, potrząśnięcie 0,5 s i nałożenie 0,5 s → zwinięcie 1 s → ogrzewacz 3 s, kolejne 2 s do spalenia.
 - **Sultan Princess:** analogiczne przygotowanie, sos czekoladowy zamiast ostrego, następnie kocioł 4 s i kolejna 1 s do przekombinowania.
 
-Planowane stany: mięso surowe/gotowe/spalone; ser cały/pocięty; ciasto kulka/płaskie/upieczone/spalone; pomidor cały/ugnieciony/na pizzy; tortilla rozłożona/zwinięta/przypalona/przekombinowana; talerz czysty/z daniem/brudny. Pełne znaczenie i kolejność łączenia na talerzu doprecyzujemy w etapie składania. Nie dopisujemy teraz tych stanów do działającego kodu.
+Zaimplementowano stany mięsa: surowe/gotowe/spalone. Pozostałe planowane stany: ser cały/pocięty; ciasto kulka/płaskie/upieczone/spalone; pomidor cały/ugnieciony/na pizzy; tortilla rozłożona/zwinięta/przypalona/przekombinowana; talerz czysty/z daniem/brudny. Pełne znaczenie i kolejność łączenia na talerzu doprecyzujemy w etapie składania. Nie dopisujemy teraz pozostałych stanów do działającego kodu.
 
 ## Plan poziomów — przyszły zakres
 
@@ -75,8 +86,14 @@ Planowane stany: mięso surowe/gotowe/spalone; ser cały/pocięty; ciasto kulka/
 | Pizza | 5 | 9 | 13 |
 | Kebab | 4 | 7 | 10 |
 
-Liczby oznaczają łączną liczbę klientów podczas zmiany, nie równoczesną liczbę osób. Pierwszym docelowym wariantem jest Burger — 3 minuty. Na tym etapie nie tworzymy dziewięciu grywalnych wariantów ani systemu klientów. Następny osobno zatwierdzany etap to smażenie mięsa.
+Liczby oznaczają łączną liczbę klientów podczas zmiany, nie równoczesną liczbę osób. Pierwszym docelowym wariantem jest Burger — 3 minuty. Na tym etapie nie tworzymy dziewięciu grywalnych wariantów ani systemu klientów. Smażenie mięsa jest etapem obecnym; kolejnym kandydatem do osobnego zatwierdzenia jest składanie burgera.
 
 ## Walidacja
 
 **Tools > Kucharze > Restaurant > Validate Ingredient Rules** sprawdza lokalne reguły bez uruchamiania meczu. `RestaurantInteractionValidation.RunBatch` przygotowuje przykłady, sprawdza reguły i tworzy tymczasowy build. `RestaurantInteractionSmokeProbe` działa tylko z jawnym argumentem testowym `-kucharze-restaurant-host` albo `-kucharze-restaurant-client`; używa lokalnego transportu do sprawdzenia tych samych adapterów NGO. Faktycznie wykonane wyniki i ograniczenia są w [historii walidacji](../Movement/Validation.md).
+
+## Śmietnik i trzymanie jedzenia
+
+Śmietnik stoi w prawym tylnym rogu Gameplay. Podejdź z jedzeniem, spójrz na niego i naciśnij **E / A** (P2: **Enter**). Każdy rodzaj i stan jedzenia znika z rąk; śmietnik niczego nie przechowuje i nie pozwala nic odzyskać. Dwie osoby mogą niezależnie wyrzucać jedzenie. Online decyduje serwer, a ponowione żądanie z nieaktualną tożsamością nie usuwa nowej porcji.
+
+Na własnym kafelku wybierz **Equipment > TrashBin** z Restaurant/Definitions. Prefab zawiera RestaurantStation z **Kind: Trash** i collider. Nie wymaga listy dozwolonych składników. RestaurantCarryAnimation na graczu płynnie włącza warstwę rąk, gdy potwierdzone ręce są zajęte, oraz wyłącza po odłożeniu lub wyrzuceniu. Korzysta z pozy istniejącego rig_interact, maskując nogi i korzeń. **Blend Seconds** ustawia czas przejścia (0,12 s).

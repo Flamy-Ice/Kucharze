@@ -30,6 +30,7 @@ public static class ProjectAssetPaths
     public const string CharacterMeshes = "Assets/Project/Placeholders/Lobby/Characters/Meshes";
     public const string MenuArtwork = "Assets/Project/MainMenu/UI/Artwork";
     public const string MenuButtons = "Assets/Project/MainMenu/UI/Buttons";
+    public const string MenuAudioClips = "Assets/Project/MainMenu/Audio";
     public const string FontSources = "Assets/Project/Shared/UI/Fonts/Sources";
 
     public static string MenuImage(string name)

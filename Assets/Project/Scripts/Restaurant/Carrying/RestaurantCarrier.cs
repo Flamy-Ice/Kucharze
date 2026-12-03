@@ -10,16 +10,20 @@ namespace ModularMovement
         [SerializeField] private RestaurantItemCatalog catalog;
         [SerializeField, Min(0.1f), Tooltip("Maximum station-center distance on the XZ plane, in meters.")]
         private float interactionRange = 2.4f;
-        [SerializeField, Tooltip("Item position relative to the player's center, in meters.")]
-        private Vector3 carryOffset = new Vector3(-0.18f, 0.38f, 0.48f);
+        [SerializeField, Tooltip("Optional point on this player's visual model. Place it in front of the torso.")]
+        private Transform carryPoint;
+        [SerializeField, Tooltip("Fallback position relative to the player's center, in meters, when no Carry Point is assigned.")]
+        private Vector3 carryOffset = new Vector3(0, -0.22f, 0.85f);
         private PlayerRotation rotation;
         public RestaurantItemCatalog Catalog => catalog;
         public RestaurantItem Item { get; private set; }
         public bool HasAuthority { get; private set; } = true;
         public float InteractionRange => Mathf.Max(0.1f, interactionRange);
         public event Action ItemChanged;
-        public Quaternion ItemRotation => Quaternion.LookRotation(Facing, Vector3.up);
-        public Vector3 ItemPosition => transform.position + ItemRotation * carryOffset;
+        public Transform CarryPoint => carryPoint != null && carryPoint.IsChildOf(transform)
+            && carryPoint.GetComponentInParent<RestaurantCarrier>() == this ? carryPoint : null;
+        public Quaternion ItemRotation => CarryPoint != null ? CarryPoint.rotation : Quaternion.LookRotation(Facing, Vector3.up);
+        public Vector3 ItemPosition => CarryPoint != null ? CarryPoint.position : transform.position + ItemRotation * carryOffset;
         public Vector3 Facing
         {
             get

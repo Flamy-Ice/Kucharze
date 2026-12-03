@@ -123,6 +123,7 @@ GameObject:
   - component: {fileID: 7639247753738946313}
   - component: {fileID: 6544317961721048200}
   - component: {fileID: 550508665612858500}
+  - component: {fileID: 2212646193032073433}
   m_Layer: 0
   m_Name: InteractionCounter
   m_TagString: Untagged
@@ -175,6 +176,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4e6bc7a70400bc74c87123cbb81e3813, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ModularMovement.RestaurantItemView
+--- !u!114 &2212646193032073433
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6895485865431774066}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 82e24cff8e4a6614dbc06d27b6cb2928, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ModularMovement.RestaurantAssemblyCounter
+  recipes:
+  - {fileID: 11400000, guid: 75fa204515251194aa334b83b2a3ba10, type: 2}
 --- !u!1 &9161672717430232183
 GameObject:
   m_ObjectHideFlags: 0

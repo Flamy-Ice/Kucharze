@@ -9,6 +9,8 @@ namespace ModularMovement
     public sealed class MenuSoundFeedback : MonoBehaviour, IPointerEnterHandler, IPointerClickHandler,
         ISelectHandler, ISubmitHandler
     {
+        [SerializeField, Tooltip("Uses the start click for an action that opens Play or starts a connection.")]
+        private bool startClick;
         private Selectable control;
         private Button button;
         private Toggle toggle;
@@ -33,7 +35,8 @@ namespace ModularMovement
         // A button can hide its screen before this listener runs, so keep its accepted click audible.
         private void PlayClick()
         {
-            if (control != null && control.IsInteractable() && MenuUISounds.Instance != null) MenuUISounds.Instance.PlayClick();
+            if (control == null || !control.IsInteractable() || MenuUISounds.Instance == null) return;
+            if (startClick) MenuUISounds.Instance.PlayStartClick(); else MenuUISounds.Instance.PlayClick();
         }
         private void OnToggle(bool value) => PlayClick();
         private void OnDropdown(int value) => PlayClick();

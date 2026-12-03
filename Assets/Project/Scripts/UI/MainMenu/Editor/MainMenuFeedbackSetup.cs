@@ -62,10 +62,18 @@ public static class MainMenuFeedbackSetup
                     settings.ApplyModifiedPropertiesWithoutUndo();
                 }
                 if (control.GetComponent<MenuSoundFeedback>() == null) control.gameObject.AddComponent<MenuSoundFeedback>();
+                if (control is Button button)
+                {
+                    bool start = Enumerable.Range(0, button.onClick.GetPersistentEventCount())
+                        .Any(index => new[] { "ShowPlay", "Host", "Join" }.Contains(button.onClick.GetPersistentMethodName(index)));
+                    var feedback = new SerializedObject(control.GetComponent<MenuSoundFeedback>());
+                    feedback.FindProperty("startClick").boolValue = start;
+                    feedback.ApplyModifiedPropertiesWithoutUndo();
+                }
                 if (topLevelToggle) StyleCheckbox((Toggle)control);
             }
         }
-        MenuUISounds sounds = scene.GetRootGameObjects().Select(root => root.GetComponent<MenuUISounds>()).FirstOrDefault(item => item != null);
+        MenuUISounds sounds = scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<MenuUISounds>(true)).FirstOrDefault();
         if (sounds == null)
         {
             var owner = new GameObject("Menu UI Sounds - assign clips here");
@@ -73,6 +81,10 @@ public static class MainMenuFeedbackSetup
             sounds = owner.AddComponent<MenuUISounds>();
         }
         var audio = new SerializedObject(sounds);
+        AssignClipIfEmpty(audio, "hoverClip", "button_hover.mp3");
+        AssignClipIfEmpty(audio, "clickClip", "button_click.mp3");
+        AssignClipIfEmpty(audio, "startClickClip", "button_click_start.mp3");
+        audio.ApplyModifiedPropertiesWithoutUndo();
         SerializedProperty output = audio.FindProperty("outputMixerGroup");
         if (output.objectReferenceValue == null)
         {
@@ -85,6 +97,13 @@ public static class MainMenuFeedbackSetup
         source.spatialBlend = 0;
         source.outputAudioMixerGroup = (AudioMixerGroup)output.objectReferenceValue;
         EditorSceneManager.MarkSceneDirty(scene);
+    }
+
+    private static void AssignClipIfEmpty(SerializedObject audio, string field, string filename)
+    {
+        var property = audio.FindProperty(field);
+        if (property.objectReferenceValue == null)
+            property.objectReferenceValue = AssetDatabase.LoadAssetAtPath<AudioClip>(ProjectAssetPaths.MenuAudioClips + "/" + filename);
     }
 
     public static void StyleCheckbox(Toggle toggle)

@@ -1170,6 +1170,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e910c5ae25cc7924fb4fec2ea5851b58, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ModularMovement.MenuSoundFeedback
+  startClick: 1
 --- !u!114 &220402907
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1993,6 +1994,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e910c5ae25cc7924fb4fec2ea5851b58, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ModularMovement.MenuSoundFeedback
+  startClick: 0
 --- !u!1 &337349767
 GameObject:
   m_ObjectHideFlags: 0
@@ -2155,6 +2157,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e910c5ae25cc7924fb4fec2ea5851b58, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ModularMovement.MenuSoundFeedback
+  startClick: 0
 --- !u!1 &361178465
 GameObject:
   m_ObjectHideFlags: 0
@@ -4717,6 +4720,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e910c5ae25cc7924fb4fec2ea5851b58, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ModularMovement.MenuSoundFeedback
+  startClick: 0
 --- !u!1 &841542368
 GameObject:
   m_ObjectHideFlags: 0
@@ -4958,6 +4962,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e910c5ae25cc7924fb4fec2ea5851b58, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ModularMovement.MenuSoundFeedback
+  startClick: 0
 --- !u!1 &871435297
 GameObject:
   m_ObjectHideFlags: 0
@@ -6707,6 +6712,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e910c5ae25cc7924fb4fec2ea5851b58, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ModularMovement.MenuSoundFeedback
+  startClick: 1
 --- !u!1 &1137716549
 GameObject:
   m_ObjectHideFlags: 0
@@ -6806,6 +6812,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e910c5ae25cc7924fb4fec2ea5851b58, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ModularMovement.MenuSoundFeedback
+  startClick: 0
 --- !u!1 &1147578329
 GameObject:
   m_ObjectHideFlags: 0
@@ -7370,6 +7377,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e910c5ae25cc7924fb4fec2ea5851b58, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ModularMovement.MenuSoundFeedback
+  startClick: 0
 --- !u!1 &1214357169
 GameObject:
   m_ObjectHideFlags: 0
@@ -8406,6 +8414,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e910c5ae25cc7924fb4fec2ea5851b58, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ModularMovement.MenuSoundFeedback
+  startClick: 0
 --- !u!1 &1499808943
 GameObject:
   m_ObjectHideFlags: 0
@@ -8539,6 +8548,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e910c5ae25cc7924fb4fec2ea5851b58, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ModularMovement.MenuSoundFeedback
+  startClick: 0
 --- !u!114 &1543263629
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -8874,6 +8884,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e910c5ae25cc7924fb4fec2ea5851b58, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ModularMovement.MenuSoundFeedback
+  startClick: 0
 --- !u!1 &1583680747
 GameObject:
   m_ObjectHideFlags: 0
@@ -9035,6 +9046,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e910c5ae25cc7924fb4fec2ea5851b58, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ModularMovement.MenuSoundFeedback
+  startClick: 0
 --- !u!1 &1588689860
 GameObject:
   m_ObjectHideFlags: 0
@@ -9430,6 +9442,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e910c5ae25cc7924fb4fec2ea5851b58, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ModularMovement.MenuSoundFeedback
+  startClick: 1
 --- !u!1 &1677417312
 GameObject:
   m_ObjectHideFlags: 0
@@ -11905,10 +11918,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8599288e0490c1a49a8871dcd82d4543, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ModularMovement.MenuUISounds
-  hoverClip: {fileID: 0}
-  clickClip: {fileID: 0}
+  hoverClip: {fileID: 8300000, guid: 513588595f7287c4bbe5497bdeb53deb, type: 3}
+  clickClip: {fileID: 8300000, guid: d4c2c6712fda54244ac0fb79f7581a36, type: 3}
+  startClickClip: {fileID: 8300000, guid: 7019b61dd2ecfa348bd7ff0ec16978fc, type: 3}
   outputMixerGroup: {fileID: -4757237335097505805, guid: 0ba3cd64f5ac0b148be99de3d8836fa2, type: 2}
   volume: 0.7
+  hoverVolumeMultiplier: 0.2
   minimumHoverInterval: 0.04
 --- !u!82 &2078459932
 AudioSource:
@@ -12259,6 +12274,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e910c5ae25cc7924fb4fec2ea5851b58, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ModularMovement.MenuSoundFeedback
+  startClick: 0
 --- !u!1 &2146735144
 GameObject:
   m_ObjectHideFlags: 0

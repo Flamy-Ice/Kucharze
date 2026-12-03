@@ -40,6 +40,9 @@ public static class RestaurantInteractionSetup
         RestaurantCarryAnimationSetup.Prepare();
         RestaurantObjectDefinition counter = CreateStation("InteractionCounter", catalog, false);
         RestaurantObjectDefinition fridge = CreateStation("MeatFridge", catalog, true);
+        RestaurantBurgerSetup.PrepareAssets(catalog);
+        RestaurantMatchaSetup.PrepareAssets(catalog);
+        RestaurantBurgerSetup.ConfigureCounter(AssetDatabase.LoadAssetAtPath<RestaurantAssemblyDefinition>(Root + "/Definitions/BurgerAssembly.asset"));
         Scene previous = SceneManager.GetActiveScene();
         Scene scene = SceneManager.GetSceneByPath(ProjectAssetPaths.GameplayExampleScene);
         bool opened = !scene.IsValid() || !scene.isLoaded;
@@ -52,6 +55,7 @@ public static class RestaurantInteractionSetup
             var originalCounter = AssetDatabase.LoadAssetAtPath<RestaurantObjectDefinition>(ProjectAssetPaths.LevelBuildingAssets + "/Definitions/Counter.asset");
             RestaurantCookingSetup.UpgradeTiles(grid, stove);
             RestaurantTrashSetup.UpgradeTiles(grid, trash);
+            RestaurantBurgerSetup.UpgradeTiles(grid);
             foreach (RestaurantTile tile in RestaurantLevelAuthoring.Tiles(grid))
             {
                 if (tile.Equipment != originalCounter && tile.Equipment != counter) continue;
@@ -59,6 +63,7 @@ public static class RestaurantInteractionSetup
             }
             if (!RestaurantLevelAuthoring.Tiles(grid).Any(tile => tile.Equipment == fridge))
                 throw new InvalidOperationException("Choose a tile for MeatFridge; the example's original fridge position is no longer available.");
+            RestaurantMatchaSetup.UpgradeScene(grid);
             RestaurantLevelAuthoring.Rebuild(grid, false);
             var players = Components<PlayerContext>(scene).OrderBy(player => player.name).ToArray();
             foreach (PlayerContext player in players) AddPlayerComponents(player.gameObject, catalog);
@@ -72,6 +77,7 @@ public static class RestaurantInteractionSetup
             CreateOnlineExample(scene, catalog);
 #endif
             AssetDatabase.SaveAssets();
+            RestaurantMatchaSetup.RemovePreviewAssets();
             Debug.Log("Ingredient interaction ready in Gameplay and the separate RestaurantInteractionOnline prototype.");
         }
         finally
@@ -170,15 +176,19 @@ public static class RestaurantInteractionSetup
         SetReference(carrier, "catalog", catalog);
         var carrySettings = new SerializedObject(carrier);
         SerializedProperty offset = carrySettings.FindProperty("carryOffset");
-        if (offset.vector3Value == new Vector3(0, 0.3f, 0.75f) || offset.vector3Value == new Vector3(0, 0.85f, 0.9f))
+        if (offset.vector3Value == new Vector3(0, 0.3f, 0.75f) || offset.vector3Value == new Vector3(0, 0.85f, 0.9f)
+            || offset.vector3Value == new Vector3(-0.18f, 0.38f, 0.48f))
         {
-            offset.vector3Value = new Vector3(-0.18f, 0.38f, 0.48f);
+            offset.vector3Value = new Vector3(0, -0.22f, 0.85f);
             carrySettings.ApplyModifiedPropertiesWithoutUndo();
         }
+        RestaurantCarryPointSetup.Prepare(carrier);
         GetOrAdd<RestaurantInteractionController>(player);
         GetOrAdd<RestaurantInteractionInput>(player);
         GetOrAdd<RestaurantItemView>(player);
         GetOrAdd<RestaurantCarryAnimation>(player);
+        GetOrAdd<RestaurantPreparationAction>(player);
+        GetOrAdd<RestaurantPreparationAnimation>(player);
         SetReference(GetOrAdd<RestaurantTargetHighlight>(player), "highlightMaterial", AssetDatabase.LoadAssetAtPath<Material>(Root + "/Materials/StationHighlight.mat"));
     }
 
@@ -262,6 +272,8 @@ public static class RestaurantInteractionSetup
             {
                 bool changed = RestaurantCookingSetup.UpgradeTiles(grid, AssetDatabase.LoadAssetAtPath<RestaurantObjectDefinition>(Root + "/Definitions/CookingStove.asset"));
                 changed |= RestaurantTrashSetup.UpgradeTiles(grid, AssetDatabase.LoadAssetAtPath<RestaurantObjectDefinition>(Root + "/Definitions/TrashBin.asset"));
+                changed |= RestaurantBurgerSetup.UpgradeTiles(grid);
+                changed |= RestaurantMatchaSetup.UpgradeScene(grid);
                 if (changed)
                     RestaurantLevelAuthoring.Rebuild(grid, false);
             }

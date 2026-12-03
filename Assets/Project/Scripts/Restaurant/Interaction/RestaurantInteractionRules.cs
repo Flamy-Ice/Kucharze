@@ -28,6 +28,7 @@ namespace ModularMovement
         public static bool TryInteract(RestaurantCarrier carrier, RestaurantStation station)
         {
             if (!CanReach(carrier, station) || !carrier.HasAuthority || !station.HasAuthority) return false;
+            if (station.TryGetComponent(out RestaurantPreparationStation preparation) && preparation.IsWorking) return false;
             RestaurantItem held = carrier.Item;
             if (station.Kind == RestaurantStationKind.Trash)
             {
@@ -42,7 +43,15 @@ namespace ModularMovement
                     || carrier.Catalog.Find(station.SuppliedIngredient.Identifier) != station.SuppliedIngredient) return false;
                 if (!held.IsEmpty)
                 {
-                    if (held.Definition != station.SuppliedIngredient) return false;
+                    if (held.Definition != station.SuppliedIngredient)
+                    {
+                        if (!station.TryGetComponent(out RestaurantAssemblyCounter supplyAssembly)
+                            || !supplyAssembly.TryGetResult(new RestaurantItem(nextItemIdentifier, station.SuppliedIngredient), held, out var suppliedResult)) return false;
+                        nextItemIdentifier++;
+                        carrier.SetItem(suppliedResult);
+                        carrier.NotifyChanged();
+                        return true;
+                    }
                     // Returning an ingredient puts it back into the unlimited stock, freeing the hands.
                     carrier.SetItem(default);
                     carrier.NotifyChanged();
@@ -53,7 +62,20 @@ namespace ModularMovement
                 return true;
             }
             RestaurantItem stored = station.Item;
+            if (!held.IsEmpty && !stored.IsEmpty && (station.Kind == RestaurantStationKind.Counter || station.Kind == RestaurantStationKind.Stove
+                    || station.Kind == RestaurantStationKind.Preparation)
+                && station.TryGetComponent(out RestaurantAssemblyCounter assembly) && assembly.TryGetResult(stored, held, out var assembled))
+            {
+                // Commit both slots before either view sees the combined result.
+                carrier.SetItem(default);
+                station.SetItem(assembled);
+                carrier.NotifyChanged();
+                station.NotifyChanged();
+                return true;
+            }
             if (held.IsEmpty == stored.IsEmpty) return false;
+            if (!held.IsEmpty && station.Kind == RestaurantStationKind.Preparation
+                && (preparation == null || !preparation.CanAccept(held))) return false;
             if (!held.IsEmpty && station.Kind == RestaurantStationKind.Stove
                 && (!station.TryGetComponent(out RestaurantStove stove) || !stove.CanAccept(held))) return false;
             // Removing food clears heating time, while keeping its identity and preparation stage.

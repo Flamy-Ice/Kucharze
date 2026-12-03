@@ -12,6 +12,7 @@ namespace ModularMovement
         private InputActionMap actionMap;
         private RestaurantInteractionController controller;
         private PlayerInputActions movementInput;
+        private bool wasHeld;
         public string KeyboardBinding => keyboardBinding;
         public string ButtonHint => interact != null ? interact.GetBindingDisplayString(0) + " / A" : "Interact";
         public void SetKeyboardBinding(string binding)
@@ -36,10 +37,12 @@ namespace ModularMovement
         }
         private void Update()
         {
-            if (!controller.CanRequest || !Application.isFocused) return;
+            if (!controller.CanRequest || !Application.isFocused) { controller.CancelInteraction(); wasHeld = false; return; }
             actionMap.devices = movementInput != null ? movementInput.AssignedDevices : null;
-            if (interact.WasPressedThisFrame()) controller.Interact();
+            bool pressed = interact.IsPressed();
+            if (pressed != wasHeld) controller.SetInteractionHeld(pressed);
+            wasHeld = pressed;
         }
-        private void OnDisable() { actionMap?.Dispose(); actionMap = null; interact = null; }
+        private void OnDisable() { if (controller != null) controller.CancelInteraction(); wasHeld = false; actionMap?.Dispose(); actionMap = null; interact = null; }
     }
 }

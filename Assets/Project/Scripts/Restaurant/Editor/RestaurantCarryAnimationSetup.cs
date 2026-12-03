@@ -6,29 +6,29 @@ using UnityEditor;
 using UnityEditor.Animations;
 using UnityEngine;
 
-// Samples the existing interact clip into an arms-only holding pose, preserving the original animation.
+// Bakes the balanced starting pose of the throw clip into a still, arms-only carrying pose.
 public static class RestaurantCarryAnimationSetup
 {
     public static void Prepare()
     {
         string folder = RestaurantInteractionSetup.Root + "/Animations";
         ProjectAssetPaths.EnsureFolder(folder);
-        var source = AssetDatabase.LoadAssetAtPath<AnimationClip>("Assets/Project/Shared/Characters/Animations/Clips/rig_interact.anim");
-        if (source == null) throw new InvalidOperationException("The existing rig_interact clip is missing.");
+        var source = AssetDatabase.LoadAssetAtPath<AnimationClip>("Assets/Project/Shared/Characters/Animations/Clips/rig_throw.anim");
+        if (source == null) throw new InvalidOperationException("The existing rig_throw clip is missing.");
         var clip = AssetDatabase.LoadAssetAtPath<AnimationClip>(folder + "/CarryPose.anim");
         var bindings = AnimationUtility.GetCurveBindings(source).Where(binding => binding.type == typeof(Transform) && IsArmPath(binding.path)).ToArray();
-        if (bindings.Length == 0) throw new InvalidOperationException("rig_interact has no arm curves.");
-        if (clip == null)
+        if (bindings.Length == 0) throw new InvalidOperationException("The carrying source has no arm curves.");
+        bool createClip = clip == null;
+        if (createClip) clip = new AnimationClip { name = "Carry Pose", frameRate = source.frameRate };
+        clip.ClearCurves();
+        foreach (var binding in bindings)
         {
-            clip = new AnimationClip { name = "Carry Pose", frameRate = source.frameRate };
-            foreach (var binding in bindings)
-            {
-                float value = AnimationUtility.GetEditorCurve(source, binding).Evaluate(source.length * 0.5f);
-                AnimationUtility.SetEditorCurve(clip, binding, AnimationCurve.Constant(0, 1, value));
-            }
-            var settings = AnimationUtility.GetAnimationClipSettings(clip); settings.loopTime = true; AnimationUtility.SetAnimationClipSettings(clip, settings);
-            AssetDatabase.CreateAsset(clip, folder + "/CarryPose.anim");
+            float value = AnimationUtility.GetEditorCurve(source, binding).Evaluate(0);
+            AnimationUtility.SetEditorCurve(clip, binding, AnimationCurve.Constant(0, 1, value));
         }
+        var settings = AnimationUtility.GetAnimationClipSettings(clip); settings.loopTime = true; AnimationUtility.SetAnimationClipSettings(clip, settings);
+        if (createClip) AssetDatabase.CreateAsset(clip, folder + "/CarryPose.anim");
+        else EditorUtility.SetDirty(clip);
         var mask = AssetDatabase.LoadAssetAtPath<AvatarMask>(folder + "/CarryArms.mask");
         if (mask == null)
         {

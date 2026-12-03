@@ -12,8 +12,12 @@ namespace ModularMovement
         private AudioClip hoverClip;
         [SerializeField, Tooltip("Sound played when an available control is activated.")]
         private AudioClip clickClip;
+        [SerializeField, Tooltip("Sound used by Play, Host and Join actions. Falls back to the normal click when empty.")]
+        private AudioClip startClickClip;
         [SerializeField] private AudioMixerGroup outputMixerGroup;
         [SerializeField, Range(0f, 1f)] private float volume = 0.7f;
+        [SerializeField, Range(0f, 1f), Tooltip("Hover loudness relative to clicks. 0.2 applies about 14 dB of attenuation.")]
+        private float hoverVolumeMultiplier = 0.2f;
         [SerializeField, Min(0f)] private float minimumHoverInterval = 0.04f;
         private AudioSource source;
         private float nextHoverTime;
@@ -29,6 +33,8 @@ namespace ModularMovement
             {
                 if (hoverClip != null) instance.hoverClip = hoverClip;
                 if (clickClip != null) instance.clickClip = clickClip;
+                if (startClickClip != null) instance.startClickClip = startClickClip;
+                instance.hoverVolumeMultiplier = hoverVolumeMultiplier;
                 Destroy(gameObject);
                 return;
             }
@@ -47,15 +53,16 @@ namespace ModularMovement
         {
             if (Time.unscaledTime < nextHoverTime || hoverClip == null) return;
             nextHoverTime = Time.unscaledTime + Mathf.Max(0f, minimumHoverInterval);
-            Play(hoverClip);
+            Play(hoverClip, hoverVolumeMultiplier);
         }
 
         public void PlayClick() => Play(clickClip);
+        public void PlayStartClick() => Play(startClickClip != null ? startClickClip : clickClip);
 
-        private void Play(AudioClip clip)
+        private void Play(AudioClip clip, float multiplier = 1f)
         {
             if (clip != null && source != null && isActiveAndEnabled && source.isActiveAndEnabled)
-                source.PlayOneShot(clip, Mathf.Clamp01(volume));
+                source.PlayOneShot(clip, Mathf.Clamp01(volume) * Mathf.Clamp01(multiplier));
         }
 
         private void OnDestroy() { if (instance == this) instance = null; }

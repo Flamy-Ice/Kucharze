@@ -13,7 +13,7 @@ namespace ModularMovement
             var stove = UnityEngine.Object.FindObjectsByType<RestaurantStove>().Single();
             var station = stove.GetComponent<RestaurantStation>();
             var view = stove.GetComponent<RestaurantCookingView>();
-            var supply = UnityEngine.Object.FindObjectsByType<RestaurantStation>().Single(item => item.Kind == RestaurantStationKind.IngredientSupply);
+            var supply = UnityEngine.Object.FindObjectsByType<RestaurantStation>().Single(item => item.Kind == RestaurantStationKind.IngredientSupply && item.SuppliedIngredient != null && item.SuppliedIngredient.Identifier == 1);
             var counter = UnityEngine.Object.FindObjectsByType<RestaurantStation>().First(item => item.Kind == RestaurantStationKind.Counter && item.Item.IsEmpty);
             Require(!actor.Item.IsEmpty && actor.Item.Definition == stove.Cooking.Raw, "Cooking test needs the previously carried raw meat.");
             ulong identity = actor.Item.Identifier;

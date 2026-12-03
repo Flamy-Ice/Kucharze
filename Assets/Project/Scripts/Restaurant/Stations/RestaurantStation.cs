@@ -5,7 +5,7 @@ using UnityEngine;
 namespace ModularMovement
 {
     // Holds one counter slot or describes an unlimited ingredient supply.
-    public enum RestaurantStationKind { Counter, IngredientSupply, Stove, Trash }
+    public enum RestaurantStationKind { Counter, IngredientSupply, Stove, Trash, Preparation }
 
     [DisallowMultipleComponent, AddComponentMenu("Kucharze/Restaurant/Station")]
     public sealed class RestaurantStation : MonoBehaviour, IRestaurantItemSlot

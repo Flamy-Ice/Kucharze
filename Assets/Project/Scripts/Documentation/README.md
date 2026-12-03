@@ -2,6 +2,7 @@
 
 - [Restauracja: interakcje, smażenie i plan przepisów](Restaurant/README.md)
 - [Kuchenka: reguły, konfiguracja i synchronizacja](Restaurant/Cooking.md)
+- [Składanie burgera: talerze, bułki i przepis](Restaurant/Assembly.md)
 
 - [Budowanie restauracji: kafelki, ściany i kamera](LevelBuilding/README.md)
 

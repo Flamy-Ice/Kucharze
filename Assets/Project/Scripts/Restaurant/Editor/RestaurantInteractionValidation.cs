@@ -15,6 +15,8 @@ public static class RestaurantInteractionValidation
         RestaurantInteractionSetup.PrepareBatch();
         CheckRules();
         RestaurantCookingValidation.CheckRules();
+        RestaurantBurgerValidation.CheckRules();
+        RestaurantMatchaValidation.CheckRules();
         RestaurantInteractionSetup.BuildTest();
     }
 
@@ -24,6 +26,8 @@ public static class RestaurantInteractionValidation
         RestaurantInteractionSetup.PrepareBatch();
         CheckRules();
         RestaurantCookingValidation.CheckRules();
+        RestaurantBurgerValidation.CheckRules();
+        RestaurantMatchaValidation.CheckRules();
         EditorApplication.EnterPlaymode();
     }
 

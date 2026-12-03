@@ -27,10 +27,19 @@ namespace ModularMovement
                     "Holding food did not enable the carry layer.");
                 Require(Quaternion.Angle(idleArm, bone.localRotation) > 2, "The carry layer did not change the actual arm pose.");
                 Require(actor.GetComponent<PlayerAnimation>().CurrentState == PlayerAnimation.IdleState, "Holding food started leg locomotion.");
+                var leftHand = animator.GetComponentsInChildren<Transform>().First(item => item.name == "hand.l");
+                var rightHand = animator.GetComponentsInChildren<Transform>().First(item => item.name == "hand.r");
+                Vector3 left = leftHand.position - actor.transform.position;
+                Vector3 right = rightHand.position - actor.transform.position;
+                Require(left.y < 0.05f && right.y < 0.05f && Mathf.Abs(left.y - right.y) < 0.1f
+                    && Vector3.Dot(left, actor.Facing) > 0.2f && Vector3.Dot(right, actor.Facing) > 0.2f,
+                    "Both hands must stay low and in front while carrying.");
                 if (kind == 1)
                 {
-                    Transform hand = animator.GetComponentsInChildren<Transform>().First(item => item.name == "hand.l");
-                    Require(Vector3.Distance(actor.ItemPosition, hand.position) < 0.25f, "Food was not positioned near the holding hand.");
+                    Require(actor.CarryPoint != null && Vector3.Distance(actor.ItemPosition, actor.CarryPoint.position) < 0.001f,
+                        "Food did not follow its saved carry point.");
+                    Vector3 carried = actor.ItemPosition - actor.transform.position;
+                    Require(carried.y < 0 && Vector3.Dot(carried, actor.Facing) > 0.6f, "Food was not held low in front of the torso.");
                     var resolver = actor.GetComponent<PlayerMovementResolver>(); resolver.SimulationEnabled = true; resolver.ManualSimulation = true;
                     Vector3 start = actor.transform.position;
                     var foot = animator.GetComponentsInChildren<Transform>().First(item => item.name == "foot.l");

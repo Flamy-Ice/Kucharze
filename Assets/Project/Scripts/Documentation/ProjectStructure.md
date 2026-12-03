@@ -8,6 +8,8 @@ Assets/
     MainMenu/UI/
       Artwork/                 # Tło, logo i grafika panelu
       Buttons/                 # Grafiki przycisków
+    MainMenu/Audio/             # Hover, klik i klik startowy interfejsu
+    Tutaj wstawic prosze/      # Folder dostaw materiałów od zespołu
     Lobby/Prefabs/
       Networking/              # Połączenie, sesja i lista prefabów lobby
       Characters/              # LobbyPlayer
@@ -20,7 +22,7 @@ Assets/
         Definitions/           # Stany mięsa, grzanie, katalog i wyposażenie interaktywne
         Prefabs/               # Lodówka, blat, kuchenka, kosz, mięso i gracz prototypu online
         Materials/
-        Animations/            # Poza trzymania z rig_interact i maska rąk
+        Animations/            # Poza trzymania, maska rąk i pełny rig_interact do polewania matchą
       Prefabs/
         Characters/            # Player
         Cameras/               # Kamera rozgrywki
@@ -66,7 +68,7 @@ Assets/
       Economy/
       LevelBuilding/           # Konfiguracja siatki i narzędzia Editor
       Camera/                  # Kamera restauracji niezależna od ruchu i Netcode
-      Restaurant/              # Items, Carrying, Stations, Cooking, Interaction, Presentation, Networking, Editor, Tests
+      Restaurant/              # Items, Carrying, Stations, Cooking, Assembly, Interaction, Presentation, Networking, Editor, Tests
       Editor/ProjectStructure/ # Wspólne ścieżki, organizator i walidator
       Documentation/
   ThirdParty/                  # Dodatki od zewnętrznych autorów

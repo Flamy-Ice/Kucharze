@@ -55,7 +55,7 @@ namespace ModularMovement
             if (stove == null)
             {
                 var stations = FindObjectsByType<RestaurantStation>();
-                supply = stations.Single(item => item.Kind == RestaurantStationKind.IngredientSupply);
+                supply = stations.Single(item => item.Kind == RestaurantStationKind.IngredientSupply && item.SuppliedIngredient != null && item.SuppliedIngredient.Identifier == 1);
                 stove = stations.Single(item => item.Kind == RestaurantStationKind.Stove);
                 trash = stations.Single(item => item.Kind == RestaurantStationKind.Trash);
                 counter = stations.Where(item => item.Kind == RestaurantStationKind.Counter && Mathf.Abs(item.transform.position.z) < 0.1f)

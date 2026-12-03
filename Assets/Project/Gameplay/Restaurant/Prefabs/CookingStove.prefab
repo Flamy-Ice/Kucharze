@@ -461,6 +461,7 @@ GameObject:
   - component: {fileID: 6024391060520764715}
   - component: {fileID: 6946972499148908411}
   - component: {fileID: 7551870070779263422}
+  - component: {fileID: 7563703535076704788}
   m_Layer: 0
   m_Name: CookingStove
   m_TagString: Untagged
@@ -542,6 +543,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8bc8f9f9c01059c43bdc31cb1cdfeeab, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ModularMovement.RestaurantCookingView
+--- !u!114 &7563703535076704788
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7057179475141666397}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 82e24cff8e4a6614dbc06d27b6cb2928, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ModularMovement.RestaurantAssemblyCounter
+  recipes:
+  - {fileID: 11400000, guid: 75fa204515251194aa334b83b2a3ba10, type: 2}
 --- !u!1 &7678512319017968462
 GameObject:
   m_ObjectHideFlags: 0

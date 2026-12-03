@@ -10,11 +10,12 @@ namespace ModularMovement
         [SerializeField] private RestaurantCookingDefinition cooking;
         private RestaurantStation station;
         public RestaurantCookingDefinition Cooking => cooking;
-        public bool CanAccept(RestaurantItem item) => isActiveAndEnabled && cooking != null && cooking.Supports(item);
+        public bool CanAccept(RestaurantItem item) => isActiveAndEnabled && !item.IsEmpty;
+        public bool CanHeat(RestaurantItem item) => isActiveAndEnabled && cooking != null && cooking.Supports(item);
         private void Awake() => station = GetComponent<RestaurantStation>();
         private void Update()
         {
-            if (station == null || !station.isActiveAndEnabled || !station.HasAuthority || station.Kind != RestaurantStationKind.Stove || !CanAccept(station.Item)) return;
+            if (station == null || !station.isActiveAndEnabled || !station.HasAuthority || station.Kind != RestaurantStationKind.Stove || !CanHeat(station.Item)) return;
             RestaurantItem next = RestaurantCookingRules.Advance(cooking, station.Item, Time.deltaTime);
             if (next.Definition != station.Item.Definition || next.HeatingSeconds != station.Item.HeatingSeconds) station.ApplyCooking(next);
         }

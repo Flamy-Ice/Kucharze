@@ -6,10 +6,12 @@ namespace ModularMovement
 {
     // Accepts owner interaction requests; only the server may change food ownership.
     [DisallowMultipleComponent, RequireComponent(typeof(NetworkObject), typeof(RestaurantCarrier), typeof(RestaurantInteractionController))]
-    public sealed class RestaurantPlayerInteractionNetwork : NetworkBehaviour, IRestaurantInteractionRequester
+    public sealed class RestaurantPlayerInteractionNetwork : NetworkBehaviour, IRestaurantInteractionRequester, IRestaurantPreparationRequester
     {
         private readonly NetworkVariable<RestaurantItemNetworkState> held = new NetworkVariable<RestaurantItemNetworkState>();
+        private readonly NetworkVariable<bool> working = new NetworkVariable<bool>();
         private RestaurantCarrier carrier;
+        private RestaurantPreparationAction preparation;
         private uint nextSequence;
         private uint lastSequence;
         private float nextAcceptedTime;
@@ -18,14 +20,26 @@ namespace ModularMovement
         {
             carrier = GetComponent<RestaurantCarrier>();
             carrier.SetAuthority(false);
+            preparation = GetComponent<RestaurantPreparationAction>();
+            if (preparation != null) preparation.SetRequester(this);
             GetComponent<RestaurantInteractionController>().SetRequester(this);
         }
         public override void OnNetworkSpawn()
         {
             carrier.SetAuthority(IsServer);
-            if (IsServer) { carrier.ApplyReplica(default); carrier.ItemChanged += Publish; Publish(); }
-            else { held.OnValueChanged += Changed; Changed(default, held.Value); }
+            if (IsServer)
+            {
+                carrier.ApplyReplica(default); carrier.ItemChanged += Publish; Publish();
+                if (preparation != null) { preparation.WorkingChanged += PublishWorking; PublishWorking(); }
+            }
+            else
+            {
+                held.OnValueChanged += Changed; Changed(default, held.Value);
+                working.OnValueChanged += WorkingChanged; WorkingChanged(false, working.Value);
+            }
         }
+        private void PublishWorking() => working.Value = preparation != null && preparation.IsWorking;
+        private void WorkingChanged(bool previous, bool current) { if (preparation != null) preparation.ApplyWorking(current); }
         private void Publish() => held.Value = new RestaurantItemNetworkState(carrier.Item);
         private void Changed(RestaurantItemNetworkState previous, RestaurantItemNetworkState current) => carrier.ApplyReplica(current.Resolve(carrier.Catalog));
         public void RequestInteraction(RestaurantStation station)
@@ -44,15 +58,42 @@ namespace ModularMovement
             if (Time.unscaledTime < nextAcceptedTime || !NetworkManager.SpawnManager.SpawnedObjects.TryGetValue(stationIdentifier, out NetworkObject target)) return;
             RestaurantStation station = target.GetComponent<RestaurantStation>();
             if (station == null || target.GetComponent<RestaurantStationNetwork>() == null
-                || (station.Kind == RestaurantStationKind.Counter || station.Kind == RestaurantStationKind.Stove)
+                || (station.Kind == RestaurantStationKind.Counter || station.Kind == RestaurantStationKind.Stove || station.Kind == RestaurantStationKind.Preparation)
                     && expectedRevision != station.Revision) return;
             nextAcceptedTime = Time.unscaledTime + 0.12f;
             RestaurantInteractionRules.TryInteract(carrier, station);
+        }
+        public void RequestPreparation(RestaurantStation station, bool pressed)
+        {
+            if (!CanRequest || preparation == null) return;
+            if (!pressed) { PrepareRpc(0, 0, 0, false, ++nextSequence); return; }
+            var adapter = station != null ? station.GetComponent<RestaurantStationNetwork>() : null;
+            if (adapter == null || !adapter.IsSpawned || station.Item.IsEmpty) return;
+            PrepareRpc(adapter.NetworkObjectId, station.Revision, station.Item.Identifier, true, ++nextSequence);
+        }
+        [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Owner)]
+        private void PrepareRpc(ulong stationIdentifier, uint revision, ulong itemIdentifier, bool pressed, uint sequence, RpcParams rpcParams = default)
+        {
+            if (!IsServer || preparation == null || rpcParams.Receive.SenderClientId != OwnerClientId || sequence <= lastSequence) return;
+            lastSequence = sequence;
+            if (!pressed) { preparation.CancelAuthoritative(); return; }
+            if (!carrier.Item.IsEmpty || !NetworkManager.SpawnManager.SpawnedObjects.TryGetValue(stationIdentifier, out var target)) return;
+            var station = target.GetComponent<RestaurantStation>();
+            if (station == null || target.GetComponent<RestaurantStationNetwork>() == null || station.Revision != revision
+                || station.Item.IsEmpty || station.Item.Identifier != itemIdentifier) return;
+            preparation.RefreshAuthoritative(station);
         }
         public override void OnNetworkDespawn()
         {
             carrier.ItemChanged -= Publish;
             held.OnValueChanged -= Changed;
+            working.OnValueChanged -= WorkingChanged;
+            if (preparation != null)
+            {
+                preparation.WorkingChanged -= PublishWorking;
+                if (IsServer) preparation.CancelAuthoritative();
+                preparation.ApplyWorking(false);
+            }
             carrier.SetAuthority(false);
             carrier.ApplyReplica(default);
         }

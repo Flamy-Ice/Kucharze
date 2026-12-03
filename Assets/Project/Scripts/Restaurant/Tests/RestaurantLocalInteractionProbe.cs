@@ -41,7 +41,7 @@ namespace ModularMovement
             while (keyboardChecks.MoveNext()) yield return keyboardChecks.Current;
             IEnumerator contacts = RestaurantDashContactChecks.Run(actor, other);
             while (contacts.MoveNext()) yield return contacts.Current;
-            RestaurantStation supply = FindObjectsByType<RestaurantStation>().Single(station => station.Kind == RestaurantStationKind.IngredientSupply);
+            RestaurantStation supply = FindObjectsByType<RestaurantStation>().Single(station => station.Kind == RestaurantStationKind.IngredientSupply && station.SuppliedIngredient != null && station.SuppliedIngredient.Identifier == 1);
             RestaurantStation counter = FindObjectsByType<RestaurantStation>().Where(station => station.Kind == RestaurantStationKind.Counter && Mathf.Abs(station.transform.position.z) < 0.1f)
                 .OrderBy(station => station.transform.position.x).First();
             IEnumerator locomotion = CheckBlockedLocomotion(actor, counter);
@@ -87,6 +87,12 @@ namespace ModularMovement
             while (cooking.MoveNext()) yield return cooking.Current;
             IEnumerator disposal = RestaurantDisposalChecks.Run(actor, other);
             while (disposal.MoveNext()) yield return disposal.Current;
+            IEnumerator burger = RestaurantBurgerChecks.Run(actor, other);
+            while (burger.MoveNext()) yield return burger.Current;
+            IEnumerator flexible = RestaurantFlexibleAssemblyChecks.Run(actor, other);
+            while (flexible.MoveNext()) yield return flexible.Current;
+            IEnumerator surfaces = RestaurantAssemblySurfaceChecks.Run(actor);
+            while (surfaces.MoveNext()) yield return surfaces.Current;
             Capture(Camera.main);
         }
         private static void Place(RestaurantCarrier carrier, Vector3 position)

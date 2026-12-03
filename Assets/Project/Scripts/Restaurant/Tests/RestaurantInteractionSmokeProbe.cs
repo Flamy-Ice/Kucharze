@@ -95,7 +95,7 @@ namespace ModularMovement
             if (supply == null)
             {
                 RestaurantStation[] stations = FindObjectsByType<RestaurantStation>();
-                supply = stations.Single(station => station.Kind == RestaurantStationKind.IngredientSupply);
+                supply = stations.Single(station => station.Kind == RestaurantStationKind.IngredientSupply && station.SuppliedIngredient != null && station.SuppliedIngredient.Identifier == 1);
                 RestaurantStation[] counters = stations.Where(station => station.Kind == RestaurantStationKind.Counter && Mathf.Abs(station.transform.position.z) < 0.1f)
                     .OrderBy(station => station.transform.position.x).ToArray();
                 Require(counters.Length >= 2, "Two island counters are needed.");

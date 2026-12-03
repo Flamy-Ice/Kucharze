@@ -1,6 +1,6 @@
 # Smażenie mięsa — zatwierdzony etap 2
 
-Zakres: smażenie pojedynczej porcji, jej zdjęcie, przeniesienie, ponowne grzanie i przypalenie. Nie dodano składania burgerów, klientów, talerzy, zmywania, nagród ani wyników.
+Zakres: smażenie pojedynczej porcji, jej zdjęcie, przeniesienie, ponowne grzanie i przypalenie. Składanie burgera i czyste talerze dodano w kolejnym etapie, opisanym w [Assembly.md](Assembly.md). Klienci, zmywanie, nagrody i wyniki pozostają poza tym modułem.
 
 ## Reguły i dane
 
@@ -30,3 +30,7 @@ Dodanie HeatingSeconds zmienia format danych przedmiotów online: host i klienci
 ## Zmiana licznika po zdjęciu
 
 Zgodnie z najnowszą decyzją zdjęcie z kuchenki zeruje tylko licznik. Definicja i tożsamość porcji pozostają te same. Po położeniu gotowego mięsa reguły zaczynają od granicy gotowości (2 s w wewnętrznym liczniku), więc widok od razu pokazuje pełne 3 s do przypalenia. Spalone mięso nadal jest stanem końcowym. Śmietnik z Kind: Trash usuwa dowolny niesiony przedmiot, niezależnie od definicji, stanu i katalogu; nie zapisuje go w swoim slocie. Obowiązują zwykłe kontrole zasięgu, kierunku i autorytetu. Rewizja śmietnika nie blokuje równoczesnego wyrzucania przez różne osoby, a oczekiwana tożsamość przedmiotu w RPC chroni przed ponowieniem starej akcji.
+
+Dodanie talerza (lub pasującej bułki) do mięsa na kuchence tworzy złożony przedmiot w slocie kuchenki i zwalnia ręce. Taki wynik nie jest dalej smażony ani przypalany, a wskaźnik jest ukryty. Dotyczy to również surowego/spalonego mięsa dodanego do pustego talerza. Na pustą kuchenkę można odłożyć każdy niesiony przedmiot, także bułkę, pusty talerz i całe danie. Tylko luźne mięso jest smażone/przypalane; pozostałe przedmioty można tam przechować i podnieść bez zmiany. Szczegóły miejsca wyniku: Assembly.md.
+
+RestaurantStove rozdziela **CanAccept** (przyjęcie każdego niepustego przedmiotu) od **CanHeat** (zgodność z profilem luźnego mięsa). Odkładanie oraz podpowiedź używają CanAccept; Update smażenia używa wyłącznie CanHeat. Zajęta kuchenka nadal odrzuca niedopasowane dodatki zamiast zastępować zawartość. Wskaźnik grzania jest ukryty dla przedmiotów niepodlegających smażeniu.

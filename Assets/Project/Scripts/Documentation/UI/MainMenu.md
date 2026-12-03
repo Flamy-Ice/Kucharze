@@ -32,6 +32,14 @@ Wejście przez menu ustawia powrót po opuszczeniu sesji lub utracie hosta na Ma
 
 ## Uzupełnij muzykę i autorów
 
+Przypisano dostarczone dźwięki z `Assets/Project/MainMenu/Audio/`: `button_hover.mp3` do najechania/fokusu, `button_click.mp3` do zwykłych akcji oraz `button_click_start.mp3` do Play/Host/Join. Wszystkie korzystają z odtwarzacza MenuUISounds i grupy SFX, więc reagują na **Sounds**, również po powrocie do menu. **Start Click** na MenuSoundFeedback wybiera wariant startowy; brak tego klipu używa zwykłego kliknięcia. Checkboxy i listy nadal nie odtwarzają hoveru. Generator szuka istniejącego MenuUISounds także w dzieciach obiektów sceny, aby nie tworzyć drugiego odtwarzacza.
+
+Folder dostaw zespołu to teraz `Assets/Project/Tutaj wstawic prosze/`. Przeniesienie zachowało GUID-y klipów i folderu. W dostawie były trzy efekty UI; nie było pliku muzycznego, więc pole Menu Music pozostaje puste. GameAudio ma niezależne grupy **Master > Music** i **Master > SFX**, z parametrami MusicVolume i SoundsVolume; istniejące kroki/Dash używają tej samej SFX. Mixer i jego GUID pozostają zachowane.
+
+Trzy krótkie klipy UI używają **Decompress On Load** z **Preload Audio Data**, bez ładowania w tle. Pierwsze kliknięcie nie musi rozpoczynać dekodowania pliku. Zachowano pozostałe ustawienia importu. Weryfikacja Play Mode czeka na zakończenie wejścia panelu: CanvasGroup celowo blokuje interakcje podczas tej animacji.
+
+**Tools > Kucharze > Main Menu > Assign Supplied UI Sounds** przypisuje te klipy tylko do pustych pól i odświeża feedback bez przebudowy układu menu. Zapisz scenę przed użyciem. Nowe, inne dostawy wymagają przeglądu i przypisania odpowiedniego do ich przeznaczenia; narzędzie nie importuje automatycznie dowolnych plików.
+
 1. W oknie **Project** otwórz **Assets > Project > Scenes > Debug > Kuba**, a następnie dwukrotnie **Main Menu**.
 2. W **Hierarchy** zaznacz **MenuAudio - assign your music here**. W **Inspector > Menu Audio Settings > Menu Music** przeciągnij plik muzyczny z Project. Jeśli plik nie jest jeszcze w projekcie, przeciągnij go najpierw z Eksploratora do wybranego folderu Assets. Puste Menu Music oznacza ciszę. Utwór zapętla się tylko w Main Menu i zatrzymuje po wejściu do lobby.
 3. W **Hierarchy > MainMenuCanvas > CreditsCanvas** zaznacz CreditsCanvas. W **Inspector > Menu Credits > Team** rozwiń cztery elementy i wpisz **Name** oraz **Role**. Pozostaw cztery wpisy. Nie trzeba edytować referencji Name Labels i Role Labels.
@@ -127,3 +135,5 @@ Inspector: open Main Menu, expand UI > MainMenuCanvas > Screens and select the d
 MainMenuNavigation explicitly plays the selected entrance, including already active Home at startup. The initial pose is held for one update and each unscaled timing step is capped at 1/30 second so a loading hitch cannot skip the effect. Interaction resumes after 0.14 seconds. Completion or interruption restores the authored position, scale, rotation and CanvasGroup flags. Normal setup preserves settings; entrance-defaults restores the approved values on all four screens. Navigation, audio and networking remain separate.
 
 Development builds accept `-kucharze-menu-entrance-probe REPORT_FILE` to check startup timing, the four screens, interruption/re-entry and timeScale zero. Actual checks are recorded in Movement/Validation.md.
+
+Hover ma domyślnie **Hover Volume Multiplier = 0.2** na MenuUISounds, czyli mnożnik amplitudy 20% względem kliknięć (około -14 dB). Przy wspólnym Volume 0.7 hover używa skali 0.14, a zwykły/startowy klik 0.7. Mnożnik działa tylko przy PlayOneShot hoveru, więc nie ścisza równocześnie odtwarzanego kliknięcia ani innych źródeł SFX. Suwak Sounds nadal steruje całą grupą. Pole jest edytowalne w Inspectorze; 0 wycisza hover. Konfiguracja odświeża się po powrocie do menu.

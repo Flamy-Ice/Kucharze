@@ -58,7 +58,8 @@ namespace ModularMovement
             if (Time.unscaledTime < nextAcceptedTime || !NetworkManager.SpawnManager.SpawnedObjects.TryGetValue(stationIdentifier, out NetworkObject target)) return;
             RestaurantStation station = target.GetComponent<RestaurantStation>();
             if (station == null || target.GetComponent<RestaurantStationNetwork>() == null
-                || (station.Kind == RestaurantStationKind.Counter || station.Kind == RestaurantStationKind.Stove || station.Kind == RestaurantStationKind.Preparation)
+                || (station.Kind == RestaurantStationKind.Counter || station.Kind == RestaurantStationKind.Stove || station.Kind == RestaurantStationKind.Preparation
+                    || station.Kind == RestaurantStationKind.DiningTable)
                     && expectedRevision != station.Revision) return;
             nextAcceptedTime = Time.unscaledTime + 0.12f;
             RestaurantInteractionRules.TryInteract(carrier, station);
@@ -77,7 +78,7 @@ namespace ModularMovement
             if (!IsServer || preparation == null || rpcParams.Receive.SenderClientId != OwnerClientId || sequence <= lastSequence) return;
             lastSequence = sequence;
             if (!pressed) { preparation.CancelAuthoritative(); return; }
-            if (!carrier.Item.IsEmpty || !NetworkManager.SpawnManager.SpawnedObjects.TryGetValue(stationIdentifier, out var target)) return;
+            if (!NetworkManager.SpawnManager.SpawnedObjects.TryGetValue(stationIdentifier, out var target)) return;
             var station = target.GetComponent<RestaurantStation>();
             if (station == null || target.GetComponent<RestaurantStationNetwork>() == null || station.Revision != revision
                 || station.Item.IsEmpty || station.Item.Identifier != itemIdentifier) return;
@@ -95,6 +96,12 @@ namespace ModularMovement
                 preparation.ApplyWorking(false);
             }
             carrier.SetAuthority(false);
+            if (IsServer)
+            {
+                var abandoned = carrier.Item;
+                carrier.ApplyReplica(default);
+                RestaurantPlatePool.FindForScene(gameObject.scene)?.RecoverAbandoned(abandoned);
+            }
             carrier.ApplyReplica(default);
         }
     }

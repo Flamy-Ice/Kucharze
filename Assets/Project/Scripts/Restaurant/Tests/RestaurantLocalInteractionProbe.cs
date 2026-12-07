@@ -33,12 +33,10 @@ namespace ModularMovement
         }
         private IEnumerator Check()
         {
-            RestaurantCarrier[] carriers = FindObjectsByType<RestaurantCarrier>().OrderBy(carrier => carrier.name).ToArray();
+            RestaurantCarrier[] carriers = RestaurantProbePlayers.EnsurePair();
             Require(carriers.Length == 2, "Expected two local example players.");
             RestaurantCarrier actor = carriers[0];
             RestaurantCarrier other = carriers[1];
-            IEnumerator keyboardChecks = RestaurantKeyboardControlsChecks.Run(actor, other);
-            while (keyboardChecks.MoveNext()) yield return keyboardChecks.Current;
             IEnumerator contacts = RestaurantDashContactChecks.Run(actor, other);
             while (contacts.MoveNext()) yield return contacts.Current;
             RestaurantStation supply = FindObjectsByType<RestaurantStation>().Single(station => station.Kind == RestaurantStationKind.IngredientSupply && station.SuppliedIngredient != null && station.SuppliedIngredient.Identifier == 1);

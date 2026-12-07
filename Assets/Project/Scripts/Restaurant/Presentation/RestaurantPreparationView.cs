@@ -9,6 +9,8 @@ namespace ModularMovement
     public sealed class RestaurantPreparationView : MonoBehaviour
     {
         [SerializeField] private GameObject pouringStream;
+        [SerializeField] private string progressLabel = "MATCHA";
+        [SerializeField] private Color progressColor = new Color(0.3f, 0.65f, 0.12f);
         private RestaurantPreparationStation preparation;
         private GameObject display;
         private Image fill;
@@ -28,7 +30,7 @@ namespace ModularMovement
             background.GetComponent<Image>().color = new Color(0.04f, 0.08f, 0.04f, 0.95f);
             var bar = new GameObject("Progress", typeof(RectTransform), typeof(Image));
             bar.transform.SetParent(background.transform, false); Stretch((RectTransform)bar.transform);
-            fill = bar.GetComponent<Image>(); fill.color = new Color(0.3f, 0.65f, 0.12f);
+            fill = bar.GetComponent<Image>(); fill.color = progressColor;
             var text = new GameObject("Status", typeof(RectTransform), typeof(TextMeshProUGUI));
             text.transform.SetParent(display.transform, false); Stretch((RectTransform)text.transform);
             label = text.GetComponent<TextMeshProUGUI>(); label.fontSize = 20; label.alignment = TextAlignmentOptions.Center;
@@ -44,7 +46,7 @@ namespace ModularMovement
             display.SetActive(working);
             if (!working) return;
             fill.rectTransform.anchorMax = new Vector2(preparation.Progress, 1);
-            label.text = "MATCHA " + Mathf.RoundToInt(preparation.Progress * 100) + "%";
+            label.text = progressLabel + " " + Mathf.RoundToInt(preparation.Progress * 100) + "%";
             display.transform.position = preparation.Station.ItemPosition + Vector3.up * 1.15f;
             if (Camera.main != null) display.transform.rotation = Camera.main.transform.rotation;
         }

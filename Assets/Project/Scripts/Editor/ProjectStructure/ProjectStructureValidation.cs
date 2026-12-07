@@ -17,6 +17,8 @@ public static class ProjectStructureValidation
         foreach (string file in Directory.EnumerateFiles("Assets", "*", SearchOption.TopDirectoryOnly))
         {
             string name = Path.GetFileName(file);
+            // Root instructions and personal notes are not game assets to reorganize.
+            if (name.EndsWith(".md", StringComparison.OrdinalIgnoreCase) || name.EndsWith(".md.meta", StringComparison.OrdinalIgnoreCase)) continue;
             if (string.Equals(name, "todo.md", StringComparison.OrdinalIgnoreCase)
                 || string.Equals(name, "tasks.md", StringComparison.OrdinalIgnoreCase)
                 || string.Equals(name, "todo.md.meta", StringComparison.OrdinalIgnoreCase)
@@ -35,8 +37,9 @@ public static class ProjectStructureValidation
         if (EditorBuildSettings.scenes.First(scene => scene.enabled).path != ProjectAssetPaths.MenuScene)
             throw new InvalidOperationException("Main Menu must remain the first enabled scene.");
         foreach (EditorBuildSettingsScene scene in EditorBuildSettings.scenes.Where(scene => scene.enabled))
-            if (Path.GetDirectoryName(scene.path).Replace('\\', '/') != ProjectAssetPaths.GameScenes)
-                throw new InvalidOperationException("Playable scenes belong directly in Kuba: " + scene.path);
+            if (Path.GetDirectoryName(scene.path).Replace('\\', '/') != ProjectAssetPaths.GameScenes
+                && !scene.path.StartsWith(ProjectAssetPaths.PlaceholderScenes + "/", StringComparison.Ordinal))
+                throw new InvalidOperationException("Playable scenes belong in the game scene folder or the explicit placeholder scene group: " + scene.path);
         foreach (string pattern in new[] { "*.unity", "*.prefab", "*.mat", "*.fbx", "*.png", "*.ttf", "*.controller", "*.anim" })
             if (Directory.EnumerateFiles("Assets/Project/Scripts", pattern, SearchOption.AllDirectories).Any())
                 throw new InvalidOperationException("Game content must be outside Scripts: " + pattern);

@@ -19,9 +19,7 @@ namespace ModularMovement
         private RestaurantPreparationAction preparation;
         private RestaurantStation pressedStation;
         private bool held;
-        private bool tapPickup;
         private bool requestedWork;
-        private float pressedAt;
         private float nextHoldRequest;
         public RestaurantStation Target { get; private set; }
         public bool CanRequest => isActiveAndEnabled && (requester == null || requester.CanRequest)
@@ -35,9 +33,10 @@ namespace ModularMovement
             float bestDistance = float.PositiveInfinity;
             foreach (RestaurantStation station in RestaurantStation.Active)
             {
-                if (!RestaurantInteractionRules.CanReach(carrier, station)) continue;
+                if (station == null) continue;
                 float distance = (station.transform.position - transform.position).sqrMagnitude;
                 if (distance >= bestDistance) continue;
+                if (!RestaurantInteractionRules.CanReach(carrier, station)) continue;
                 bestDistance = distance;
                 Target = station;
             }
@@ -51,23 +50,19 @@ namespace ModularMovement
             {
                 held = true;
                 pressedStation = Target;
-                pressedAt = Time.unscaledTime;
-                nextHoldRequest = pressedAt + 0.18f;
-                tapPickup = carrier.Item.IsEmpty && Target != null && Target.TryGetComponent(out RestaurantPreparationStation work) && work.CanPrepare;
-                if (!tapPickup) Interact();
+                nextHoldRequest = Time.unscaledTime;
+                UpdateHeldInteraction();
             }
             else
             {
-                bool pickUp = tapPickup && Time.unscaledTime - pressedAt < 0.18f && Target == pressedStation;
                 CancelInteraction();
-                if (pickUp) Interact();
             }
         }
         private void UpdateHeldInteraction()
         {
             if (!held || preparation == null) return;
-            if (pressedStation == null || Target != pressedStation || !carrier.Item.IsEmpty
-                || !pressedStation.TryGetComponent(out RestaurantPreparationStation work) || !work.CanPrepare)
+            if (pressedStation == null || Target != pressedStation
+                || !pressedStation.TryGetComponent(out RestaurantPreparationStation work) || !work.CanPrepare || !work.CanWorkWith(carrier))
             {
                 if (requestedWork) { preparation.RequestHold(null, false); requestedWork = false; }
                 return;
@@ -82,13 +77,14 @@ namespace ModularMovement
             if (requestedWork && preparation != null) preparation.RequestHold(null, false);
             requestedWork = false;
             held = false;
-            tapPickup = false;
             pressedStation = null;
         }
         private void OnDisable() => CancelInteraction();
         public void Interact()
         {
             if (!CanRequest || Target == null) return;
+            // Pickup has its own button and explicitly releases this player's current work.
+            CancelInteraction();
             if (requester != null) requester.RequestInteraction(Target);
             else RestaurantInteractionRules.TryInteract(carrier, Target);
         }

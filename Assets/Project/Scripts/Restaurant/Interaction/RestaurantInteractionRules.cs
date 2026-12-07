@@ -1,4 +1,4 @@
-using UnityEngine;
+﻿using UnityEngine;
 
 namespace ModularMovement
 {
@@ -6,8 +6,11 @@ namespace ModularMovement
     public static class RestaurantInteractionRules
     {
         private static ulong nextItemIdentifier = 1;
+        private static readonly RaycastHit[] reachHits = new RaycastHit[32];
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         private static void ResetIdentifiers() => nextItemIdentifier = 1;
+        internal static RestaurantItem CreateItem(RestaurantItemDefinition definition) => definition != null
+            ? new RestaurantItem(nextItemIdentifier++, definition) : default;
 
         public static bool CanReach(RestaurantCarrier carrier, RestaurantStation station)
         {
@@ -17,11 +20,61 @@ namespace ModularMovement
             Vector3 horizontal = Vector3.ProjectOnPlane(delta, Vector3.up);
             if (Mathf.Abs(delta.y) > 2 || horizontal.sqrMagnitude > carrier.InteractionRange * carrier.InteractionRange
                 || horizontal.sqrMagnitude > 0.01f && Vector3.Dot(horizontal.normalized, carrier.Facing) < 0.1f) return false;
-            foreach (RaycastHit hit in Physics.RaycastAll(carrier.transform.position, delta.normalized, delta.magnitude, ~0, QueryTriggerInteraction.Ignore))
+            int count = Physics.RaycastNonAlloc(carrier.transform.position, delta.normalized, reachHits, delta.magnitude, ~0, QueryTriggerInteraction.Ignore);
+            // A full buffer may omit a wall, so crowded rays keep the complete query as a safe fallback.
+            RaycastHit[] hits = count == reachHits.Length
+                ? Physics.RaycastAll(carrier.transform.position, delta.normalized, delta.magnitude, ~0, QueryTriggerInteraction.Ignore) : reachHits;
+            if (hits != reachHits) count = hits.Length;
+            for (int index = 0; index < count; index++)
             {
+                RaycastHit hit = hits[index];
                 if (hit.collider.GetComponentInParent<RestaurantCarrier>() != null || hit.transform.IsChildOf(station.transform)) continue;
                 return false;
             }
+            return true;
+        }
+
+        // Read-only availability for HUDs, including replicas; the server still validates every commit.
+        public static bool CanInteract(RestaurantCarrier carrier, RestaurantStation station)
+        {
+            if (!CanReach(carrier, station)) return false;
+            var held = carrier.Item;
+            if (station.TryGetComponent(out RestaurantPreparationStation preparation) && preparation.IsWorking
+                && !preparation.IsWorkedBy(carrier)
+                && (carrier.HasAuthority || !carrier.TryGetComponent(out RestaurantPreparationAction action) || !action.IsWorking)) return false;
+            if (station.TryGetComponent(out RestaurantPreparationSupply supply) && supply.isActiveAndEnabled
+                && (!held.IsEmpty || !supply.CanCollect)) return false;
+            if (station.TryGetComponent(out RestaurantPlateRack rack) && rack.isActiveAndEnabled)
+            {
+                var pool = rack.Pool;
+                if (pool == null || !pool.isActiveAndEnabled) return false;
+                if (!held.IsEmpty && held.Definition == pool.CleanPlate) return pool.CanReturn(held);
+                if (pool.AvailableCount + pool.RecoveryCount == 0) return false;
+                return held.IsEmpty || pool.RecoveryCount == 0
+                    && station.TryGetComponent(out RestaurantAssemblyCounter plateAssembly) && plateAssembly.TryGetSupplyPreview(held, out _);
+            }
+            if (station.Kind == RestaurantStationKind.DiningTable)
+                return station.TryGetComponent(out RestaurantDiningTable table) && table.isActiveAndEnabled
+                    && table.Phase != RestaurantDiningPhase.Eating && held.IsEmpty != station.Item.IsEmpty;
+            if (station.Kind == RestaurantStationKind.Trash)
+            {
+                if (held.IsEmpty) return false;
+                var pool = RestaurantPlatePool.FindForScene(carrier.gameObject.scene);
+                return pool == null || held.Definition != pool.CleanPlate && held.Definition != pool.DirtyPlate;
+            }
+            if (station.Kind == RestaurantStationKind.IngredientSupply)
+            {
+                if (station.SuppliedIngredient == null || carrier.Catalog == null
+                    || carrier.Catalog.Find(station.SuppliedIngredient.Identifier) != station.SuppliedIngredient) return false;
+                return held.IsEmpty || held.Definition == station.SuppliedIngredient
+                    || station.TryGetComponent(out RestaurantAssemblyCounter supplyPreview) && supplyPreview.TryGetSupplyPreview(held, out _);
+            }
+            if (!held.IsEmpty && !station.Item.IsEmpty)
+                return (station.Kind == RestaurantStationKind.Counter || station.Kind == RestaurantStationKind.Stove || station.Kind == RestaurantStationKind.Preparation)
+                    && station.TryGetComponent(out RestaurantAssemblyCounter assembly) && assembly.TryGetResult(station.Item, held, out _);
+            if (held.IsEmpty == station.Item.IsEmpty) return false;
+            if (!held.IsEmpty && station.Kind == RestaurantStationKind.Preparation && (preparation == null || !preparation.CanAccept(held))) return false;
+            if (!held.IsEmpty && station.Kind == RestaurantStationKind.Stove && (!station.TryGetComponent(out RestaurantStove stove) || !stove.CanAccept(held))) return false;
             return true;
         }
 
@@ -30,9 +83,23 @@ namespace ModularMovement
             if (!CanReach(carrier, station) || !carrier.HasAuthority || !station.HasAuthority) return false;
             if (station.TryGetComponent(out RestaurantPreparationStation preparation) && preparation.IsWorking) return false;
             RestaurantItem held = carrier.Item;
+            if (station.TryGetComponent(out RestaurantPreparationSupply supply) && supply.isActiveAndEnabled
+                && (!held.IsEmpty || !supply.CanCollect)) return false;
+            if (station.TryGetComponent(out RestaurantPlateRack rack) && rack.isActiveAndEnabled)
+                return rack.TryInteract(carrier);
+            if (station.Kind == RestaurantStationKind.DiningTable)
+                return station.TryGetComponent(out RestaurantDiningTable table) && table.TryInteract(carrier);
             if (station.Kind == RestaurantStationKind.Trash)
             {
                 if (held.IsEmpty) return false;
+                var pool = RestaurantPlatePool.FindForScene(carrier.gameObject.scene);
+                if (pool != null && pool.Owns(held))
+                {
+                    if (held.Definition == pool.CleanPlate || held.Definition == pool.DirtyPlate) return false;
+                    carrier.SetItem(new RestaurantItem(held.Identifier, pool.DirtyPlate));
+                    carrier.NotifyChanged();
+                    return true;
+                }
                 carrier.SetItem(default);
                 carrier.NotifyChanged();
                 return true;
@@ -88,3 +155,4 @@ namespace ModularMovement
         }
     }
 }
+

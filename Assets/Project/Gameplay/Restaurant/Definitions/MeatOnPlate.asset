@@ -15,3 +15,4 @@ MonoBehaviour:
   identifier: 8
   displayName: Cooked Meat on Plate
   visualPrefab: {fileID: 8522445124553987611, guid: d9cbfc5c75a692447becefb05bf75d95, type: 3}
+  plateState: 1

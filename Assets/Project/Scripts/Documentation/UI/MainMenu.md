@@ -1,4 +1,4 @@
-# Main Menu
+﻿# Main Menu
 
 Scena: `Assets/Project/Scenes/Debug/Kuba/Main Menu.unity`.
 
@@ -73,7 +73,7 @@ To rozmiary plików PNG, a nie ustawienia rozdzielczości gry. Użyj przezroczys
 
 Aktualnie używane są nowe ilustracje użytkownika: wszystkie cztery mają własny fioletowy kolor, kremowy napis i ciemny obrys. Image jest biały, a dodatkowy Text wyłączony. Back jest wewnątrz każdego podmenu. Pole kodu i procenty głośności pozostają edytowalnym tekstem Unity.
 
-W **File > Build Profiles > Open Scene List** pierwszą włączoną sceną ma być **Main Menu**, dalej muszą być włączone **Scenes/Debug/Kuba/Lobby** oraz **Scenes/Debug/Kuba/Kuba**. Generator zachowuje inne wpisy. Jeżeli profil używa własnej listy zamiast wspólnej, dodaj te trzy sceny również do jego listy, z Main Menu na początku. Obaj gracze muszą korzystać z aktualnego buildu. Poprzednie **Build Lobby Test** nadal buduje test zaczynający się bezpośrednio w lobby.
+W **File > Build Profiles > Open Scene List** pierwszą włączoną sceną ma być **Main Menu**, dalej muszą być włączone **Scenes/Debug/Kuba/Lobby** oraz **Placeholders/Scenes/Development/Kuba**. Generator zachowuje inne wpisy. Jeżeli profil używa własnej listy zamiast wspólnej, dodaj te trzy sceny również do jego listy, z Main Menu na początku. Obaj gracze muszą korzystać z aktualnego buildu. Poprzednie **Build Lobby Test** nadal buduje test zaczynający się bezpośrednio w lobby.
 
 Do działania online wymagane są istniejące pakiety, symbol KUCHARZE_ONLINE, powiązanie Unity Services i dostęp do internetu opisane w [instrukcji sieciowej](../Networking/README.md). Kod menu i audio nie zmienia konfiguracji usług ani kont.
 
@@ -137,3 +137,16 @@ MainMenuNavigation explicitly plays the selected entrance, including already act
 Development builds accept `-kucharze-menu-entrance-probe REPORT_FILE` to check startup timing, the four screens, interruption/re-entry and timeScale zero. Actual checks are recorded in Movement/Validation.md.
 
 Hover ma domyślnie **Hover Volume Multiplier = 0.2** na MenuUISounds, czyli mnożnik amplitudy 20% względem kliknięć (około -14 dB). Przy wspólnym Volume 0.7 hover używa skali 0.14, a zwykły/startowy klik 0.7. Mnożnik działa tylko przy PlayOneShot hoveru, więc nie ścisza równocześnie odtwarzanego kliknięcia ani innych źródeł SFX. Suwak Sounds nadal steruje całą grupą. Pole jest edytowalne w Inspectorze; 0 wycisza hover. Konfiguracja odświeża się po powrocie do menu.
+
+## Pad, fokus pól i wpisywanie tekstu
+
+Menu obsługuje lewy analog lub D-pad do wyboru, A/Cross do zatwierdzania i B/Circle do cofania. Pierwsze użycie nawigacji wybiera Play. Po zmianie ekranu fokus wraca automatycznie, gdy panel staje się interaktywny. Nawigacja wybiera dostępne kontrolki w kierunku odpowiadającym ich położeniu na ekranie, bez zapętlania na przeciwległy koniec. Pomija ukryte lub nieaktywne kontrolki, np. Host/Join przy pustym nicku. Lewo/prawo zmienia wartość suwaka; na pozostałych kontrolkach służy do przechodzenia w bok, np. pomiędzy Fullscreen i VSync. W rozwiniętej liście zaznaczony wiersz pozostaje widoczny; B zamyka najpierw listę.
+
+D-pad ma krótszą przerwę przed powtarzaniem przy przytrzymaniu: **0,22 s**, następnie krok co **0,09 s**. Pierwsze naciśnięcie i zmiana kierunku nadal korzystają z natychmiastowej reakcji standardowego InputSystemUIInputModule. Komponent **MenuDpadTiming** na EventSystem zmienia wyłącznie rytm aktywnego D-pada; analog zachowuje ustawienia modułu (w tej scenie 0,5 s / 0,1 s). Nie wysyła dodatkowych zdarzeń nawigacji. Puszczenie D-pada, użycie analoga lub wyłączenie komponentu przywraca pierwotne wartości. Parametry Repeat Delay i Repeat Interval można edytować w Inspectorze. Generator menu zachowuje jedną instancję tego komponentu.
+
+Nick i kod mają wyłącznie turkusowy obrys zaznaczenia, bez dodatkowych dopisków. Suwaki, listy i przełączniki w Options również mają turkusowy obrys aktualnie wybranej kontrolki podczas nawigacji padem/klawiaturą. Obrys obejmuje cały przełącznik z podpisem i nie zmienia znaczenia jego zaznaczenia ani wyglądu po najechaniu myszą. Na PC samo wybranie pola nie uruchamia wpisywania: naciśnij A/Cross lub Enter, wpisuj fizyczną klawiaturą, a Enter lub A/Cross kończy edycję. B/Circle kończy edycję i pozostawia bieżący tekst; dopiero następne B wraca do Home. Escape zachowuje standardowe anulowanie edycji InputField. Kliknięcie myszą nadal bezpośrednio aktywuje pole. Nie dodano wirtualnej klawiatury pada ani integracji Steam.
+
+Na Androidzie dotknięcie pola otwiera natywną klawiaturę systemową Unity InputField. Nick używa zwykłego układu, dopuszcza litery (w tym polskie), cyfry, spacje i wybrane znaki, ma 2–16 znaków i jest zapamiętywany na urządzeniu przez istniejący MenuPlayerNickname/PlayerNicknameProfile. Kod używa układu ASCII i dotychczasowej walidacji alfanumerycznej; nie jest zapisywany jako profil. Systemowe Done kończy edycję. Rzeczywisty wygląd klawiatury zależy od telefonu i wymaga sprawdzenia na urządzeniu; testy edytora nie dowodzą otwarcia natywnej klawiatury Androida.
+
+**Tools > Kucharze > Main Menu > Configure Controller Navigation** zapisuje kolejność nawigacji i obrysy istniejących pól bez przebudowy grafiki, po zapisaniu sceny i wyjściu z Play Mode. MenuNavigationScope odpowiada za dostępne przejścia w widocznych kierunkach, MenuControlFocus za obrys opcji, MenuTextField za prezentację/stan edycji, a MainMenuNavigation za ekrany i znaczenie Back. Nickname setup wywołuje tę samą konfigurację, więc odświeżenie menu jej nie usuwa. Host/Join, walidacja nicku i Relay zachowują dotychczasowe reguły.
+

@@ -16,7 +16,7 @@ using UnityEngine.Rendering.Universal;
 public static class PauseMenuArtworkSetup
 {
     public const string Root = "Assets/Project/Gameplay/UI/PauseMenu";
-    private const string BlurMaterial = Root + "/MenuBackdropBlur.mat";
+    private const string BlurMaterial = ProjectAssetPaths.HudMaterials + "/MenuBackdropBlur.mat";
     private const string Role = "Game Systems Integration\nOnline Multiplayer\nProgramming\nUI/UX";
     private static readonly string[,] Artwork =
     {
@@ -179,6 +179,7 @@ public static class PauseMenuArtworkSetup
         if (material == null)
         {
             material = new Material(Shader.Find("Kucharze/UI/Live Menu Blur")) { name = "MenuBackdropBlur" };
+            ProjectAssetPaths.EnsureFolder(ProjectAssetPaths.HudMaterials);
             AssetDatabase.CreateAsset(material, BlurMaterial);
         }
         raw.material = material;
@@ -318,7 +319,7 @@ public static class PauseMenuArtworkSetup
             RenderTexture.active = target;
             image.ReadPixels(new Rect(0, 0, 1280, 720), 0, 0);
             image.Apply();
-            File.WriteAllBytes("Assets/Project/Scripts/UI/HUD/Editor/PausePreview." + suffix + ".png", image.EncodeToPNG());
+            File.WriteAllBytes(Path.Combine(Path.GetTempPath(), "Kucharze-PausePreview." + suffix + ".png"), image.EncodeToPNG());
         }
         finally
         {

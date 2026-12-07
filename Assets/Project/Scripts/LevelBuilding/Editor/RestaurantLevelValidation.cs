@@ -14,14 +14,14 @@ public static class RestaurantLevelValidation
 {
     private const string TemporaryScene = RestaurantExampleSetup.AssetRoot + "/ValidationTemporary.unity";
 
-    [MenuItem("Tools/Kucharze/Level Building/Validate Saved Gameplay Example")]
+    [MenuItem("Tools/Kucharze/Level Building/Validate Saved Burger Example")]
     public static void ValidateSaved()
     {
         if (EditorApplication.isPlayingOrWillChangePlaymode) throw new InvalidOperationException("Exit Play Mode before checking the saved scene.");
         Scene scene = SceneManager.GetSceneByPath(RestaurantExampleSetup.ScenePath);
         bool opened = !scene.IsValid() || !scene.isLoaded;
         if (opened) scene = EditorSceneManager.OpenScene(RestaurantExampleSetup.ScenePath, OpenSceneMode.Additive);
-        else if (scene.isDirty) throw new InvalidOperationException("Save Gameplay.unity before checking its saved contents.");
+        else if (scene.isDirty) throw new InvalidOperationException("Save Burger.unity before checking its saved contents.");
         try { CheckScene(scene); Debug.Log("PASS: saved Gameplay tiles, floor seams, equipment, shared walls and camera references."); }
         finally { if (opened) EditorSceneManager.CloseScene(scene, true); }
     }
@@ -103,7 +103,7 @@ public static class RestaurantLevelValidation
         var components = scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<MonoBehaviour>(true)).ToArray();
         Require(!components.Any(component => component == null), "The scene has a missing script.");
         Require(components.OfType<RestaurantCameraRig>().Count() == 1 && components.OfType<CinemachineBrain>().Count() == 1, "Missing Cinemachine camera rig.");
-        Require(components.OfType<RestaurantCameraTarget>().Count() == 2, "Expected two tracked development players.");
+        Require(components.OfType<RestaurantCameraTarget>().Count() == 1, "Expected one tracked authoring player.");
     }
 
     private static void CheckUndo(RestaurantGrid grid)

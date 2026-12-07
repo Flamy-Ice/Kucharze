@@ -1,0 +1,18 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a79f70e57ade285498960a786732b15c, type: 3}
+  m_Name: OverenchantedKebab
+  m_EditorClassIdentifier: Assembly-CSharp::ModularMovement.RestaurantItemDefinition
+  identifier: 50
+  displayName: Overenchanted Kebab
+  visualPrefab: {fileID: 7783099534291765231, guid: 2313bafeeb5853d4baf66c8b539fb6f0, type: 3}
+  plateState: 0

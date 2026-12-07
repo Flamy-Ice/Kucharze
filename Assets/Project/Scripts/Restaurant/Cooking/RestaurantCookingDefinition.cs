@@ -9,11 +9,13 @@ namespace ModularMovement
         [SerializeField] private RestaurantItemDefinition raw;
         [SerializeField] private RestaurantItemDefinition cooked;
         [SerializeField] private RestaurantItemDefinition burnt;
+        [SerializeField] private string overheatedLabel = "BURNT";
         [SerializeField, Min(0.01f), Tooltip("Heating time until ready, in seconds.")] private float cookSeconds = 2;
         [SerializeField, Min(0.01f), Tooltip("Extra heating time after ready until burnt, in seconds.")] private float burnSeconds = 3;
         public RestaurantItemDefinition Raw => raw;
         public RestaurantItemDefinition Cooked => cooked;
         public RestaurantItemDefinition Burnt => burnt;
+        public string OverheatedLabel => string.IsNullOrWhiteSpace(overheatedLabel) ? "BURNT" : overheatedLabel;
         public float CookSeconds => SafeTime(cookSeconds, 2);
         public float BurnSeconds => SafeTime(burnSeconds, 3);
         public bool IsValid => raw != null && cooked != null && burnt != null && raw != cooked && raw != burnt && cooked != burnt;

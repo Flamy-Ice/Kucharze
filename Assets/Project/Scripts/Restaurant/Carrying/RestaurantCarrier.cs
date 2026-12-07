@@ -13,7 +13,7 @@ namespace ModularMovement
         [SerializeField, Tooltip("Optional point on this player's visual model. Place it in front of the torso.")]
         private Transform carryPoint;
         [SerializeField, Tooltip("Fallback position relative to the player's center, in meters, when no Carry Point is assigned.")]
-        private Vector3 carryOffset = new Vector3(0, -0.22f, 0.85f);
+        private Vector3 carryOffset = new Vector3(0, 0.12f, 0.85f);
         private PlayerRotation rotation;
         public RestaurantItemCatalog Catalog => catalog;
         public RestaurantItem Item { get; private set; }

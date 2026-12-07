@@ -1,0 +1,47 @@
+# Kebab — oba przepisy
+
+Scena `Assets/Project/Placeholders/Scenes/Restaurant/Kebab.unity` jest osobnym przykładem ostrych i magicznych kebabów. Zachowuje kamerę, 48 przylegających kafelków, ściany, jednego lokalnego Playera i punkt trzymania z pozostałych przykładów. Burger i Pizza mają własne wyposażenie. Lobby, warianty 3/5/7 minut i nagrody pozostają osobnym etapem.
+
+## Jak grać
+
+PC: WASD, E podnoszenie, F praca, Spacja dash. Na padzie: A/Cross podnoszenie, przytrzymaj X/Square do pracy, B/Circle dash. Praca zaczyna się od razu i nie odkłada przedmiotów. Szczegóły: [Controls.md](Controls.md). Wynik pracy zostaje na stanowisku i wymaga odebrania, z wyjątkiem rusztu — mięso trafia automatycznie do rąk lub trzymanej tortilli. Przerwanie pracy resetuje jej licznik.
+
+1. Pobierz płaską tortillę z tylnego stanowiska TortillaSupply. Możesz ją trzymać lub odłożyć na blat.
+2. Przy sąsiednim MeatSpit przytrzymaj interakcję przez 1 s pracy. Mięso jest już upieczone; czynność zbiera porcję z rusztu. Po zakończeniu trafia od razu do pustych rąk albo łączy się z trzymaną tortillą, także z sałatką. Nie trzeba klikać drugi raz. Tortilla zachowuje tożsamość; niepasujący przedmiot i tortilla mająca już mięso nie pozwalają zacząć zbierania. Ruszt odnawia następną porcję. Jedna osoba zbiera naraz.
+3. Dodaj mięso i sałatkę ze źródła SaladSupply do tortilli. Mięso i sałatka mogą być dodane w obu kolejnościach i przy dowolnym ustawieniu ręce/blat. Wynik zostaje na blacie; nie można dodać składnika drugi raz ani zastąpić zajętego miejsca innym jedzeniem.
+4. Odłóż pełną tortillę na HotSauceStation z czerwonym dzbankiem albo KebabChocolateStation z brązowym. Przytrzymaj przez 1 s: przygotowanie sosu 0,5 s i nalanie 0,5 s są jedną czynnością, jak przy matchy i pizzy. Zapas jest stały, bez noszenia butelki. Nie można doprawić niepełnej tortilli ani zmienić już wybranego sosu.
+5. Zwiń doprawioną tortillę przez 1 s na dowolnym KebabCounter albo na tym samym stanowisku sosu. Dalsze trzymanie przycisku może płynnie rozpocząć zwijanie po nalaniu sosu. Możesz też puścić, odebrać i przenieść danie.
+6. Ostry kebab włóż do KebabWarmer po lewej: 3 s do gotowości, kolejne 2 s do spalenia. Czekoladowy włóż do fioletowego MagicCauldron po prawej: 4 s do gotowości, kolejna 1 s do przekombinowania (OVERENCHANTED). Niewłaściwe urządzenie tylko przechowuje danie. Oba przechowują także inne przedmioty bez grzania. Zdjęcie zeruje licznik, zachowując aktualny stan.
+7. Gotowy kebab połącz z czystym talerzem i podaj przy stoliku zgodnie z zamówieniem. Pusty talerz można przynieść do dania albo dodać ze stojaka. Przypalone/przekombinowane można położyć na talerzu, ale gość ich nie zje. Surowe, niezwinięte i niepełne dania nie pasują do zamówienia.
+8. Gość je przez 4 s i zostawia ten sam brudny talerz. Zabierz, umyj przez 3 s w KebabSink, odbierz i zwróć do KebabPlateRack. Wspólna pula wynosi 10 sztuk. Śmietnik usuwa jedzenie; wyrzucenie dania na prawdziwym talerzu pozostawia brudny talerz do umycia.
+
+Przykład obsługuje łącznie 4 gości, naprzemiennie oba kebaby. To liczba całkowita, nie liczba jednocześnie siedzących klientów. Zegar zmiany nie jest jeszcze podłączony. Stół i zlew przyjmują dowolny przedmiot; tylko właściwe danie jest zjadane i tylko brudny talerz jest myty.
+
+## Dane i architektura
+
+`Project/Gameplay/Restaurant/Kebab/Definitions/` zawiera przedmioty, przepisy i definicje wyposażenia kafelków; modele zastępcze są w `Project/Placeholders/Restaurant/Kebab/Prefabs/`. Czasy można zmieniać na ScriptableObjects:
+
+| Definicja | Przekształcenie |
+|---|---|
+| MeatCollecting | porcja na ruszcie → gotowe mięso, 1 s |
+| HotSauce / ChocolateSauce | pełna tortilla → doprawiona, 1 s |
+| KebabWrapping | doprawiona tortilla → zwinięta, 1 s; oba sosy |
+| KebabHeating | ostry zwinięty → gotowy → spalony, 3 + 2 s |
+| KebabEnchanting | magiczny zwinięty → gotowy → przekombinowany, 4 + 1 s |
+| KebabDining | dwa gotowe dania na talerzach, 4 gości |
+
+Wspólny IngredientCatalog zachowuje wcześniejsze ID. Nowe: 36 porcja do zebrania, 37 mięso, 38 tortilla, 39 sałatka, 40–42 nadzienia, 43–44 doprawione otwarte, 45–50 zwinięte/gotowe/nieudane, 51–54 dania na talerzach. Talerze 5/14 i ich pula pozostają wspólne.
+
+RestaurantPreparationSupply jest małym dodatkiem odnawiającym wejście profilu po automatycznym wydaniu wyniku, wyłącznie po stronie autorytatywnej. Nie mierzy pracy ani nie czyta wejścia; używa istniejącego RestaurantPreparationStation i jego blokady jednego pracownika. Reguły interakcji odrzucają zabranie niegotowej porcji i odkładanie na ruszt. Po zakończeniu PreparationSupply rozwiązuje przepis dla wyniku oraz rąk pracownika i przenosi wynik atomowo do rąk. Zmiana tożsamości/definicji niesionego przedmiotu podczas pracy resetuje postęp. Istniejące systemy Preparation, Assembly, Cooking, Plates, Dining oraz adaptery NGO obsługują pozostałą pętlę. Overheated Label w profilu grzania pozwala kotłowi wyświetlić OVERENCHANTED; domyślnie pozostałe urządzenia nadal pokazują BURNT.
+
+## Przygotowanie i testy
+
+**Tools > Kucharze > Restaurant > Prepare Kebab Kitchen** tworzy brakujące assety i sceny, zachowuje istniejące rozmieszczenie przy ponownym uruchomieniu i otwiera Kebab. Przed uruchomieniem zapisz sceny i wyjdź z Play Mode. Kopiowany jest tylko szablon pokoju, a wyposażenie i menu otrzymują własne definicje. **Validate Kebab Kitchen** sprawdza przepisy, czasy i zapisane sceny. Nie dodaje scen do normalnego buildu ani wyboru lobby.
+
+`Placeholders/Scenes/Networking/KebabInteractionOnline.unity` zawiera serwerowe adaptery stanowisk, talerzy i gości. Wszyscy gracze potrzebują aktualnego buildu i katalogu. RestaurantKebabValidation.BuildBatch tworzy tymczasowy Windows build. Jawne flagi testowe:
+
+- `-kucharze-kebab-local` z PlayBatch: oba pełne przepisy, dwa porządki nadzienia, przerwanie i wyłączność rusztu, odnawianie, sosy/zwijanie, urządzenia, nieudane stany i obieg talerzy.
+- `-kucharze-kebab-host/client`: owner RPC przez lokalny transport (port 7802), automatyczne wydanie mięsa do rąk, sos, zwijanie i ogrzewacz. Fixture serwera zamienia luźne mięso w pełną tortillę. Dodatkowy argument `-kucharze-kebab-tortilla` na obu procesach zaczyna z trzymaną tortillą z sałatką i sprawdza rzeczywiste dołączenie mięsa oraz zachowanie jej tożsamości. Kompletne składanie ze źródeł sprawdza Play Mode.
+- `-kucharze-dining-host/client` w prototypie Kebab: rzeczywisty obieg talerza i zamówień, lokalny transport (7799). Serwer przygotowuje potrawy po pobraniu prawdziwego talerza.
+
+Faktyczne wyniki: [Validation.md](../Movement/Validation.md). Testy lokalnego transportu nie zastępują pełnego meczu Relay ani testów Androida.

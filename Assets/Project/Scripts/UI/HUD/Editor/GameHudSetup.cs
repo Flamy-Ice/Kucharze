@@ -19,9 +19,9 @@ using Unity.Netcode;
 [InitializeOnLoad]
 public static class GameHudSetup
 {
-    private const string Request = "Assets/Project/Scripts/UI/HUD/Editor/HudSetup.request";
-    private const string Report = "Assets/Project/Scripts/UI/HUD/Editor/HudSetup.result";
-    private const string TintMaterial = "Assets/Project/Gameplay/UI/HUD/Panels/PlayerTint.mat";
+    private static string Request => System.IO.Path.Combine(System.IO.Path.GetTempPath(), "Kucharze-HudSetup.request");
+    private static string Report => System.IO.Path.Combine(System.IO.Path.GetTempPath(), "Kucharze-HudSetup.result");
+    private const string TintMaterial = ProjectAssetPaths.HudMaterials + "/PlayerTint.mat";
     static GameHudSetup() => EditorApplication.update += Poll;
 
     private static void Poll()
@@ -220,6 +220,7 @@ public static class GameHudSetup
             var shader = Shader.Find("Kucharze/UI/Player Tint");
             if (shader == null) throw new InvalidOperationException("The player tint shader has not imported.");
             material = new Material(shader) { name = "PlayerTint" };
+            ProjectAssetPaths.EnsureFolder(ProjectAssetPaths.HudMaterials);
             AssetDatabase.CreateAsset(material, TintMaterial);
         }
         var backgrounds = new Image[4];
@@ -258,7 +259,7 @@ public static class GameHudSetup
             if (nicknameFont != null)
             {
                 labels[i].font = nicknameFont;
-                const string textMaterialPath = "Assets/Project/Gameplay/UI/HUD/Panels/NicknameText.mat";
+                const string textMaterialPath = ProjectAssetPaths.HudMaterials + "/NicknameText.mat";
                 var textMaterial = AssetDatabase.LoadAssetAtPath<Material>(textMaterialPath);
                 if (textMaterial == null)
                 {
@@ -266,6 +267,7 @@ public static class GameHudSetup
                     textMaterial.SetColor(ShaderUtilities.ID_OutlineColor, new Color(0.035f, 0.045f, 0.065f));
                     textMaterial.SetFloat(ShaderUtilities.ID_OutlineWidth, 0.16f);
                     textMaterial.EnableKeyword("OUTLINE_ON");
+                    ProjectAssetPaths.EnsureFolder(ProjectAssetPaths.HudMaterials);
                     AssetDatabase.CreateAsset(textMaterial, textMaterialPath);
                 }
                 labels[i].fontSharedMaterial = textMaterial;
@@ -280,6 +282,7 @@ public static class GameHudSetup
         Transform dash = Find(hud, "Dash Icon");
         Place((RectTransform)dash, new Vector2(1, 0), new Vector2(1, 0), new Vector2(-32, 32), new Vector2(168, 168));
         Component<OnScreenButton>(dash.gameObject).controlPath = "<Gamepad>/buttonEast";
+        RestaurantControlsSetup.ConfigureDash(dash.gameObject);
         var joystick = (RectTransform)Find(hud, "Joystick");
         joystick.localScale = Vector3.one;
         joystick.anchorMin = Vector2.zero;

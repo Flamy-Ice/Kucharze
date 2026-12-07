@@ -15,3 +15,4 @@ MonoBehaviour:
   identifier: 5
   displayName: Clean Plate
   visualPrefab: {fileID: 825039519140722654, guid: a4c12dd00bdcf9b49bdcacc758a49d04, type: 3}
+  plateState: 1

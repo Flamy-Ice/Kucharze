@@ -18,8 +18,8 @@ using Unity.Netcode.Transports.UTP;
 public static class OnlineTestSetup
 {
     private const string Root = ProjectAssetPaths.DevelopmentNetworking;
-    private const string Request = "Assets/Project/Scripts/Networking/Editor/Online/OnlineSetup.request";
-    private const string Report = Root + "/OnlineSetup.result";
+    private static string Request => System.IO.Path.Combine(System.IO.Path.GetTempPath(), "Kucharze-OnlineSetup.request");
+    private static string Report => Path.Combine(Path.GetTempPath(), "Kucharze-OnlineSetup.result");
     public const string ScenePath = ProjectAssetPaths.OnlineTestScene;
     private static double nextPoll;
     private static bool processing;

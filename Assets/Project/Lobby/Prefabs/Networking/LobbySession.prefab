@@ -75,7 +75,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ModularMovement.LobbySession
   ShowTopMostFoldoutHeaderGroup: 1
   lobbyScene: Assets/Project/Scenes/Debug/Kuba/Lobby.unity
-  gameScene: Assets/Project/Scenes/Debug/Kuba/Kuba.unity
+  gameScene: Assets/Project/Placeholders/Scenes/Development/Kuba.unity
   readySeconds: 5
 --- !u!114 &800000000017
 MonoBehaviour:
@@ -91,30 +91,30 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ModularMovement.LobbyLevelSelection
   levels:
   - title: Level 1
-    scenePath: Assets/Project/Scenes/Debug/Kuba/Kuba.unity
+    scenePath: Assets/Project/Placeholders/Scenes/Development/Kuba.unity
     icon: {fileID: 0}
   - title: Level 2
-    scenePath: Assets/Project/Scenes/Debug/Kuba/Kuba.unity
+    scenePath: Assets/Project/Placeholders/Scenes/Development/Kuba.unity
     icon: {fileID: 0}
   - title: Level 3
-    scenePath: Assets/Project/Scenes/Debug/Kuba/Kuba.unity
+    scenePath: Assets/Project/Placeholders/Scenes/Development/Kuba.unity
     icon: {fileID: 0}
   - title: Level 4
-    scenePath: Assets/Project/Scenes/Debug/Kuba/Kuba.unity
+    scenePath: Assets/Project/Placeholders/Scenes/Development/Kuba.unity
     icon: {fileID: 0}
   - title: Level 5
-    scenePath: Assets/Project/Scenes/Debug/Kuba/Kuba.unity
+    scenePath: Assets/Project/Placeholders/Scenes/Development/Kuba.unity
     icon: {fileID: 0}
   - title: Level 6
-    scenePath: Assets/Project/Scenes/Debug/Kuba/Kuba.unity
+    scenePath: Assets/Project/Placeholders/Scenes/Development/Kuba.unity
     icon: {fileID: 0}
   - title: Level 7
-    scenePath: Assets/Project/Scenes/Debug/Kuba/Kuba.unity
+    scenePath: Assets/Project/Placeholders/Scenes/Development/Kuba.unity
     icon: {fileID: 0}
   - title: Level 8
-    scenePath: Assets/Project/Scenes/Debug/Kuba/Kuba.unity
+    scenePath: Assets/Project/Placeholders/Scenes/Development/Kuba.unity
     icon: {fileID: 0}
   - title: Level 9
-    scenePath: Assets/Project/Scenes/Debug/Kuba/Kuba.unity
+    scenePath: Assets/Project/Placeholders/Scenes/Development/Kuba.unity
     icon: {fileID: 0}
   selectionHoldSeconds: 0

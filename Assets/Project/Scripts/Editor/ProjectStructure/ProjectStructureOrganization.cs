@@ -18,7 +18,6 @@ public static class ProjectStructureOrganization
         { "Assets/Settings/Build Profiles", "Assets/Project/Settings/BuildProfiles" },
         { "Assets/ThirdParty/TextMesh Pro", "Assets/Unity/TextMesh Pro" },
         { "Assets/DefaultNetworkPrefabs.asset", ProjectAssetPaths.DefaultNetworkPrefabs },
-        { "Assets/AGENTS.md", "Assets/Project/Scripts/AGENTS.md" },
         { "Assets/Project/UI/MainMenu", "Assets/Project/MainMenu/UI" },
         { "Assets/Project/UI/HUD", "Assets/Project/Gameplay/UI/HUD" },
         { "Assets/Project/UI/Fonts", "Assets/Project/Shared/UI/Fonts" },

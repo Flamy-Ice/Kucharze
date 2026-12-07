@@ -15,3 +15,4 @@ MonoBehaviour:
   identifier: 11
   displayName: Burnt Meat on Plate
   visualPrefab: {fileID: 3011788011467007479, guid: ffe52f57beb64004a98960f7297e0392, type: 3}
+  plateState: 1

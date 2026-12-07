@@ -16,8 +16,8 @@ using UnityEngine.UI;
 [InitializeOnLoad]
 public static class LobbyRoomSignsSetup
 {
-    private const string Request = "Assets/Project/Scripts/Networking/Editor/Lobby/LobbyVisuals.request";
-    private const string Result = "Assets/Project/Scripts/Networking/Editor/Lobby/LobbyVisuals.result";
+    private static string Request => System.IO.Path.Combine(System.IO.Path.GetTempPath(), "Kucharze-LobbyVisuals.request");
+    private static string Result => System.IO.Path.Combine(System.IO.Path.GetTempPath(), "Kucharze-LobbyVisuals.result");
 
     static LobbyRoomSignsSetup() => EditorApplication.update += Poll;
 

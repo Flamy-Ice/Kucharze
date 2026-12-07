@@ -1,0 +1,40 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b2103ce9039a464448828dee42f8ce74, type: 3}
+  m_Name: PizzaAssembly
+  m_EditorClassIdentifier: Assembly-CSharp::ModularMovement.RestaurantAssemblyDefinition
+  steps:
+  - baseItem: {fileID: 11400000, guid: d7eb15815f3078049b32bec30697ea35, type: 2}
+    ingredient: {fileID: 11400000, guid: a7608483727eb1e48954dbcf46cb5b46, type: 2}
+    result: {fileID: 11400000, guid: 45f494c5fd4663a41b24c4706b75eb30, type: 2}
+  - baseItem: {fileID: 11400000, guid: ece69607faf26a645af69a08d15df203, type: 2}
+    ingredient: {fileID: 11400000, guid: 0a17475aa8e9aca45a20d2dbb4091ec8, type: 2}
+    result: {fileID: 11400000, guid: ed2ff7e850b170642863f2c2ce169eed, type: 2}
+  - baseItem: {fileID: 11400000, guid: 4bfd270ee9b96534dac54e06b30674f7, type: 2}
+    ingredient: {fileID: 11400000, guid: b515758903ab6fb4c937dc1b0b93d97e, type: 2}
+    result: {fileID: 11400000, guid: 307a12223500b664ab86fd8042498d4c, type: 2}
+  - baseItem: {fileID: 11400000, guid: 4bfd270ee9b96534dac54e06b30674f7, type: 2}
+    ingredient: {fileID: 11400000, guid: 81c3028f35450d447b2f836756a372f0, type: 2}
+    result: {fileID: 11400000, guid: 5dd3e3fe56b85dd49ac808094ecc3ce9, type: 2}
+  - baseItem: {fileID: 11400000, guid: b515758903ab6fb4c937dc1b0b93d97e, type: 2}
+    ingredient: {fileID: 11400000, guid: e59dd7da540f9a344bb2e71d9186960c, type: 2}
+    result: {fileID: 11400000, guid: e596c2d3f980e904a981066717fab48c, type: 2}
+  - baseItem: {fileID: 11400000, guid: 307a12223500b664ab86fd8042498d4c, type: 2}
+    ingredient: {fileID: 11400000, guid: e59dd7da540f9a344bb2e71d9186960c, type: 2}
+    result: {fileID: 11400000, guid: 3969def5c6423c94fb7edd7497d34c36, type: 2}
+  - baseItem: {fileID: 11400000, guid: 4bfd270ee9b96534dac54e06b30674f7, type: 2}
+    ingredient: {fileID: 11400000, guid: e596c2d3f980e904a981066717fab48c, type: 2}
+    result: {fileID: 11400000, guid: 3969def5c6423c94fb7edd7497d34c36, type: 2}
+  - baseItem: {fileID: 11400000, guid: 4bfd270ee9b96534dac54e06b30674f7, type: 2}
+    ingredient: {fileID: 11400000, guid: 536970a185dd92445beb5012bd5795e9, type: 2}
+    result: {fileID: 11400000, guid: 449e8f8361da5194aaab5c1c15bfb2dc, type: 2}
+  allowReversedInputs: 1

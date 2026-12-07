@@ -1,6 +1,7 @@
 # PlayerInputActions — granica integracji online
 
 Komponent zachowuje lokalny odczyt Input System, prywatną kopię assetu i wspólny Input Deadzone.
+Domyślny Dash używa teraz Spacji na PC i B/Circle na padzie. Podnoszenie E/A/Cross oraz praca F/X/Square należą do RestaurantInteractionInput, nie do silnika ruchu. LastUsedDevice i LastDeviceTime opisują ostatnie własne wejście ruchu/biegu/dasha dla podpowiedzi UI; nie są przesyłane jako stan autorytatywny. [Pełne mapowanie](../Restaurant/Controls.md).
 `CaptureSnapshot()` udostępnia kierunek, stan Run, liczniki naciśnięć i wersje resetów bez zależności od Netcode.
 `SetExternalSource(IPlayerInputSource)` zastępuje urządzenia zewnętrznym źródłem tylko dla tego Playera. Zewnętrzny odczyt przechodzi walidację liczb, ograniczenie długości do 1 i wspólny deadzone. Mapa urządzeń pozostaje wtedy wyłączona. Fokus komputera hosta nie blokuje sterowania zdalnego gracza.
 `SetExternalSource(null)` przywraca dotychczasową lokalną ścieżkę. `SetInputEnabled` steruje urządzeniami lokalnymi; adapter zarządza życiem zewnętrznego źródła osobno.

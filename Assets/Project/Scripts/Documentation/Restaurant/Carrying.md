@@ -4,14 +4,14 @@ RestaurantCarrier przechowuje jeden przedmiot, zasięg interakcji i opcjonalny *
 
 ## Dopasowanie w Unity
 
-1. W Gameplay rozwiń postać, następnie wizualny model używany przez PlayerRotation i wybierz **CarryPoint**. Obie postacie mają własny punkt; prefab InteractionPlayer również zapisuje własny.
+1. W Burger rozwiń postać, następnie wizualny model używany przez PlayerRotation i wybierz **CarryPoint**. Obie postacie mają własny punkt; prefab InteractionPlayer również zapisuje własny.
 2. Przesuń punkt narzędziem Move przed tułów i ustaw wysokość. Możesz również obrócić go narzędziem Rotate. Pozycja i obrót przedmiotu będą odpowiadać temu punktowi.
 3. RestaurantCarrier na głównym obiekcie gracza ma pole **Carry Point** wskazujące ten Transform. Możesz przypisać własny punkt, o ile należy do tej samej postaci.
 4. Zapisz scenę lub zastosuj zmianę do odpowiedniego prefabu. Kolejne przygotowanie przykładu nie przestawia istniejącego punktu i nie tworzy drugiego.
 
-Domyślnie punkt leży 0,22 m poniżej środka CharacterControllera oraz 0,85 m przed nim, centralnie na osi postaci. Jest pod modelem obracanym przez PlayerRotation, więc podąża za wybranym kierunkiem także przy zablokowanym ruchu. Nie jest przyczepiony do głowy ani kości, dzięki czemu animacja nie unosi dania. Skala punktu nie zmienia skali modelu przedmiotu.
+Domyślnie punkt leży 0,12 m powyżej środka CharacterControllera oraz 0,85 m przed nim, centralnie na osi postaci. Jest pod modelem obracanym przez PlayerRotation, więc podąża za wybranym kierunkiem także przy zablokowanym ruchu. Nie jest przyczepiony do głowy ani kości, dzięki czemu animacja nie unosi dania. Skala punktu nie zmienia skali modelu przedmiotu.
 
-Gdy Carry Point nie jest przypisany, **Carry Offset** używa tych samych współrzędnych względem środka gracza i jego kierunku. Nie zmieniamy historycznej nazwy pola serializowanego, więc istniejące konfiguracje pozostają czytelne. Generator przenosi poprzednie domyślne offsety do niższego ustawienia, a inne jawne wartości zachowuje. Transform innej postaci jest odrzucany i działa ustawienie zastępcze.
+Gdy Carry Point nie jest przypisany, **Carry Offset** używa tych samych współrzędnych względem środka gracza i jego kierunku. Nie zmieniamy historycznej nazwy pola serializowanego, więc istniejące konfiguracje pozostają czytelne. Generator przenosi poprzednie domyślne punkty i offsety (Y = -0,22 lub -0,04) do Y = +0,12 m; jawnie dopasowane pozycje zachowuje. Zmiana obejmuje obu graczy Burger/Pizza i wspólny prefab InteractionPlayer, również na replikach. Transform innej postaci jest odrzucany i działa ustawienie zastępcze.
 
 Wygląd podąża za lokalnym punktem również na replikach sieciowych. Host i klienci muszą mieć aktualny prefab; nie wysyłamy osobno pozycji noszonego jedzenia. Poza rąk i animacja polewania pozostają oddzielnymi komponentami opisanymi w [PlayerAnimation.md](../Animation/PlayerAnimation.md).
 

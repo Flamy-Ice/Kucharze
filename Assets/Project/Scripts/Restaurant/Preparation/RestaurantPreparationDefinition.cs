@@ -15,9 +15,11 @@ namespace ModularMovement
         [SerializeField] private RestaurantItemDefinition input;
         [SerializeField] private RestaurantItemDefinition result;
         [SerializeField] private Variant[] variants = System.Array.Empty<Variant>();
+        [SerializeField] private string actionLabel = "Pour matcha";
         [SerializeField, Min(0.1f), Tooltip("Continuous work needed, in seconds.")] private float duration = 2f;
         public RestaurantItemDefinition Input => input;
         public RestaurantItemDefinition Result => result;
+        public string ActionLabel => string.IsNullOrWhiteSpace(actionLabel) ? "Prepare" : actionLabel;
         public float Duration => float.IsFinite(duration) ? Mathf.Max(0.1f, duration) : 2f;
         public bool Supports(RestaurantItem item, RestaurantItemCatalog catalog) => TryGetResult(item, catalog, out _);
         public bool TryGetResult(RestaurantItem item, RestaurantItemCatalog catalog, out RestaurantItemDefinition output)

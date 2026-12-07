@@ -9,9 +9,11 @@ namespace ModularMovement
     {
         private readonly NetworkVariable<RestaurantItemNetworkState> state = new NetworkVariable<RestaurantItemNetworkState>();
         private readonly NetworkVariable<RestaurantPreparationNetworkState> preparationState = new NetworkVariable<RestaurantPreparationNetworkState>();
+        private readonly NetworkVariable<RestaurantDiningNetworkState> diningState = new NetworkVariable<RestaurantDiningNetworkState>();
         private RestaurantStation station;
         private RestaurantPreparationStation preparation;
-        private void Awake() { station = GetComponent<RestaurantStation>(); preparation = GetComponent<RestaurantPreparationStation>(); station.SetAuthority(false); }
+        private RestaurantDiningTable dining;
+        private void Awake() { station = GetComponent<RestaurantStation>(); preparation = GetComponent<RestaurantPreparationStation>(); dining = GetComponent<RestaurantDiningTable>(); station.SetAuthority(false); }
         public override void OnNetworkSpawn()
         {
             station.SetAuthority(IsServer);
@@ -21,13 +23,18 @@ namespace ModularMovement
                 station.ItemChanged += Publish;
                 Publish();
                 if (preparation != null) { preparation.ProgressChanged += PublishPreparation; PublishPreparation(); }
+                if (dining != null) { dining.Changed += PublishDining; PublishDining(); }
             }
             else
             {
                 state.OnValueChanged += Changed; Changed(default, state.Value);
                 preparationState.OnValueChanged += PreparationChanged; PreparationChanged(default, preparationState.Value);
+                diningState.OnValueChanged += DiningChanged; DiningChanged(default, diningState.Value);
             }
         }
+        private void PublishDining() => diningState.Value = new RestaurantDiningNetworkState(dining);
+        private void DiningChanged(RestaurantDiningNetworkState previous, RestaurantDiningNetworkState current)
+        { if (dining != null) dining.ApplyReplica((RestaurantDiningPhase)current.Phase, station.Catalog.Find(current.Dish), current.Guest, current.Seconds); }
         private void PublishPreparation() => preparationState.Value = new RestaurantPreparationNetworkState(preparation);
         private void PreparationChanged(RestaurantPreparationNetworkState previous, RestaurantPreparationNetworkState current)
         { if (preparation != null) preparation.ApplyReplica(current.Seconds, current.Working); }
@@ -40,6 +47,8 @@ namespace ModularMovement
             state.OnValueChanged -= Changed;
             preparationState.OnValueChanged -= PreparationChanged;
             if (preparation != null) preparation.ProgressChanged -= PublishPreparation;
+            diningState.OnValueChanged -= DiningChanged;
+            if (dining != null) dining.Changed -= PublishDining;
             station.SetAuthority(false);
         }
     }

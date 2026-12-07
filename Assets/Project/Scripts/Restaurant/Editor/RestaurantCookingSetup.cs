@@ -27,11 +27,11 @@ public static class RestaurantCookingSetup
         RestaurantInteractionSetup.SetReference(profile, "raw", catalog.Find(1));
         RestaurantInteractionSetup.SetReference(profile, "cooked", cooked);
         RestaurantInteractionSetup.SetReference(profile, "burnt", burnt);
-        string path = root + "/Prefabs/CookingStove.prefab";
+        string path = ProjectAssetPaths.RestaurantPrefabs + "/CookingStove.prefab";
         GameObject prefab = AssetDatabase.LoadAssetAtPath<GameObject>(path);
         if (prefab == null)
         {
-            var instance = (GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>(ProjectAssetPaths.LevelBuildingAssets + "/Prefabs/Stove.prefab"));
+            var instance = (GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>(ProjectAssetPaths.LevelBuildingPrefabs + "/Stove.prefab"));
             PrefabUtility.UnpackPrefabInstance(instance, PrefabUnpackMode.Completely, InteractionMode.AutomatedAction);
             instance.name = "CookingStove";
             var station = instance.AddComponent<RestaurantStation>();
@@ -60,11 +60,11 @@ public static class RestaurantCookingSetup
     private static RestaurantItemDefinition Ingredient(string name, string label, int id, Color color)
     {
         string root = RestaurantInteractionSetup.Root;
-        string path = root + "/Prefabs/" + name + ".prefab";
+        string path = ProjectAssetPaths.RestaurantPrefabs + "/" + name + ".prefab";
         var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(path);
         if (prefab == null)
         {
-            var instance = (GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>(root + "/Prefabs/RawMeat.prefab"));
+            var instance = (GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>(ProjectAssetPaths.RestaurantPrefabs + "/RawMeat.prefab"));
             PrefabUtility.UnpackPrefabInstance(instance, PrefabUnpackMode.Completely, InteractionMode.AutomatedAction);
             instance.name = label;
             Material material = RestaurantInteractionSetup.Material(name, color);

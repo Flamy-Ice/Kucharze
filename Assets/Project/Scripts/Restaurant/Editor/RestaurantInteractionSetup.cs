@@ -24,16 +24,16 @@ public static class RestaurantInteractionSetup
 {
     public const string Root = ProjectAssetPaths.RestaurantAssets;
     public const string OnlineScene = ProjectAssetPaths.RestaurantInteractionScene;
-    public const string TestPlayer = Root + "/Prefabs/InteractionPlayer.prefab";
+    public const string TestPlayer = ProjectAssetPaths.RestaurantTestPlayer;
     public static string TestBuild => Path.Combine(Path.GetTempPath(), "KucharzeRestaurantInteraction", "RestaurantInteraction.exe");
 
     [MenuItem("Tools/Kucharze/Restaurant/Prepare Ingredient Interaction")]
     public static void Prepare()
     {
         if (EditorApplication.isPlayingOrWillChangePlaymode) throw new InvalidOperationException("Exit Play Mode first.");
-        ProjectAssetPaths.EnsureFolder(Root + "/Prefabs");
+        ProjectAssetPaths.EnsureFolder(ProjectAssetPaths.RestaurantPrefabs);
         ProjectAssetPaths.EnsureFolder(Root + "/Definitions");
-        ProjectAssetPaths.EnsureFolder(Root + "/Materials");
+        ProjectAssetPaths.EnsureFolder(ProjectAssetPaths.RestaurantMaterials);
         RestaurantItemCatalog catalog = CreateIngredient();
         RestaurantObjectDefinition stove = RestaurantCookingSetup.PrepareAssets(catalog);
         RestaurantObjectDefinition trash = RestaurantTrashSetup.PrepareAssets(catalog);
@@ -42,11 +42,12 @@ public static class RestaurantInteractionSetup
         RestaurantObjectDefinition fridge = CreateStation("MeatFridge", catalog, true);
         RestaurantBurgerSetup.PrepareAssets(catalog);
         RestaurantMatchaSetup.PrepareAssets(catalog);
+        RestaurantDiningSetup.PrepareAssets(catalog);
         RestaurantBurgerSetup.ConfigureCounter(AssetDatabase.LoadAssetAtPath<RestaurantAssemblyDefinition>(Root + "/Definitions/BurgerAssembly.asset"));
         Scene previous = SceneManager.GetActiveScene();
         Scene scene = SceneManager.GetSceneByPath(ProjectAssetPaths.GameplayExampleScene);
         bool opened = !scene.IsValid() || !scene.isLoaded;
-        if (!opened && scene.isDirty) throw new InvalidOperationException("Save Gameplay.unity before adding ingredient interactions.");
+        if (!opened && scene.isDirty) throw new InvalidOperationException("Save Burger.unity before adding ingredient interactions.");
         if (opened) scene = EditorSceneManager.OpenScene(ProjectAssetPaths.GameplayExampleScene, OpenSceneMode.Additive);
         try
         {
@@ -64,13 +65,11 @@ public static class RestaurantInteractionSetup
             if (!RestaurantLevelAuthoring.Tiles(grid).Any(tile => tile.Equipment == fridge))
                 throw new InvalidOperationException("Choose a tile for MeatFridge; the example's original fridge position is no longer available.");
             RestaurantMatchaSetup.UpgradeScene(grid);
+            RestaurantDiningSetup.UpgradeScene(grid);
             RestaurantLevelAuthoring.Rebuild(grid, false);
+            RestaurantAuthoringPlayerSetup.Ensure(scene);
             var players = Components<PlayerContext>(scene).OrderBy(player => player.name).ToArray();
             foreach (PlayerContext player in players) AddPlayerComponents(player.gameObject, catalog);
-            foreach (RestaurantExampleControls controls in Components<RestaurantExampleControls>(scene))
-                if (controls.name == "Development Controls - Keyboard and Gamepad") controls.name = "Development Controls - Two Players";
-            foreach (PlayerContext player in players)
-                if (player.name == "Player 2 - Gamepad") player.name = "Player 2 - Arrows or Gamepad";
             AddHud(scene, players.FirstOrDefault()?.GetComponent<RestaurantInteractionController>());
             RequireSave(scene, ProjectAssetPaths.GameplayExampleScene);
 #if KUCHARZE_ONLINE
@@ -78,7 +77,7 @@ public static class RestaurantInteractionSetup
 #endif
             AssetDatabase.SaveAssets();
             RestaurantMatchaSetup.RemovePreviewAssets();
-            Debug.Log("Ingredient interaction ready in Gameplay and the separate RestaurantInteractionOnline prototype.");
+            Debug.Log("Ingredient interaction ready in Burger and the separate RestaurantInteractionOnline prototype.");
         }
         finally
         {
@@ -97,7 +96,7 @@ public static class RestaurantInteractionSetup
     private static RestaurantItemCatalog CreateIngredient()
     {
         Material meat = Material("RawMeat", new Color(0.7f, 0.16f, 0.20f));
-        string path = Root + "/Prefabs/RawMeat.prefab";
+        string path = ProjectAssetPaths.RestaurantPrefabs + "/RawMeat.prefab";
         var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(path);
         if (prefab == null)
         {
@@ -123,7 +122,7 @@ public static class RestaurantInteractionSetup
 
     private static RestaurantObjectDefinition CreateStation(string name, RestaurantItemCatalog catalog, bool supply)
     {
-        string path = Root + "/Prefabs/" + name + ".prefab";
+        string path = ProjectAssetPaths.RestaurantPrefabs + "/" + name + ".prefab";
         GameObject prefab = AssetDatabase.LoadAssetAtPath<GameObject>(path);
         if (prefab == null)
         {
@@ -137,7 +136,7 @@ public static class RestaurantInteractionSetup
             }
             else
             {
-                root = (GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>(ProjectAssetPaths.LevelBuildingAssets + "/Prefabs/Counter.prefab"));
+                root = (GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>(ProjectAssetPaths.LevelBuildingPrefabs + "/Counter.prefab"));
                 PrefabUtility.UnpackPrefabInstance(root, PrefabUnpackMode.Completely, InteractionMode.AutomatedAction);
                 root.name = name;
             }
@@ -177,9 +176,10 @@ public static class RestaurantInteractionSetup
         var carrySettings = new SerializedObject(carrier);
         SerializedProperty offset = carrySettings.FindProperty("carryOffset");
         if (offset.vector3Value == new Vector3(0, 0.3f, 0.75f) || offset.vector3Value == new Vector3(0, 0.85f, 0.9f)
-            || offset.vector3Value == new Vector3(-0.18f, 0.38f, 0.48f))
+            || offset.vector3Value == new Vector3(-0.18f, 0.38f, 0.48f) || offset.vector3Value == new Vector3(0, -0.22f, 0.85f)
+            || offset.vector3Value == new Vector3(0, -0.04f, 0.85f))
         {
-            offset.vector3Value = new Vector3(0, -0.22f, 0.85f);
+            offset.vector3Value = new Vector3(0, 0.12f, 0.85f);
             carrySettings.ApplyModifiedPropertiesWithoutUndo();
         }
         RestaurantCarryPointSetup.Prepare(carrier);
@@ -189,13 +189,13 @@ public static class RestaurantInteractionSetup
         GetOrAdd<RestaurantCarryAnimation>(player);
         GetOrAdd<RestaurantPreparationAction>(player);
         GetOrAdd<RestaurantPreparationAnimation>(player);
-        SetReference(GetOrAdd<RestaurantTargetHighlight>(player), "highlightMaterial", AssetDatabase.LoadAssetAtPath<Material>(Root + "/Materials/StationHighlight.mat"));
+        SetReference(GetOrAdd<RestaurantTargetHighlight>(player), "highlightMaterial", AssetDatabase.LoadAssetAtPath<Material>(ProjectAssetPaths.RestaurantMaterials + "/StationHighlight.mat"));
     }
 
     private static void AddHud(Scene scene, RestaurantInteractionController local)
     {
         RestaurantInteractionHud existing = Components<RestaurantInteractionHud>(scene).FirstOrDefault();
-        if (existing != null) { SetReference(existing, "localController", local); return; }
+        if (existing != null) { SetReference(existing, "localController", local); RestaurantControlsSetup.Configure(scene); return; }
         var canvas = new GameObject("Restaurant Interaction HUD", typeof(RectTransform), typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster));
         canvas.GetComponent<Canvas>().renderMode = RenderMode.ScreenSpaceOverlay;
         var scaler = canvas.GetComponent<CanvasScaler>();
@@ -229,6 +229,7 @@ public static class RestaurantInteractionSetup
         var hud = canvas.AddComponent<RestaurantInteractionHud>();
         SetReference(hud, "prompt", label); SetReference(hud, "interactButton", button); SetReference(hud, "localController", local);
         if (!Components<EventSystem>(scene).Any()) new GameObject("EventSystem", typeof(EventSystem), typeof(InputSystemUIInputModule));
+        RestaurantControlsSetup.Configure(scene);
     }
 
 #if KUCHARZE_ONLINE
@@ -274,10 +275,10 @@ public static class RestaurantInteractionSetup
                 changed |= RestaurantTrashSetup.UpgradeTiles(grid, AssetDatabase.LoadAssetAtPath<RestaurantObjectDefinition>(Root + "/Definitions/TrashBin.asset"));
                 changed |= RestaurantBurgerSetup.UpgradeTiles(grid);
                 changed |= RestaurantMatchaSetup.UpgradeScene(grid);
+                changed |= RestaurantDiningSetup.UpgradeScene(grid);
                 if (changed)
                     RestaurantLevelAuthoring.Rebuild(grid, false);
             }
-            foreach (RestaurantExampleControls controls in Components<RestaurantExampleControls>(scene)) Object.DestroyImmediate(controls.gameObject);
             foreach (RestaurantCarrier carrier in Components<RestaurantCarrier>(scene))
                 if (carrier.GetComponent<NetworkObject>() == null) Object.DestroyImmediate(carrier.gameObject);
             foreach (RestaurantStation station in Components<RestaurantStation>(scene))
@@ -285,6 +286,7 @@ public static class RestaurantInteractionSetup
                 GetOrAdd<NetworkObject>(station.gameObject);
                 GetOrAdd<RestaurantStationNetwork>(station.gameObject);
             }
+            RestaurantDiningSetup.ConfigureOnline(scene);
             AddHud(scene, null);
             NetworkManager manager = Components<NetworkManager>(scene).FirstOrDefault();
             if (manager == null)
@@ -296,7 +298,7 @@ public static class RestaurantInteractionSetup
                 manager.NetworkConfig.EnableSceneManagement = true;
                 manager.NetworkConfig.ConnectionApproval = false;
                 manager.NetworkConfig.PlayerPrefab = prefab;
-                var list = Asset<NetworkPrefabsList>(Root + "/Definitions/InteractionNetworkPrefabs.asset");
+                var list = Asset<NetworkPrefabsList>(ProjectAssetPaths.RestaurantNetworkPrefabs);
                 if (!list.PrefabList.Any(entry => entry.Prefab == prefab)) list.Add(new NetworkPrefab { Prefab = prefab });
                 EditorUtility.SetDirty(list);
                 manager.NetworkConfig.Prefabs.NetworkPrefabsLists.Clear();
@@ -331,13 +333,15 @@ public static class RestaurantInteractionSetup
     {
         T asset = AssetDatabase.LoadAssetAtPath<T>(path);
         if (asset != null) return asset;
+        ProjectAssetPaths.EnsureFolder(Path.GetDirectoryName(path).Replace('\\', '/'));
         asset = ScriptableObject.CreateInstance<T>(); AssetDatabase.CreateAsset(asset, path); return asset;
     }
     internal static Material Material(string name, Color color, string shader = "Universal Render Pipeline/Simple Lit")
     {
-        string path = Root + "/Materials/" + name + ".mat";
+        string path = ProjectAssetPaths.RestaurantMaterials + "/" + name + ".mat";
         Material material = AssetDatabase.LoadAssetAtPath<Material>(path);
         if (material != null) return material;
+        ProjectAssetPaths.EnsureFolder(ProjectAssetPaths.RestaurantMaterials);
         material = new Material(Shader.Find(shader)) { color = color }; AssetDatabase.CreateAsset(material, path); return material;
     }
     internal static void Block(Transform parent, string name, Vector3 position, Vector3 scale, Material material, bool collider)

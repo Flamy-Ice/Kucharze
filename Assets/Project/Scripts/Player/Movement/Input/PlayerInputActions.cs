@@ -30,6 +30,8 @@ namespace ModularMovement
         private InputAction moveAction;
         private InputAction runAction;
         private InputAction dashAction;
+        public InputDevice LastUsedDevice { get; private set; }
+        public double LastDeviceTime { get; private set; }
         private uint pendingDashPressCount;
         private uint pendingRunPressCount;
         private InputDevice[] assignedDevices;
@@ -332,6 +334,7 @@ namespace ModularMovement
             initializedAsset = inputActionAsset;
             ApplyDeviceFilter();
             moveAction.canceled += OnMoveCanceled;
+            moveAction.performed += RememberDevice;
             UpdateMapState();
             return true;
         }
@@ -418,7 +421,10 @@ namespace ModularMovement
             // Stop listening for control changes before removing this player's private control settings.
             MoveInput = Vector2.zero;
             if (moveAction != null)
+            {
                 moveAction.canceled -= OnMoveCanceled;
+                moveAction.performed -= RememberDevice;
+            }
             if (runtimeActions != null)
             {
                 runtimeActions.Disable();
@@ -439,6 +445,7 @@ namespace ModularMovement
         private void OnRunPerformed(InputAction.CallbackContext context)
         {
             if (controlsBlocked) return;
+            RememberDevice(context);
             // Count presses between movement steps, including a quick press and release.
             unchecked { pendingRunPressCount++; }
         }
@@ -453,8 +460,15 @@ namespace ModularMovement
         private void OnDashPerformed(InputAction.CallbackContext context)
         {
             if (controlsBlocked) return;
+            RememberDevice(context);
             // Remember quick taps between movement steps without repeating a held button.
             unchecked { pendingDashPressCount++; }
+        }
+        private void RememberDevice(InputAction.CallbackContext context)
+        {
+            if (controlsBlocked) return;
+            LastUsedDevice = context.control.device;
+            LastDeviceTime = context.time;
         }
 
         private void ResetDashInput()

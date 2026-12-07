@@ -1,5 +1,7 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using System.Linq;
+using System.Collections.Generic;
 
 namespace ModularMovement
 {
@@ -17,11 +19,13 @@ namespace ModularMovement
         private InputActionAsset keyboardAsset;
         private RestaurantInteractionInput secondInteraction;
         private string originalInteractionBinding;
+        private string originalWorkBinding;
         private void OnEnable()
         {
             originalSecondAsset = gamepadPlayer != null ? gamepadPlayer.InputActionAsset : null;
             secondInteraction = gamepadPlayer != null ? gamepadPlayer.GetComponent<RestaurantInteractionInput>() : null;
             originalInteractionBinding = secondInteraction != null ? secondInteraction.KeyboardBinding : null;
+            originalWorkBinding = secondInteraction != null ? secondInteraction.WorkKeyboardBinding : null;
             InputSystem.onDeviceChange += DevicesChanged;
             ApplyMode();
         }
@@ -29,7 +33,7 @@ namespace ModularMovement
         {
             InputSystem.onDeviceChange -= DevicesChanged;
             RestoreAsset();
-            if (secondInteraction != null && originalInteractionBinding != null) secondInteraction.SetKeyboardBinding(originalInteractionBinding);
+            if (secondInteraction != null && originalInteractionBinding != null) secondInteraction.SetKeyboardBindings(originalInteractionBinding, originalWorkBinding);
             keyboardPlayer?.AssignDevices(null);
             gamepadPlayer?.AssignDevices(null);
         }
@@ -52,15 +56,16 @@ namespace ModularMovement
                         {
                             "<Keyboard>/w" => "<Keyboard>/upArrow", "<Keyboard>/s" => "<Keyboard>/downArrow",
                             "<Keyboard>/a" => "<Keyboard>/leftArrow", "<Keyboard>/d" => "<Keyboard>/rightArrow",
-                            "<Keyboard>/q" => "<Keyboard>/rightCtrl", "<Keyboard>/leftShift" => "<Keyboard>/rightShift",
+                            "<Keyboard>/space" => "<Keyboard>/rightCtrl", "<Keyboard>/leftShift" => "<Keyboard>/rightShift",
                             "<Keyboard>/f3" => "<Keyboard>/f4", _ => null
                         };
                         if (replacement != null) map.ChangeBinding(index).WithPath(replacement);
                     }
                 gamepadPlayer.InputActionAsset = keyboardAsset;
             }
-            if (secondInteraction != null) secondInteraction.SetKeyboardBinding(secondPlayerControls == RestaurantSecondPlayerControls.SharedKeyboard
-                ? "<Keyboard>/enter" : originalInteractionBinding ?? "<Keyboard>/e");
+            if (secondInteraction != null) secondInteraction.SetKeyboardBindings(secondPlayerControls == RestaurantSecondPlayerControls.SharedKeyboard
+                ? "<Keyboard>/enter" : originalInteractionBinding ?? "<Keyboard>/e", secondPlayerControls == RestaurantSecondPlayerControls.SharedKeyboard
+                ? "<Keyboard>/rightAlt" : originalWorkBinding ?? "<Keyboard>/f");
             AssignDevices();
         }
         private void RestoreAsset()
@@ -72,11 +77,14 @@ namespace ModularMovement
         }
         private void AssignDevices()
         {
-            if (keyboardPlayer != null) keyboardPlayer.AssignDevices(Keyboard.current == null
-                ? System.Array.Empty<InputDevice>() : new InputDevice[] { Keyboard.current });
+            var firstDevices = new List<InputDevice>();
+            if (Keyboard.current != null) firstDevices.Add(Keyboard.current);
+            firstDevices.AddRange(Gamepad.all.Where(pad => pad.usages.Any(usage => usage == "OnScreen")));
+            if (keyboardPlayer != null) keyboardPlayer.AssignDevices(firstDevices.ToArray());
             if (gamepadPlayer != null) gamepadPlayer.AssignDevices(secondPlayerControls == RestaurantSecondPlayerControls.SharedKeyboard
                 ? Keyboard.current == null ? System.Array.Empty<InputDevice>() : new InputDevice[] { Keyboard.current }
-                : Gamepad.all.Count == 0 ? System.Array.Empty<InputDevice>() : new InputDevice[] { Gamepad.all[0] });
+                : Gamepad.all.FirstOrDefault(pad => !pad.usages.Any(usage => usage == "OnScreen")) is Gamepad physical
+                    ? new InputDevice[] { physical } : System.Array.Empty<InputDevice>());
         }
     }
 }

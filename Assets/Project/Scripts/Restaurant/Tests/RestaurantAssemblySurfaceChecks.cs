@@ -40,6 +40,8 @@ namespace ModularMovement
             Place(actor, counter); yield return null; Interact(actor, counter); yield return null;
             Require(actor.Item.IsEmpty && counter.Item.Identifier == plateId, "Ordinary placement did not leave the held set on a counter.");
             Interact(actor, counter); Place(actor, trash); yield return null; Interact(actor, trash);
+            IEnumerator cleanup = RestaurantPlateTestCleanup.ReturnHeld(actor);
+            while (cleanup.MoveNext()) yield return cleanup.Current;
             foreach (int kind in new[] { 1, 3 })
             {
                 actor.SetItem(new RestaurantItem((ulong)(50000 + kind), actor.Catalog.Find(kind))); actor.NotifyChanged();
@@ -49,6 +51,8 @@ namespace ModularMovement
                 Place(actor, buns); yield return null;
                 Require(!RestaurantInteractionRules.TryInteract(actor, buns) && actor.Item.Definition.Identifier == expected, "Plated raw/burnt meat accepted bun.");
                 Place(actor, trash); yield return null; Interact(actor, trash);
+                cleanup = RestaurantPlateTestCleanup.ReturnHeld(actor);
+                while (cleanup.MoveNext()) yield return cleanup.Current;
             }
             foreach (int heldKind in new[] { 5, 4 })
             {

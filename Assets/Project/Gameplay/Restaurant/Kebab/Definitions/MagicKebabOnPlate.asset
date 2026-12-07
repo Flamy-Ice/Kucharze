@@ -1,0 +1,18 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a79f70e57ade285498960a786732b15c, type: 3}
+  m_Name: MagicKebabOnPlate
+  m_EditorClassIdentifier: Assembly-CSharp::ModularMovement.RestaurantItemDefinition
+  identifier: 53
+  displayName: Sultan Princess on Plate
+  visualPrefab: {fileID: 6088713690919554769, guid: a536530fe33c95845b984c8ef6c41ce2, type: 3}
+  plateState: 1

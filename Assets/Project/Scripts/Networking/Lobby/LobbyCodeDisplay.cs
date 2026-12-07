@@ -18,7 +18,7 @@ namespace ModularMovement
         private string lastCode;
 
         public static string FormatCode(string code)
-            => "<size=26><color=#C8D8E9>LOBBY CODE</color></size>\n<size=80>"
+            => "<size=26><color=#FFFFFF>LOBBY CODE</color></size>\n<size=80>"
                 + (string.IsNullOrEmpty(code) ? "------" : code) + "</size>";
 
         private void Awake() => label = GetComponent<TMP_Text>();

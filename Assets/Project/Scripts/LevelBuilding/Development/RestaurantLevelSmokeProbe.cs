@@ -39,6 +39,7 @@ namespace ModularMovement
             var grid = FindAnyObjectByType<RestaurantGrid>();
             Require(grid != null, "Gameplay grid is missing.");
             int count = grid.GetComponentsInChildren<Transform>().Length;
+            RestaurantProbePlayers.EnsureContextPair();
             var players = FindObjectsByType<PlayerContext>().OrderBy(player => player.name).ToArray();
             Require(players.Length == 2, "Expected two development players.");
             foreach (PlayerContext player in players) { Require(player.ValidateDependencies(), "Player foundation is incomplete."); player.Resolver.ManualSimulation = true; }

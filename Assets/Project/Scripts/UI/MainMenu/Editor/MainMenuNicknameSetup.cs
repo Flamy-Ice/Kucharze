@@ -16,8 +16,8 @@ using UnityEngine.UI;
 [InitializeOnLoad]
 public static class MainMenuNicknameSetup
 {
-    private const string Request = "Assets/Project/Scripts/UI/MainMenu/Editor/NicknameSetup.request";
-    private const string Result = "Assets/Project/Scripts/UI/MainMenu/Editor/NicknameSetup.result";
+    private static string Request => System.IO.Path.Combine(System.IO.Path.GetTempPath(), "Kucharze-NicknameSetup.request");
+    private static string Result => Path.Combine(Path.GetTempPath(), "Kucharze-NicknameSetup.result");
     private const string LabelMaterial = "Assets/Project/Placeholders/Lobby/Characters/Materials/NicknameLabel.mat";
     private const string NicknameFont = "Assets/Project/Shared/UI/Fonts/TextMeshPro/NicknameFont.asset";
 
@@ -63,6 +63,7 @@ public static class MainMenuNicknameSetup
     public static void ApplyToScene(Scene scene)
     {
         SetupMenu(scene);
+        MainMenuControllerSetup.ApplyToScene(scene);
         SetupPlayer();
         Validate(scene);
     }

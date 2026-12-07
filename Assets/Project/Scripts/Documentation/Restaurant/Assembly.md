@@ -2,13 +2,13 @@
 
 Zakres obejmuje czyste talerze, bułki i składanie jednej potrawy. Klienci, zamówienia, podawanie, nagrody, brudne naczynia i zmywanie nie należą do tego etapu.
 
-## Jak zagrać w Gameplay — jedna z możliwych kolejności
+## Jak zagrać w Burger — jedna z możliwych kolejności
 
-1. Otwórz **Assets > Project > Scenes > Debug > Kuba > Gameplay** i włącz **Play**.
-2. Podejdź do **stosu białych talerzy** w lewym tylnym rogu i naciśnij **E** (P2: **Enter**, pad: dolny przycisk **A / Cross**). Odłóż talerz na pusty interaktywny blat.
+1. Otwórz **Assets > Project > Placeholders > Scenes > Restaurant > Burger** i włącz **Play**.
+2. Podejdź do **stosu białych talerzy** w lewym tylnym rogu i naciśnij **E** (pad: dolny przycisk **A / Cross**). Odłóż talerz na pusty interaktywny blat.
 3. Pobierz bułkę ze **stanowiska z dwiema bułkami** po prawej stronie tylnego rzędu. Wróć do talerza i naciśnij przycisk interakcji. Podpowiedź **Assemble Bun on Plate** informuje o poprawnym dodaniu składnika.
 4. Pobierz surowe mięso z lodówki i usmaż je na kuchence przez 2 sekundy. Podnieś gotowe mięso i dodaj je do talerza z bułką. Powstanie burger na talerzu.
-5. Z pustymi rękami podnieś całe danie. Możesz je przenieść, odłożyć na inny blat albo wyrzucić do śmietnika. Talerze i bułki są niewyczerpanymi źródłami, tak jak lodówka. Źródło przyjmuje z powrotem tylko swój własny niepołączony przedmiot.
+5. Z pustymi rękami podnieś całe danie. Możesz je przenieść, odłożyć na inny blat albo wyrzucić do śmietnika. Bułki i mięso są niewyczerpane. Stojak talerzy ma wspólną pulę 10 sztuk; po jedzeniu trzeba je umyć i oddać. [Obieg naczyń](Dining.md). Źródło przyjmuje z powrotem tylko swój własny niepołączony przedmiot.
 
 Kolejność jest dowolna. Bułkę można połączyć z gotowym mięsem bez talerza, gotowe mięso z pustym talerzem, a talerz z bułką. Dodanie brakującego trzeciego elementu daje burgera na talerzu. Każde połączenie działa również odwrotnie: dowolny z dwóch elementów może być trzymany, a drugi leżeć na blacie. Można podnieść i przenieść dowolny częściowy zestaw. Surowe i spalone mięso łączą się tylko z pustym czystym talerzem. Powstają zamknięte zestawy RawMeatOnPlate/BurntMeatOnPlate, do których nic więcej nie można dodać. Duplikaty bułki/mięsa/talerza i dodatki do pełnego burgera są odrzucane bez zużywania wejść. Nadal używamy jednego slotu w rękach i jednego na blacie; nie ma bezpośredniego łączenia między graczami bez blatu.
 
@@ -18,7 +18,7 @@ RestaurantAssemblyDefinition jest ScriptableObjectem z tablicą kroków **Base I
 
 RestaurantAssemblyRules wylicza wynik bez zmiany sceny. RestaurantAssemblyCounter udostępnia listę **Recipes** i wybiera pierwszy pasujący krok. Obecny InteractionCounter ma przypisany BurgerAssembly. Zwykłe blaty bez tego komponentu lub z wyłączonym komponentem zachowują poprzednią zasadę odrzucania drugiego przedmiotu. Brak katalogu albo wynik przepisu nieobecny w katalogu również odrzuca złożenie bez zużywania przedmiotów, aby klienci zawsze potrafili odtworzyć wynik.
 
-RestaurantInteractionRules nadal jest jedynym miejscem zatwierdzającym transfer. Na blacie i kuchence połączenie najpierw opróżnia ręce i ustawia wynik na obiekcie, a dopiero potem powiadamia oba widoki. Przy źródle wynik trafia do rąk, a źródło pozostaje puste i niewyczerpane. Zachowana zostaje tożsamość elementu wskazanego jako Base Item w konfiguracji pary, niezależnie od strony ręce/blat. W parach z talerzem jest to talerz lub zestaw już go zawierający; dlatego dodanie talerza trzymanego w rękach na końcu również zachowuje jego tożsamość. Połączenie bułki z mięsem bez talerza zachowuje tożsamość bułki, zastępowaną tożsamością talerza po jego dodaniu. Druga tożsamość zostaje zużyta. Podniesienie lub odłożenie całego dania nie zmienia jego tożsamości. HeatingSeconds nowego etapu wynosi 0. Pusta kuchenka przyjmuje każdy niesiony przedmiot, ale grzeje wyłącznie luźne mięso. Dodanie talerza lub bułki do pasującego mięsa na kuchence tworzy zestaw na kuchence i zatrzymuje dalsze grzanie; wynik podnosi się osobną akcją z pustymi rękami. Zestawy nie należą do profilu smażenia. Śmietnik przyjmuje również talerze i całe dania.
+RestaurantInteractionRules nadal jest jedynym miejscem zatwierdzającym transfer. Na blacie i kuchence połączenie najpierw opróżnia ręce i ustawia wynik na obiekcie, a dopiero potem powiadamia oba widoki. Przy źródle wynik trafia do rąk, a źródło pozostaje puste i niewyczerpane. Zachowana zostaje tożsamość elementu wskazanego jako Base Item w konfiguracji pary, niezależnie od strony ręce/blat. W parach z talerzem jest to talerz lub zestaw już go zawierający; dlatego dodanie talerza trzymanego w rękach na końcu również zachowuje jego tożsamość. Połączenie bułki z mięsem bez talerza zachowuje tożsamość bułki, zastępowaną tożsamością talerza po jego dodaniu. Druga tożsamość zostaje zużyta. Podniesienie lub odłożenie całego dania nie zmienia jego tożsamości. HeatingSeconds nowego etapu wynosi 0. Pusta kuchenka przyjmuje każdy niesiony przedmiot, ale grzeje wyłącznie luźne mięso. Dodanie talerza lub bułki do pasującego mięsa na kuchence tworzy zestaw na kuchence i zatrzymuje dalsze grzanie; wynik podnosi się osobną akcją z pustymi rękami. Zestawy nie należą do profilu smażenia. Śmietnik usuwa jedzenie z prawdziwego talerza, zostawiając w rękach brudne naczynie do umycia; pustych talerzy z puli nie niszczy.
 
 | ID definicji | Asset | Znaczenie |
 |---|---|---|
@@ -39,7 +39,7 @@ W **Restaurant Tile > Equipment** wybierz **BunSupply**, **PlateStack** lub **In
 
 Na własnym blacie ustaw RestaurantStation **Kind: Counter**, dodaj **Restaurant Assembly Counter** i w liście **Recipes** przypisz BurgerAssembly. Nowy przepis utworzysz przez **Assets > Create > Kucharze > Restaurant > Assembly Recipe**; ustaw jego pary i dodaj go do wybranych blatów. Allow Reversed Inputs pozwala każdą parę zastosować w obie strony; nowe definicje domyślnie pozostają kierunkowe, aby nie zmieniać innych przepisów. Nowe definicje przedmiotów muszą mieć unikalne ID, modele oraz wpisy w IngredientCatalog. Nie trzeba zmieniać głównego kodu kafelków, transferu ani komponentu blatu.
 
-Przygotowanie przykładu przez **Tools > Kucharze > Restaurant > Prepare Ingredient Interaction** aktualizuje katalog i dodaje dwa źródła na nieużywanych polach Gameplay oraz osobnego RestaurantInteractionOnline. Zachowuje inne istniejące wyposażenie, uzupełnia brakujące pary BurgerAssembly i nie nadpisuje konfliktującego własnego wyniku pary. **Validate Burger Assembly** sprawdza reguły domyślnego przykładu. Zapisz sceny i wyjdź z Play Mode przed użyciem generatorów.
+Przygotowanie przykładu przez **Tools > Kucharze > Restaurant > Prepare Ingredient Interaction** aktualizuje katalog i dodaje dwa źródła na nieużywanych polach Burger oraz osobnego RestaurantInteractionOnline. Zachowuje inne istniejące wyposażenie, uzupełnia brakujące pary BurgerAssembly i nie nadpisuje konfliktującego własnego wyniku pary. **Validate Burger Assembly** sprawdza reguły domyślnego przykładu. Zapisz sceny i wyjdź z Play Mode przed użyciem generatorów.
 
 ## Multiplayer i weryfikacja
 

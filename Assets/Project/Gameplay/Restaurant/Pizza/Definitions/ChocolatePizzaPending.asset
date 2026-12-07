@@ -1,0 +1,18 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a79f70e57ade285498960a786732b15c, type: 3}
+  m_Name: ChocolatePizzaPending
+  m_EditorClassIdentifier: Assembly-CSharp::ModularMovement.RestaurantItemDefinition
+  identifier: 32
+  displayName: Pizza with Chocolate to Spread
+  visualPrefab: {fileID: 7066026300734381994, guid: 4f0586b078fb3f54bbd064e3dd4a6c59, type: 3}
+  plateState: 0

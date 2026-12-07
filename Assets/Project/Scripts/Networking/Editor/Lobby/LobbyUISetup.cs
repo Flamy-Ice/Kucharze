@@ -114,7 +114,7 @@ public static class LobbyUISetup
         label.text = LobbyCodeDisplay.FormatCode("");
         label.fontSize = 80;
         label.enableAutoSizing = false;
-        label.color = new Color32(21, 39, 52, 255);
+        label.color = Color.white;
         label.lineSpacing = -6;
         label.rectTransform.offsetMin = new Vector2(16, 8);
         label.rectTransform.offsetMax = new Vector2(-16, -8);
@@ -129,6 +129,12 @@ public static class LobbyUISetup
             AssetDatabase.CreateAsset(material, materialPath);
         }
         label.fontSharedMaterial = material;
+        material.SetColor(ShaderUtilities.ID_FaceColor, Color.white);
+        material.SetColor(ShaderUtilities.ID_OutlineColor, new Color32(15, 23, 31, 255));
+        material.SetFloat(ShaderUtilities.ID_OutlineWidth, 0.18f);
+        material.EnableKeyword("OUTLINE_ON");
+        EditorUtility.SetDirty(material);
+        label.UpdateMeshPadding();
     }
 
     private static RectTransform Rect(string name, Transform parent)

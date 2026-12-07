@@ -1,6 +1,6 @@
 # Budowanie restauracji
 
-System służy do budowania zapisanych scen w edytorze. Nie dodaje gotowania, zleceń, trybu jednoosobowego ani nowej integracji sieciowej. `Gameplay.unity` jest osobnym przykładem autorskim, poza dotychczasową listą scen gry i wyborem poziomów lobby.
+System służy do budowania zapisanych scen w edytorze. Nie dodaje gotowania, zleceń, trybu jednoosobowego ani nowej integracji sieciowej. `Burger.unity` jest osobnym przykładem autorskim, poza dotychczasową listą scen gry i wyborem poziomów lobby.
 
 ## Architektura i pliki
 
@@ -20,12 +20,14 @@ Kod zachowuje namespace `ModularMovement`. Korzysta z istniejącego `PlayerMovem
 ## Otwieranie przykładu
 
 1. Zapisz własną pracę przez **File > Save** i wyjdź z Play Mode.
-2. W oknie **Project** otwórz **Assets > Project > Scenes > Debug > Kuba**. Kliknij dwukrotnie **Gameplay**.
+2. W oknie **Project** otwórz **Assets > Project > Placeholders > Scenes > Restaurant**. Kliknij dwukrotnie **Burger**.
 3. W **Hierarchy** rozwiń **Restaurant Grid**. Przykład ma 48 pól w siatce 8 × 6, każde o szerokości 2 m. Podłogi stykają się dokładnie krawędziami; nie mają pomniejszenia ani szczelin. Scena zawiera blaty, kuchenkę, zlew i 26 zewnętrznych ścian z wejściem szerokim na dwa pola.
-4. Włącz **Play**. `Player 1 - Keyboard` używa WASD i E. `Player 2 - Arrows or Gamepad` domyślnie używa strzałek i Enter. W **Development Controls - Two Players > Restaurant Example Controls > Second Player Controls** wybierz **Gamepad**, aby drugą postać przełączyć na pierwszy dostępny pad. Przypisanie urządzeń odświeża się po podłączeniu urządzenia; prywatne wiązania klawiatury nie zmieniają zapisanego PlayerControls.inputactions.
-5. Obie postacie korzystają z istniejącego prefabu Player i oddzielnych stanów ruchu. Jest to narzędzie sprawdzania poziomu, a nie opcja gry jednoosobowej lub nowy lokalny tryb rozgrywki.
+4. Włącz **Play**. Jedna postać `Player` obsługuje WASD/E/F/Spację, standardowy pad oraz sterowanie dotykowe. Kolejni gracze dołączają online.
+5. Postać używa istniejącego prefabu Player. To przykład autorski, a nie nowy tryb jednoosobowy; kolejni gracze dołączają online.
 
-Scenę wygenerowano z istniejących materiałów lobby i prefabu Player. Nowe proste modele wyposażenia, podłóg i ścian wraz z definicjami są w **Assets > Project > Gameplay > LevelBuilding**. Oryginalne prefaby i materiały pozostają współdzielonymi zasobami.
+Podnoszenie i praca mają osobne przyciski: E/F lub A/Cross oraz X/Square. Dash: Spacja lub B/Circle. Pełne mapowanie: [Controls.md](../Restaurant/Controls.md).
+
+Scenę wygenerowano z istniejących materiałów lobby i prefabu Player. Definicje są w **Assets > Project > Gameplay > LevelBuilding > Definitions**, a proste modele wyposażenia, podłóg i ścian w **Assets > Project > Placeholders > LevelBuilding > Prefabs**. Oryginalne prefaby i materiały pozostają współdzielonymi zasobami.
 
 ## Edycja kafelków
 
@@ -51,7 +53,7 @@ Odcinki są umieszczane na wspólnych końcach krawędzi, również przy narożn
 
 ## Tworzenie kolejnego poziomu
 
-Najłatwiej otworzyć `Gameplay` i wybrać **File > Save As…**. Zapisz własną scenę pod nową nazwą w **Assets/Project/Scenes/Debug/Kuba/**. Dostosuj kafelki, wyposażenie, ściany i początkowe pozycje postaci. Nie nadpisuj przykładów ani scen współpracowników.
+Najłatwiej otworzyć `Burger` i wybrać **File > Save As…**. Zapisz własną scenę pod nową nazwą w **Assets/Project/Placeholders/Scenes/Restaurant/**. Dostosuj kafelki, wyposażenie, ściany i początkowe pozycje postaci. Nie nadpisuj przykładów ani scen współpracowników.
 
 Możesz zacząć od pustego poziomu:
 
@@ -64,7 +66,7 @@ Możesz zacząć od pustego poziomu:
 7. Dodaj **Restaurant Camera Target** na główny obiekt każdej postaci, którą ma uwzględniać kamera. W przyszłej integracji online znacznik może znajdować się w prefabie gracza; kamera nie wymaga NetworkManagera.
 8. Zapisz scenę. Sama scena autorska nie zmienia listy buildów ani wyboru scen w lobby; podłączenie pełnego poziomu online wymaga istniejącego przepływu lobby i sieciowych prefabów.
 
-Polecenie **Tools > Kucharze > Level Building > Create Gameplay Example** jest przeznaczone wyłącznie do pierwszego utworzenia przykładu. Odmawia nadpisania istniejącej sceny i zachowuje istniejące definicje/prefaby. Przed użyciem zapisz bieżącą scenę, również pustą Untitled.
+Polecenie **Tools > Kucharze > Level Building > Create Burger Example** jest przeznaczone wyłącznie do pierwszego utworzenia przykładu. Odmawia nadpisania istniejącej sceny i zachowuje istniejące definicje/prefaby. Przed użyciem zapisz bieżącą scenę, również pustą Untitled.
 
 ## Dodawanie nowych prefabów
 
@@ -76,7 +78,7 @@ Polecenie **Tools > Kucharze > Level Building > Create Gameplay Example** jest p
 
 ## Kamera
 
-Wygląd bazuje na `LobbyCamera.prefab`: perspektywa, FOV 25°, nachylenie 45°, ten sam kolor tła, ustawienia URP i komponent LobbyCameraRendering. Kopia w Gameplay ma CinemachineBrain zamiast LobbyCameraFraming, aby tylko jeden system sterował pozycją. Oryginalna kamera lobby nie jest zmieniona.
+Wygląd bazuje na `LobbyCamera.prefab`: perspektywa, FOV 25°, nachylenie 45°, ten sam kolor tła, ustawienia URP i komponent LobbyCameraRendering. Kopia w Burger ma CinemachineBrain zamiast LobbyCameraFraming, aby tylko jeden system sterował pozycją. Oryginalna kamera lobby nie jest zmieniona.
 
 Zaznacz **Restaurant Cinemachine Camera > Restaurant Camera Rig**:
 
@@ -96,6 +98,6 @@ Bez graczy kamera płynnie wraca nad środek. Odległość uwzględnia cały dop
 
 ## Sprawdzenia
 
-**Tools > Kucharze > Level Building > Validate Saved Gameplay Example** sprawdza zapisaną scenę przykładu, liczbę pól, wymiary podłóg, stykanie się krawędzi, ściany, brakujące skrypty i referencje kamery. Nie zastępuje sprawdzenia Play Mode ani wyglądu.
+**Tools > Kucharze > Level Building > Validate Saved Burger Example** sprawdza zapisaną scenę przykładu, liczbę pól, wymiary podłóg, stykanie się krawędzi, ściany, brakujące skrypty i referencje kamery. Nie zastępuje sprawdzenia Play Mode ani wyglądu.
 
 `RestaurantLevelValidation.RunBatch` uruchamia dodatkowe testy edycji w osobnym procesie Unity, na tymczasowej kopii sceny. `RestaurantLevelSmokeProbe` uruchamia się wyłącznie po przekazaniu `-kucharze-level-probe`; nie jest zwykłym elementem sceny ani aktywną funkcją gry. Wyniki faktycznie wykonanych kontroli oraz ograniczenia są w [historii walidacji](../Movement/Validation.md).

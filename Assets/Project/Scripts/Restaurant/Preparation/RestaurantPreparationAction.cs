@@ -14,14 +14,13 @@ namespace ModularMovement
     public sealed class RestaurantPreparationAction : MonoBehaviour
     {
         private RestaurantCarrier carrier;
-        private PlayerStates movement;
         private RestaurantPreparationStation current;
         private IRestaurantPreparationRequester requester;
         private float refreshedAt;
         public RestaurantCarrier Carrier => carrier != null ? carrier : carrier = GetComponent<RestaurantCarrier>();
         public bool IsWorking { get; private set; }
         public event Action WorkingChanged;
-        private void Awake() { carrier = GetComponent<RestaurantCarrier>(); movement = GetComponent<PlayerStates>(); }
+        private void Awake() => carrier = GetComponent<RestaurantCarrier>();
         public void SetRequester(IRestaurantPreparationRequester value) => requester = value;
         public void RequestHold(RestaurantStation station, bool held)
         {
@@ -41,8 +40,7 @@ namespace ModularMovement
             return true;
         }
         public bool CanContinue(RestaurantPreparationStation work) => isActiveAndEnabled && Carrier.HasAuthority
-            && current == work && Time.unscaledTime - refreshedAt <= 0.4f && Carrier.Item.IsEmpty
-            && (movement == null || movement.RequestedHorizontalVelocity.sqrMagnitude < 0.01f)
+            && current == work && Time.unscaledTime - refreshedAt <= 0.4f && work.CanWorkWith(Carrier)
             && RestaurantInteractionRules.CanReach(Carrier, work.Station);
         public void CancelAuthoritative()
         {

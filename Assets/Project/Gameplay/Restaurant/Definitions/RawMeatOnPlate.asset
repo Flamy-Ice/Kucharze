@@ -15,3 +15,4 @@ MonoBehaviour:
   identifier: 10
   displayName: Raw Meat on Plate
   visualPrefab: {fileID: 4441525988616200449, guid: 097b4bf5a1bec824c8b395c6d5dbc839, type: 3}
+  plateState: 1

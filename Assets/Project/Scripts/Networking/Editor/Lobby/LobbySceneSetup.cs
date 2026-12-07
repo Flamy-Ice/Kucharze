@@ -19,8 +19,8 @@ public static class LobbySceneSetup
     public const string Root = ProjectAssetPaths.NetworkPrefabs;
     public const string LobbyPath = ProjectAssetPaths.LobbyScene;
     public const string RoundPath = ProjectAssetPaths.GameScene;
-    private const string Request = "Assets/Project/Scripts/Networking/Editor/Lobby/LobbySetup.request";
-    private const string Report = ProjectAssetPaths.DevelopmentNetworking + "/LobbySetup.result";
+    private static string Request => System.IO.Path.Combine(System.IO.Path.GetTempPath(), "Kucharze-LobbySetup.request");
+    private static string Report => Path.Combine(Path.GetTempPath(), "Kucharze-LobbySetup.result");
     private static double nextPoll;
 
     static LobbySceneSetup() => EditorApplication.update += Poll;
@@ -59,7 +59,7 @@ public static class LobbySceneSetup
     {
         if (EditorApplication.isPlayingOrWillChangePlaymode) throw new InvalidOperationException("Exit Play Mode first.");
         if (File.Exists(LobbyPath) || File.Exists(RoundPath) || File.Exists(ProjectAssetPaths.LobbyPlayer) || File.Exists(Root + "/LobbyConnection.prefab")) throw new InvalidOperationException("Lobby assets already exist; they will not be overwritten.");
-        GameObject source = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Project/Development/Networking/OnlinePlayer.prefab");
+        GameObject source = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Project/Placeholders/Networking/Legacy/OnlinePlayer.prefab");
         if (source == null || !File.Exists(OnlineTestSetup.ScenePath))
             throw new InvalidOperationException("Prepare the existing online test scene and player first.");
         Scene previous = SceneManager.GetActiveScene();

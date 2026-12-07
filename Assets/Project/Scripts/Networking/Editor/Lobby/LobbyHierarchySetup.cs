@@ -50,7 +50,7 @@ public static class LobbyHierarchySetup
         foreach (string member in members)
         {
             Transform item = Find(scene, member);
-            if (item != null && item != folder) item.SetParent(folder, true);
+            if (item != null && item != folder && item.parent != folder) item.SetParent(folder, true);
         }
     }
 }

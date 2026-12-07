@@ -22,8 +22,8 @@ public static class MainMenuSceneSetup
 
     private const string LobbyPath = ProjectAssetPaths.LobbyScene;
     private const string RoundPath = ProjectAssetPaths.GameScene;
-    private const string RequestPath = "Assets/Project/Scripts/UI/MainMenu/Editor/MainMenuSetup.request";
-    private const string ResultPath = "Assets/Project/Scripts/UI/MainMenu/Editor/MainMenuSetup.result";
+    private static string RequestPath => System.IO.Path.Combine(System.IO.Path.GetTempPath(), "Kucharze-MainMenuSetup.request");
+    private static string ResultPath => System.IO.Path.Combine(System.IO.Path.GetTempPath(), "Kucharze-MainMenuSetup.result");
     private static Font font;
     private static readonly Color Paper = new Color32(255, 254, 221, 255);
     private static readonly Color Ink = new Color32(36, 33, 54, 255);

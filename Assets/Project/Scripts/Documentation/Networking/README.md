@@ -20,7 +20,7 @@ Powyżej opisano ustalone wymagania. Zakres przygotowanego prototypu jest opisan
 
 ## Prosta scena lobby
 
-Generator `Networking/Editor/Lobby/LobbySceneSetup.cs` korzysta ze wspólnych ścieżek w `Editor/ProjectStructure/ProjectAssetPaths.cs`. Grywalne sceny są w `Assets/Project/Scenes/Debug/Kuba/`, prefaby według scen w `Assets/Project/Lobby/Prefabs/` i `Assets/Project/Gameplay/Prefabs/`, a zastępcza oprawa w `Assets/Project/Placeholders/`. Wcześniejsze sceny pozostają osobno w `Scenes/Debug/Kuba/Prototypes/`; pełny podział opisuje [mapa folderów](../ProjectStructure.md).
+Generator `Networking/Editor/Lobby/LobbySceneSetup.cs` korzysta ze wspólnych ścieżek w `Editor/ProjectStructure/ProjectAssetPaths.cs`. Main Menu i Lobby są w `Assets/Project/Scenes/Debug/Kuba/`, a używany w buildzie szablon Kuba w `Assets/Project/Placeholders/Scenes/Development/`. Funkcjonalne prefaby pozostają w `Assets/Project/Lobby/Prefabs/` i `Assets/Project/Gameplay/Prefabs/`; zastępcza oprawa i przykłady testowe są w `Assets/Project/Placeholders/`. Wcześniejsze testy sieciowe są w `Placeholders/Scenes/Networking/`; pełny podział opisuje [mapa folderów](../ProjectStructure.md).
 
 - `Lobby.unity`: cztery umeblowane pokoje wokół wspólnego korytarza i salonu, zielony pokój gotowości, oświetlenie oraz znaczniki. Oprawa znajduje się pod `LobbyPresentation`, a jej materiały w `Placeholders/Lobby/Materials/`.
 - `Kuba.unity`: obecna scena rozgrywki online, utworzona jako kopia OnlineTest bez jego NetworkManagera i z punktami wejścia do rozgrywki. Nie aktualizuje się automatycznie po zmianach sceny prototypowej.
@@ -57,9 +57,9 @@ Do przygotowania programu z właściwymi scenami wybierz **Tools > Kucharze > On
 
 ## Konfiguracja przygotowana automatycznie w tym projekcie
 
-Scena testowa: `Assets/Project/Scenes/Debug/Kuba/Prototypes/OnlineTest.unity`.
-Prefab online: `Assets/Project/Development/Networking/OnlinePlayer.prefab`.
-Lista prefabów sieciowych: `Assets/Project/Development/Networking/OnlineNetworkPrefabs.asset`.
+Scena testowa: `Assets/Project/Placeholders/Scenes/Networking/OnlineTest.unity`.
+Prefab online: `Assets/Project/Placeholders/Networking/Legacy/OnlinePlayer.prefab`.
+Lista prefabów sieciowych: `Assets/Project/Placeholders/Networking/Legacy/OnlineNetworkPrefabs.asset`.
 Scena jest kopią sceny Kuba; oryginalna scena i prefab Player pozostają osobnymi assetami. Jeśli oryginalna scena ma niezapisane zmiany, automat pozostawia ją otwartą. Zapisz swoją pracę przed otwarciem sceny OnlineTest dwuklikiem w Project.
 
 Pakiety NGO 2.14.0 i Multiplayer Services 2.3.3 są już w manifest.json. KUCHARZE_ONLINE jest włączone dla Standalone i Android. Project ID w Player Settings wskazuje projekt używany przez grę. Osobno edytor musi być zalogowany i powiązany z projektem oraz organizacją przez Unity Connect. Sam zapis Project ID nie tworzy tego pełnego powiązania.
@@ -91,7 +91,7 @@ Poniższe kroki pozostają instrukcją konfiguracji od początku. W tym projekci
 Do tego testu użyj jednego edytora i jednego aktualnego buildu (samodzielnego programu gry), z internetem. Kod używa osobnych profili Authentication „editor” oraz „player”. Nie uruchamiaj dwóch kopii tego samego buildu na jednym komputerze jako pierwszego testu — współdzielą profil „player”.
 
 1. Zapisz scenę i poczekaj na zakończenie kompilacji. Otwórz **File > Build Profiles**, wybierz **Windows**, następnie **Open Scene List**. Jeżeli profil ma własną listę, sprawdź jego listę zamiast wspólnej.
-2. Pierwsza włączona scena ma być **Assets/Project/Scenes/Debug/Kuba/Main Menu.unity**. Włączone muszą być też **Assets/Project/Scenes/Debug/Kuba/Lobby.unity** i **Assets/Project/Scenes/Debug/Kuba/Kuba.unity**. Pozostałe wpisy mogą zostać.
+2. Pierwsza włączona scena ma być **Assets/Project/Scenes/Debug/Kuba/Main Menu.unity**. Włączone muszą być też **Assets/Project/Scenes/Debug/Kuba/Lobby.unity** i **Assets/Project/Placeholders/Scenes/Development/Kuba.unity**. Pozostałe wpisy mogą zostać.
 3. Wybierz **Build** i nowy folder poza Assets, np. **Builds/MainMenuTest**. W tym teście nie używaj **Build Lobby Test** ani **Build Windows Test** — te narzędzia budują osobne sceny testowe z pominięciem Main Menu.
 4. W edytorze otwórz Main Menu, naciśnij **Play**, następnie w grze **Play > Host Game**. Oczekuj załadowania lobby, jednej postaci i kodu lobby.
 5. Uruchom .exe z nowego folderu buildu. Wybierz **Play**, wpisz kod hosta do **Lobby code** i kliknij **Join Game**. Oczekuj tego samego lobby i dwóch postaci w obu oknach.
@@ -253,7 +253,7 @@ Pomieszczenie ma pojedynczy rząd dziewięciu ramek z ikonami nad polami. Pola s
 
 1. W Project otwórz Assets > Project > Lobby > Prefabs > Networking i zaznacz LobbySession.prefab.
 2. W Inspector rozwiń Lobby Level Selection. Selection Hold (s) ustala czas celowego pozostania na polu; domyślnie wynosi 0 s (wybór natychmiastowy). Dla każdego Level 1–9 ustaw Title, przeciągnij właściwy plik sceny .unity do Gameplay Scene i opcjonalnie grafikę typu Sprite do Icon. Puste Icon pokazuje ? i nie blokuje wyboru. Puste Gameplay Scene blokuje ten slot.
-3. Otwórz File > Build Profiles > Open Scene List. Dodaj i włącz każdą rzeczywiście używaną scenę poziomu. Main Menu pozostaje pierwszą sceną, Lobby pozostaje na liście, a sceny zgodnie z regułą projektu należą bezpośrednio do Assets/Project/Scenes/Debug/Kuba. Poziom wymaga gotowego przepływu sieciowej rozgrywki i LobbyLayout z czterema punktami wejścia, tak jak obecna Kuba. Samo przypisanie pustej sceny nie implementuje poziomu.
+3. Otwórz File > Build Profiles > Open Scene List. Dodaj i włącz każdą rzeczywiście używaną scenę poziomu. Main Menu pozostaje pierwszą sceną, Lobby pozostaje na liście. Obecny szablon Kuba jest w Assets/Project/Placeholders/Scenes/Development; przykłady dań są osobno w Placeholders/Scenes/Restaurant. Poziom wymaga gotowego przepływu sieciowej rozgrywki i LobbyLayout z czterema punktami wejścia, tak jak obecna Kuba. Samo przypisanie przykładu dań nie integruje go z lobby.
 4. Wszystkie dziewięć slotów jest odblokowanych i tymczasowo wskazuje tę samą istniejącą scenę Kuba. Po dostarczeniu oddzielnych poziomów zastąp ich Gameplay Scene we właściwych slotach. Nie utworzono dziewięciu kopii sceny.
 5. Przebuduj grę dla wszystkich uczestników. Dodano nowy NetworkBehaviour do tego samego NetworkObject sesji; starsze buildy nie są zgodne z nową konfiguracją. Zwykły build rozpoczynający się w Main Menu korzysta z włączonych scen profilu. Historyczne Build Lobby Test obejmuje tylko Lobby i Kuba i pozostaje technicznym testem początkowego Level 1, a nie buildem wszystkich przyszłych poziomów.
 

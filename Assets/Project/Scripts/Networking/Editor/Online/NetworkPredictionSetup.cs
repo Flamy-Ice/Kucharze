@@ -10,8 +10,8 @@ using UnityEngine;
 [InitializeOnLoad]
 public static class NetworkPredictionSetup
 {
-    private const string Request = "Assets/Project/Scripts/Networking/Editor/Online/PredictionSetup.request";
-    private const string Result = "Assets/Project/Scripts/Networking/Editor/Online/PredictionSetup.result";
+    private static string Request => System.IO.Path.Combine(System.IO.Path.GetTempPath(), "Kucharze-PredictionSetup.request");
+    private static string Result => System.IO.Path.Combine(System.IO.Path.GetTempPath(), "Kucharze-PredictionSetup.result");
     private static TestRunnerApi runner;
 
     static NetworkPredictionSetup() => EditorApplication.update += Poll;

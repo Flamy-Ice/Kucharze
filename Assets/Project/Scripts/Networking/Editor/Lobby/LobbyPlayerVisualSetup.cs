@@ -20,7 +20,7 @@ public static class LobbyPlayerVisualSetup
         GameObject player = PrefabUtility.LoadPrefabContents(path);
         try
         {
-            GameObject source = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Project/Development/Networking/OnlinePlayer.prefab");
+            GameObject source = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Project/Placeholders/Networking/Legacy/OnlinePlayer.prefab");
             Transform model = player.GetComponent<PlayerRotation>().ResolvedModel;
             Transform sourceModel = source.GetComponent<PlayerRotation>().ResolvedModel;
             Transform wrapper = player.transform.Find("PlayerVisualScale");
@@ -110,7 +110,7 @@ public static class LobbyPlayerVisualSetup
         var player = PrefabUtility.LoadPrefabContents(ProjectAssetPaths.LobbyPlayer);
         try
         {
-            var source = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Project/Development/Networking/OnlinePlayer.prefab");
+            var source = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Project/Placeholders/Networking/Legacy/OnlinePlayer.prefab");
             var model = player.GetComponent<PlayerRotation>().ResolvedModel;
             var renderer = model.GetComponentInChildren<SkinnedMeshRenderer>();
             var original = source.GetComponent<PlayerRotation>().ResolvedModel.GetComponentInChildren<SkinnedMeshRenderer>().sharedMesh;

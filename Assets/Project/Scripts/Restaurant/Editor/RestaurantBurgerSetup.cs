@@ -65,7 +65,7 @@ public static class RestaurantBurgerSetup
     public static void ConfigureCounter(RestaurantAssemblyDefinition recipe)
     {
         foreach (string name in new[] { "InteractionCounter", "CookingStove", "MeatFridge", "BunSupply", "PlateStack", "MatchaStation" })
-            ConfigureStation(Root + "/Prefabs/" + name + ".prefab", recipe);
+            ConfigureStation(ProjectAssetPaths.RestaurantPrefabs + "/" + name + ".prefab", recipe);
     }
     private static void ConfigureStation(string path, RestaurantAssemblyDefinition recipe)
     {
@@ -119,7 +119,7 @@ public static class RestaurantBurgerSetup
     }
     private static RestaurantItemDefinition Item(string name, string label, int id, Action<Transform> build)
     {
-        string path = Root + "/Prefabs/" + name + ".prefab";
+        string path = ProjectAssetPaths.RestaurantPrefabs + "/" + name + ".prefab";
         var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(path);
         if (prefab == null)
         {
@@ -134,11 +134,11 @@ public static class RestaurantBurgerSetup
     }
     private static void Supply(string name, RestaurantItemDefinition ingredient, RestaurantItemCatalog catalog)
     {
-        string path = Root + "/Prefabs/" + name + ".prefab";
+        string path = ProjectAssetPaths.RestaurantPrefabs + "/" + name + ".prefab";
         var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(path);
         if (prefab == null)
         {
-            var instance = (GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>(ProjectAssetPaths.LevelBuildingAssets + "/Prefabs/Counter.prefab"));
+            var instance = (GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>(ProjectAssetPaths.LevelBuildingPrefabs + "/Counter.prefab"));
             try
             {
                 PrefabUtility.UnpackPrefabInstance(instance, PrefabUnpackMode.Completely, InteractionMode.AutomatedAction);

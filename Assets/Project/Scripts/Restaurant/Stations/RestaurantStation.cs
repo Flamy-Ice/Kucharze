@@ -5,7 +5,7 @@ using UnityEngine;
 namespace ModularMovement
 {
     // Holds one counter slot or describes an unlimited ingredient supply.
-    public enum RestaurantStationKind { Counter, IngredientSupply, Stove, Trash, Preparation }
+    public enum RestaurantStationKind { Counter, IngredientSupply, Stove, Trash, Preparation, DiningTable }
 
     [DisallowMultipleComponent, AddComponentMenu("Kucharze/Restaurant/Station")]
     public sealed class RestaurantStation : MonoBehaviour, IRestaurantItemSlot
@@ -34,6 +34,7 @@ namespace ModularMovement
         public void SetAuthority(bool value) => HasAuthority = value;
         internal void SetItem(RestaurantItem item) { Item = item; Revision++; }
         internal void NotifyChanged() => ItemChanged?.Invoke();
+        internal void MarkChanged() { Revision++; NotifyChanged(); }
         internal void ApplyCooking(RestaurantItem item)
         {
             // Progress alone does not invalidate a pending pickup; state transitions still do.

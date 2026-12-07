@@ -22,12 +22,12 @@ public static class RestaurantExampleSetup
         Create();
     }
 
-    [MenuItem("Tools/Kucharze/Level Building/Create Gameplay Example")]
+    [MenuItem("Tools/Kucharze/Level Building/Create Burger Example")]
     public static void Create()
     {
         if (EditorApplication.isPlayingOrWillChangePlaymode) throw new InvalidOperationException("Exit Play Mode first.");
         if (AssetDatabase.LoadAssetAtPath<SceneAsset>(ScenePath) != null)
-            throw new InvalidOperationException("Gameplay.unity already exists. Open it instead; your scene will not be overwritten.");
+            throw new InvalidOperationException("Burger.unity already exists. Open it instead; your scene will not be overwritten.");
         Scene previous = SceneManager.GetActiveScene();
         if (string.IsNullOrEmpty(previous.path))
             throw new InvalidOperationException("Save your current untitled scene before creating the example.");
@@ -35,7 +35,7 @@ public static class RestaurantExampleSetup
         SceneManager.SetActiveScene(scene);
         try
         {
-            ProjectAssetPaths.EnsureFolder(AssetRoot + "/Prefabs");
+            ProjectAssetPaths.EnsureFolder(ProjectAssetPaths.LevelBuildingPrefabs);
             ProjectAssetPaths.EnsureFolder(AssetRoot + "/Definitions");
             var floorA = Floor("FloorA", Material("Architecture/TileA"));
             var floorB = Floor("FloorB", Material("Architecture/TileB"));
@@ -69,8 +69,8 @@ public static class RestaurantExampleSetup
             RestaurantLevelAuthoring.Rebuild(grid, false);
             AddCamera(grid);
             AddLighting();
-            AddPlayers();
-            if (!EditorSceneManager.SaveScene(scene, ScenePath)) throw new InvalidOperationException("Could not save Gameplay.unity.");
+            AddPlayer();
+            if (!EditorSceneManager.SaveScene(scene, ScenePath)) throw new InvalidOperationException("Could not save Burger.unity.");
             AssetDatabase.SaveAssets();
             Debug.Log("Gameplay example created: 48 touching tiles, saved equipment, shared walls and a lobby-style Cinemachine camera.");
         }
@@ -138,7 +138,7 @@ public static class RestaurantExampleSetup
 
     private static GameObject Prefab(string name, Action<Transform> populate)
     {
-        string path = AssetRoot + "/Prefabs/" + name + ".prefab";
+        string path = ProjectAssetPaths.LevelBuildingPrefabs + "/" + name + ".prefab";
         GameObject existing = AssetDatabase.LoadAssetAtPath<GameObject>(path);
         if (existing != null) return existing;
         var root = new GameObject(name);
@@ -195,23 +195,16 @@ public static class RestaurantExampleSetup
         RenderSettings.ambientLight = new Color(0.4f, 0.43f, 0.46f);
     }
 
-    private static void AddPlayers()
+    private static void AddPlayer()
     {
         var prefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Project/Gameplay/Prefabs/Characters/Player.prefab");
         if (prefab == null) throw new InvalidOperationException("The existing player prefab is missing.");
-        var controls = new GameObject("Development Controls - Two Players").AddComponent<RestaurantExampleControls>();
-        var settings = new SerializedObject(controls);
-        for (int index = 0; index < 2; index++)
-        {
-            var player = (GameObject)PrefabUtility.InstantiatePrefab(prefab);
-            player.name = index == 0 ? "Player 1 - Keyboard" : "Player 2 - Arrows or Gamepad";
-            player.transform.position = new Vector3(-2 + index * 4, 1.08f, -3);
-            player.AddComponent<RestaurantCameraTarget>();
-            PlayerMovementDebug debug = player.GetComponent<PlayerMovementDebug>();
-            if (debug != null) debug.enabled = false;
-            settings.FindProperty(index == 0 ? "keyboardPlayer" : "gamepadPlayer").objectReferenceValue = player.GetComponent<PlayerInputActions>();
-        }
-        settings.ApplyModifiedPropertiesWithoutUndo();
+        var player = (GameObject)PrefabUtility.InstantiatePrefab(prefab);
+        player.name = "Player";
+        player.transform.position = new Vector3(-2, 1.08f, -3);
+        player.AddComponent<RestaurantCameraTarget>();
+        PlayerMovementDebug debug = player.GetComponent<PlayerMovementDebug>();
+        if (debug != null) debug.enabled = false;
     }
 }
 #endif

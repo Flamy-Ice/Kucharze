@@ -10,7 +10,7 @@ public static class RestaurantTrashSetup
     public static RestaurantObjectDefinition PrepareAssets(RestaurantItemCatalog catalog)
     {
         string root = RestaurantInteractionSetup.Root;
-        string path = root + "/Prefabs/TrashBin.prefab";
+        string path = ProjectAssetPaths.RestaurantPrefabs + "/TrashBin.prefab";
         var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(path);
         if (prefab == null)
         {

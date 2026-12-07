@@ -1,11 +1,12 @@
-# Gameplay HUD
+﻿# Gameplay HUD
 
-The authored HUD in `Project/Scenes/Debug/Kuba/Kuba.unity` is shared by PC and Android. Existing money, menu, joystick, Dash and player-panel artwork stays in use.
+The authored HUD in `Project/Placeholders/Scenes/Development/Kuba.unity` is shared by PC and Android. Existing money, menu, joystick, Dash and player-panel artwork stays in use.
 
 The same HUD is also saved in Lobby.unity as PlayerHUD. Kuba retains its HUD. The lobby keeps its original code panel separately, adds one EventSystem for touch controls and a scene-local replicated LobbyCoins wallet, and omits the unused countdown object. Copy/update it through `Tools > Kucharze > HUD > Copy HUD To Lobby`; this leaves Kuba unchanged. Add `-kucharze-hud-lobby` to both development probe processes to test the lobby directly.
 
 - PC: coins at the top right, connected players listed vertically below them.
-- Android: the same coins and roster, plus Menu at the top left, a floating joystick in the lower left touch area, and Dash at the bottom right. Unimplemented interaction buttons remain hidden.
+- Android base HUD in Lobby/Kuba: the same coins and roster, plus Menu at the top left, a floating joystick in the lower left touch area, and Dash at the bottom right. Pickup/work stay hidden in this template; the independent restaurant examples provide their own functional action controls.
+- Lobby keeps Dash as its only action button, alongside joystick and menu navigation. Restaurant examples have separate pickup and held-work icons without captions underneath, plus Dash recovery feedback. Pickup enables only for a valid current transfer/assembly/source operation; see [Controls](../Restaurant/Controls.md). The join-code label uses white text and a dark outline on its dedicated LobbyCode material.
 - Four roster rows support the complete session, including the local player. Empty rows disappear. Ordering follows the replicated palette index, then owner ID. Names come from LobbyPlayerNickname; colors come from PlayerNetworkAppearance and LobbyPlayerColors. Plain-text names fit within the panel and support Polish characters.
 - PlatformUI defaults to Automatic and uses UnityEngine.Device.Application for Device Simulator support. Its editor preview remains available. HudSafeArea accounts for screen cutouts and system navigation space. Keep Android in landscape as configured by the project.
 
@@ -36,3 +37,7 @@ HudMenuCaptureFeature is installed on the PC and Mobile renderers. While GameMen
 
 
 The backdrop UI shader declares and samples the UI-required _MainTex property and has exactly one pass. Fullscreen Gaussian passes live in the separate Hidden/Kucharze/Menu Gaussian Blur shader and MenuGaussianBlur material, used only by the renderer feature. Do not put renderer filter passes in a Canvas material: Game View can draw those additional passes with unbound blit inputs and overwrite the correct backdrop with gray. The renderer copy keeps the camera aspect ratio and is independent of Screen Space Overlay coordinates, opaque-texture downsampling and camera render-target flip state. HudMenuCaptureSetup installs only this menu capture feature while preserving each renderer's existing features.
+
+
+DashButtonCooldown prezentuje pełne wyszarzenie przez aktywny dash i jego cooldown, bez licznika. Pełne przykrycie zaczyna się już przy IsDashing, również zanim CooldownRemaining zacznie odliczać, i znika od razu po odzyskaniu gotowości.
+

@@ -13,7 +13,8 @@ public static class HudMenuCaptureSetup
 {
     public static void Install()
     {
-        const string materialPath = "Assets/Project/Gameplay/UI/PauseMenu/MenuGaussianBlur.mat";
+        ProjectAssetPaths.EnsureFolder(ProjectAssetPaths.HudMaterials);
+        const string materialPath = ProjectAssetPaths.HudMaterials + "/MenuGaussianBlur.mat";
         var blurMaterial = AssetDatabase.LoadAssetAtPath<Material>(materialPath);
         if (blurMaterial == null)
         {

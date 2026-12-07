@@ -31,11 +31,11 @@ namespace ModularMovement
         private IEnumerator Check()
         {
             Require(GameObject.Find("Animation Preview - rig_interact") == null, "The demonstration actor was not removed.");
-            var actors = FindObjectsByType<RestaurantCarrier>().OrderBy(actor => actor.name).ToArray();
+            var actors = RestaurantProbePlayers.EnsurePair();
             Require(actors.Length == 2, "Expected two playable test characters.");
             var first = actors[0]; var second = actors[1];
             foreach (var actor in actors) actor.GetComponent<RestaurantInteractionInput>().enabled = false;
-            var work = FindObjectsByType<RestaurantPreparationStation>().Single();
+            var work = FindObjectsByType<RestaurantPreparationStation>().Single(item => item.Preparation != null && item.Preparation.Input.Identifier == 7);
             var station = work.Station;
             var input = first.GetComponent<RestaurantInteractionController>();
             var secondInput = second.GetComponent<RestaurantInteractionController>();
@@ -60,17 +60,17 @@ namespace ModularMovement
             }
             foreach (int kind in new[] { 1, 2, 3, 4, 5, 6, 8, 10, 11, 12, 13 })
             {
-                first.SetItem(new RestaurantItem((ulong)(60000 + kind), first.Catalog.Find(kind))); first.NotifyChanged();
+                first.SetItem(new RestaurantItem((ulong)(60000 + kind), first.Catalog.Find(kind))); first.NotifyChanged(); input.Interact();
                 input.SetInteractionHeld(true);
                 yield return new WaitForSeconds(0.25f);
                 Require(first.Item.IsEmpty && !work.IsWorking && work.Seconds == 0 && station.Item.Definition.Identifier == kind,
                     "Stored non-burger began preparation or could not be placed.");
                 input.SetInteractionHeld(false);
-                input.SetInteractionHeld(true); input.SetInteractionHeld(false);
+                input.Interact();
                 Require(first.Item.Identifier == (ulong)(60000 + kind) && station.Item.IsEmpty, "Stored non-burger pickup changed its identity.");
             }
             first.SetItem(default); first.NotifyChanged();
-            first.SetItem(new RestaurantItem(61000, first.Catalog.Find(7))); first.NotifyChanged();
+            first.SetItem(new RestaurantItem(61000, first.Catalog.Find(7))); first.NotifyChanged(); input.Interact();
             input.SetInteractionHeld(true);
             Require(first.Item.IsEmpty && station.Item.Identifier == 61000, "Held placement failed.");
             yield return new WaitForSeconds(0.65f);
@@ -84,7 +84,7 @@ namespace ModularMovement
             input.SetInteractionHeld(false);
             yield return new WaitForSeconds(0.15f);
             Require(!work.IsWorking && work.Seconds == 0 && !action.IsWorking && animator.GetLayerWeight(layer) < 0.01f, "Release did not clear work and animation.");
-            input.SetInteractionHeld(true); yield return new WaitForSeconds(0.05f); input.SetInteractionHeld(false);
+            input.Interact(); yield return new WaitForSeconds(0.05f);
             Require(first.Item.Identifier == 61000 && station.Item.IsEmpty, "A short click did not recover the ordinary burger.");
             input.Interact();
             Require(action.RefreshAuthoritative(station), "Could not begin the heartbeat check.");
@@ -122,7 +122,7 @@ namespace ModularMovement
                 && first.Item.IsEmpty && second.Item.IsEmpty, "The finished dish was wrong, duplicated or picked up automatically.");
             RestaurantLocalInteractionProbe.Capture(Camera.main, "Kucharze-Matcha-finished.png");
             secondInput.SetInteractionHeld(false);
-            secondInput.SetInteractionHeld(true); secondInput.SetInteractionHeld(false);
+            secondInput.Interact();
             Require(second.Item.Identifier == 61000 && station.Item.IsEmpty && second.Item.Definition.Identifier == 12, "Heisenburger pickup lost identity.");
             var counter = FindObjectsByType<RestaurantStation>().First(item => item.Kind == RestaurantStationKind.Counter);
             Place(second, counter); yield return null;
@@ -136,12 +136,12 @@ namespace ModularMovement
             Place(second, trash); yield return null;
             Require(RestaurantInteractionRules.TryInteract(second, trash) && second.Item.IsEmpty, "Heisenburger disposal failed.");
             Place(first, station); yield return null;
-            first.SetItem(new RestaurantItem(62000, first.Catalog.Find(9))); first.NotifyChanged();
+            first.SetItem(new RestaurantItem(62000, first.Catalog.Find(9))); first.NotifyChanged(); input.Interact();
             input.SetInteractionHeld(true);
             yield return new WaitForSeconds(2.4f);
             Require(station.Item.Identifier == 62000 && station.Item.Definition.Identifier == 13 && !work.IsWorking,
                 "Unplated burger was not seasoned while keeping its identity and lack of plate.");
-            input.SetInteractionHeld(false); input.SetInteractionHeld(true); input.SetInteractionHeld(false);
+            input.SetInteractionHeld(false); input.Interact();
             Require(first.Item.Definition.Identifier == 13, "Unplated magic burger could not be collected.");
             Place(first, counter); yield return null;
             counter.SetItem(new RestaurantItem(62001, first.Catalog.Find(5))); counter.NotifyChanged();

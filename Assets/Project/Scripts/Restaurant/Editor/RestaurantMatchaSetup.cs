@@ -52,11 +52,11 @@ public static class RestaurantMatchaSetup
         RestaurantBurgerSetup.EnsureStep(settings.FindProperty("steps"), catalog.Find(5), unplatedMagic, magic);
         settings.ApplyModifiedPropertiesWithoutUndo();
         var jug = Jug(ceramic, green);
-        string path = Root + "/Prefabs/MatchaStation.prefab";
+        string path = ProjectAssetPaths.RestaurantPrefabs + "/MatchaStation.prefab";
         var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(path);
         if (prefab == null)
         {
-            var instance = (GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>(ProjectAssetPaths.LevelBuildingAssets + "/Prefabs/Counter.prefab"));
+            var instance = (GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>(ProjectAssetPaths.LevelBuildingPrefabs + "/Counter.prefab"));
             try
             {
                 PrefabUtility.UnpackPrefabInstance(instance, PrefabUnpackMode.Completely, InteractionMode.AutomatedAction);
@@ -110,7 +110,7 @@ public static class RestaurantMatchaSetup
     }
     private static RestaurantItemDefinition CreateMagicBurger(RestaurantItemCatalog catalog, Material green)
     {
-        string path = Root + "/Prefabs/MagicBurger.prefab";
+        string path = ProjectAssetPaths.RestaurantPrefabs + "/MagicBurger.prefab";
         var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(path);
         if (prefab == null)
         {
@@ -140,7 +140,7 @@ public static class RestaurantMatchaSetup
     }
     private static RestaurantItemDefinition CreateUnplatedMagicBurger(RestaurantItemDefinition plated)
     {
-        string path = Root + "/Prefabs/MagicBurgerWithoutPlate.prefab";
+        string path = ProjectAssetPaths.RestaurantPrefabs + "/MagicBurgerWithoutPlate.prefab";
         var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(path);
         if (prefab == null)
         {
@@ -164,7 +164,7 @@ public static class RestaurantMatchaSetup
     }
     private static GameObject Jug(Material ceramic, Material green)
     {
-        string path = Root + "/Prefabs/MatchaJug.prefab";
+        string path = ProjectAssetPaths.RestaurantPrefabs + "/MatchaJug.prefab";
         var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(path);
         if (prefab != null) return prefab;
         var instance = new GameObject("Matcha Reservoir");

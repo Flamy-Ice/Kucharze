@@ -1,7 +1,5 @@
-Uporządkuj projekt
-
 Main Menu
-    Sprawdź jak działa na mobilce
+    Sprawdzenie z każdym czy jest git
     Mati
         Music
     Ada
@@ -9,27 +7,38 @@ Main Menu
             Host Game
             Join Game
             Cancel
-            Pause Menu?
 
-Pliki od Szymona i Ady
-Zmywak
-Wydawka i goście
-Coś jeszcze do Burgira?
+Lobby
+    Kto robi lobby? (Tutorial Level do każdego dania)
+        Ikony dań
+    Sprawdzenie z każdym czy jest git
 
-Dania
-Przepisy
-Obsługa gości
-Naczynia
-Poziomy
-Tutorial
+Pause Menu
+    Dodaj Recipes
+    Sprawdź jak działa na kompie
+    Sprawdź jak działa na mobilce
+    Sprawdź jak działa na Konsoli
+    Sprawdzenie z każdym czy jest git
 
-Mati
-    PlayerAudio
-        Kroki
-        Dash
-    FieldOfView na kamerze
+Burger Levels
+    Utwórz
 
-Szymon
-    PlayerVFX
-        Kroki
-        Dash
+Pizza Levels
+    Utwórz
+
+Kebab Levels
+    Utwórz
+
+Tutorial Level
+    Utwórz
+
+=====================================================================
+Pieniądze to lokalna waluta
+
+Logika punktów, monet oraz przychodzenia gości i czasu
+Przykładowe poziomy dla Matiego
+Placeholdery rozpiska i danie ich w jeden folder
+Uporządkuj projekt
+RECIPES w Pause Menu
+
+Tutoriale

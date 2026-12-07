@@ -61,6 +61,9 @@ namespace ModularMovement
             Place(actor, otherCounter); yield return null; Interact(actor, otherCounter); yield return null; Interact(actor, otherCounter);
             Require(actor.Item.Identifier == plateId && actor.Item.Definition == actor.Catalog.Find(7), "Ordinary transfer lost the burger.");
             Place(actor, trash); yield return null; Interact(actor, trash); yield return new WaitForSeconds(0.2f);
+            IEnumerator plateCleanup = RestaurantPlateTestCleanup.ReturnHeld(actor);
+            while (plateCleanup.MoveNext()) yield return plateCleanup.Current;
+            yield return new WaitForSeconds(0.2f);
             Require(actor.Item.IsEmpty && !actor.GetComponent<RestaurantCarryAnimation>().IsHolding && trash.Item.IsEmpty, "Discard left assembled food behind.");
             Debug.Log("PASS: real plate/bun supplies, assembly prompts/stage visuals, raw/burnt rejection, cooking, complete burger identity, carrying/transfers, stove rejection and disposal.");
         }

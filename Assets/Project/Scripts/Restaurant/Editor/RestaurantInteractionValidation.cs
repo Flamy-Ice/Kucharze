@@ -44,17 +44,21 @@ public static class RestaurantInteractionValidation
             RestaurantCarrier second = Actor(root, "Second", new Vector3(0.3f, 1.08f, 0), catalog);
             RestaurantStation supply = Station(root, "Supply", catalog, true);
             RestaurantStation counter = Station(root, "Counter", catalog, false);
+            Require(!RestaurantInteractionRules.CanInteract(first, counter), "Empty hands and an empty counter advertised pickup.");
+            Require(RestaurantInteractionRules.CanInteract(first, supply) && first.Item.IsEmpty, "Source preview failed or mutated the hands.");
             Require(RestaurantInteractionRules.TryInteract(first, supply), "Could not take raw meat from supply.");
             ulong firstId = first.Item.Identifier;
             Require(RestaurantInteractionRules.TryInteract(first, supply) && first.Item.IsEmpty, "Returning raw meat did not free the hands.");
             Require(RestaurantInteractionRules.TryInteract(first, supply) && first.Item.Identifier != firstId, "Retrieving returned stock reused a retired item identity.");
             firstId = first.Item.Identifier;
+            Require(RestaurantInteractionRules.CanInteract(first, counter) && RestaurantInteractionRules.CanInteract(first, supply), "Placement or return was not advertised.");
             Require(RestaurantInteractionRules.TryInteract(second, supply) && second.Item.Identifier != firstId, "Supplied ingredients did not have separate identities.");
             bool atomic = true;
             first.ItemChanged += () => { if (first.Item.IsEmpty && counter.Item.IsEmpty) atomic = false; };
             Require(RestaurantInteractionRules.TryInteract(first, counter), "Could not place meat on counter.");
             Require(atomic && first.Item.IsEmpty && counter.Item.Identifier == firstId, "Transfer exposed an incomplete ownership state.");
             Require(!RestaurantInteractionRules.TryInteract(second, counter), "An occupied counter accepted a second ingredient.");
+            Require(!RestaurantInteractionRules.CanInteract(second, counter) && RestaurantInteractionRules.CanInteract(first, counter), "Occupied incompatible counter or available pickup preview is wrong.");
             Require(RestaurantInteractionRules.TryInteract(first, counter) && first.Item.Identifier == firstId && counter.Item.IsEmpty,
                 "Pickup did not preserve ingredient identity.");
             RestaurantStation other = Station(root, "Other Counter", catalog, false);
@@ -73,6 +77,7 @@ public static class RestaurantInteractionValidation
             Require(!RestaurantInteractionRules.TryInteract(first, counter), "An actor interacted behind its back.");
             first.transform.rotation = Quaternion.identity;
             first.SetAuthority(false);
+            Require(RestaurantInteractionRules.CanInteract(first, counter), "Client preview incorrectly required authority.");
             Require(!RestaurantInteractionRules.TryInteract(first, counter), "A replica changed authoritative items.");
             first.SetAuthority(true);
             counter.SetAuthority(false);
@@ -83,6 +88,7 @@ public static class RestaurantInteractionValidation
             wall.transform.localPosition = new Vector3(0, 1, 0.9f);
             wall.transform.localScale = new Vector3(2, 2, 0.2f);
             Physics.SyncTransforms();
+            Require(!RestaurantInteractionRules.CanInteract(first, counter), "Pickup preview ignored an obstructing wall.");
             Require(!RestaurantInteractionRules.TryInteract(first, counter), "A player interacted through a wall.");
             Object.DestroyImmediate(wall);
             Physics.SyncTransforms();

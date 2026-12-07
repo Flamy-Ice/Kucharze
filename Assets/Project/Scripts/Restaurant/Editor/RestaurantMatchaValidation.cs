@@ -18,7 +18,7 @@ public static class RestaurantMatchaValidation
             var first = Actor(root.transform, "First", catalog, -0.3f);
             var second = Actor(root.transform, "Second", catalog, 0.3f);
             RestaurantInteractionSetup.SetReference(first, "carryPoint", second.transform);
-            if (first.CarryPoint != null || first.ItemPosition.y >= first.transform.position.y)
+            if (first.CarryPoint != null || !Mathf.Approximately(first.ItemPosition.y - first.transform.position.y, 0.12f))
                 throw new System.InvalidOperationException("A carry point belonging to another player was accepted.");
             RestaurantInteractionSetup.SetReference(first, "carryPoint", null);
             var furniture = new GameObject("Preparation"); furniture.transform.SetParent(root.transform, false);

@@ -50,7 +50,7 @@ namespace ModularMovement
             float progress = ready ? 1 - (elapsed - definition.CookSeconds) / definition.BurnSeconds : elapsed / definition.CookSeconds;
             fill.rectTransform.anchorMax = new Vector2(burnt ? 1 : Mathf.Clamp01(progress), 1);
             fill.color = burnt ? new Color(0.6f, 0.08f, 0.05f) : ready ? new Color(0.1f, 0.55f, 0.15f) : new Color(0.65f, 0.35f, 0.03f);
-            label.text = burnt ? "BURNT" : ready ? "READY · " + Mathf.Max(0, definition.CookSeconds + definition.BurnSeconds - elapsed).ToString("0.0") + "s" : "COOKING " + Mathf.RoundToInt(progress * 100) + "%";
+            label.text = burnt ? definition.OverheatedLabel : ready ? "READY · " + Mathf.Max(0, definition.CookSeconds + definition.BurnSeconds - elapsed).ToString("0.0") + "s" : "COOKING " + Mathf.RoundToInt(progress * 100) + "%";
             display.transform.position = station.ItemPosition + Vector3.up * 0.7f;
             if (Camera.main != null) display.transform.rotation = Camera.main.transform.rotation;
         }

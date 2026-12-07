@@ -55,7 +55,7 @@ namespace ModularMovement
             var players = FindObjectsByType<RestaurantPlayerInteractionNetwork>().Where(player => player.IsSpawned).OrderBy(player => player.OwnerClientId).ToArray();
             if (players.Length != 2 || manager.LocalClient?.PlayerObject == null) return;
             manager.LocalClient.PlayerObject.GetComponent<PlayerInputActions>().SetExternalSource(new IdleInput());
-            if (work == null) work = FindObjectsByType<RestaurantPreparationStation>().Single();
+            if (work == null) work = FindObjectsByType<RestaurantPreparationStation>().Single(item => item.Preparation != null && item.Preparation.Input.Identifier == 7);
             if (role == "host") Server(players[0], players[1]); else Client(players[1]);
         }
         private void Server(RestaurantPlayerInteractionNetwork host, RestaurantPlayerInteractionNetwork player)
@@ -145,7 +145,7 @@ namespace ModularMovement
                     {
                         Require(work.Station.Item.IsEmpty && carrier.Item.Identifier == 64000 && !action.IsWorking, "Confirmed pickup has duplicate food or stale work.");
                         Require(carrier.CarryPoint != null && Vector3.Distance(carrier.ItemPosition, carrier.CarryPoint.position) < 0.001f
-                            && carrier.ItemPosition.y < carrier.transform.position.y, "Network food did not follow its low carry point.");
+                            && carrier.ItemPosition.y < carrier.transform.position.y + 0.4f, "Network food did not follow its front carry point.");
                         if (finishedAt < 0) finishedAt = Time.realtimeSinceStartup;
                     }
                     else if (Time.realtimeSinceStartup - phaseAt > 0.2f && Time.realtimeSinceStartup >= nextRequest)

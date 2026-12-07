@@ -15,3 +15,4 @@ MonoBehaviour:
   identifier: 7
   displayName: Burger
   visualPrefab: {fileID: 782244046918692436, guid: 02b65ecb2e1bcaf4cab98073924fe152, type: 3}
+  plateState: 1

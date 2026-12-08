@@ -22,7 +22,9 @@ namespace ModularMovement
         public RestaurantItemDefinition SuppliedIngredient => suppliedIngredient;
         public RestaurantItem Item { get; private set; }
         public uint Revision { get; private set; }
-        public bool HasAuthority { get; private set; } = true;
+        private bool hasAuthority = true;
+        public bool ServiceStopped { get; private set; }
+        public bool HasAuthority => hasAuthority && !ServiceStopped;
         public Vector3 ItemPosition => transform.TransformPoint(itemOffset);
         public Quaternion ItemRotation => transform.rotation;
         public Vector3 InteractionPoint => transform.position + Vector3.up * 0.8f;
@@ -31,7 +33,8 @@ namespace ModularMovement
         private void OnDisable() => active.Remove(this);
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         private static void ResetRegistry() => active.Clear();
-        public void SetAuthority(bool value) => HasAuthority = value;
+        public void SetAuthority(bool value) => hasAuthority = value;
+        public void SetServiceStopped(bool value) => ServiceStopped = value;
         internal void SetItem(RestaurantItem item) { Item = item; Revision++; }
         internal void NotifyChanged() => ItemChanged?.Invoke();
         internal void MarkChanged() { Revision++; NotifyChanged(); }

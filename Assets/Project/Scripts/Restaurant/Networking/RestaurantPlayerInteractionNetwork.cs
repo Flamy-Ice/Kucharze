@@ -69,7 +69,7 @@ namespace ModularMovement
             if (!CanRequest || preparation == null) return;
             if (!pressed) { PrepareRpc(0, 0, 0, false, ++nextSequence); return; }
             var adapter = station != null ? station.GetComponent<RestaurantStationNetwork>() : null;
-            if (adapter == null || !adapter.IsSpawned || station.Item.IsEmpty) return;
+            if (adapter == null || !adapter.IsSpawned || station.Item.IsEmpty && !station.TryGetComponent<RestaurantDiningTable>(out _)) return;
             PrepareRpc(adapter.NetworkObjectId, station.Revision, station.Item.Identifier, true, ++nextSequence);
         }
         [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Owner)]
@@ -81,7 +81,9 @@ namespace ModularMovement
             if (!NetworkManager.SpawnManager.SpawnedObjects.TryGetValue(stationIdentifier, out var target)) return;
             var station = target.GetComponent<RestaurantStation>();
             if (station == null || target.GetComponent<RestaurantStationNetwork>() == null || station.Revision != revision
-                || station.Item.IsEmpty || station.Item.Identifier != itemIdentifier) return;
+                || station.Item.Identifier != itemIdentifier) return;
+            if (station.TryGetComponent(out RestaurantDiningTable table)) { table.TryTakeOrder(preparation.Carrier); return; }
+            if (station.Item.IsEmpty) return;
             preparation.RefreshAuthoritative(station);
         }
         public override void OnNetworkDespawn()

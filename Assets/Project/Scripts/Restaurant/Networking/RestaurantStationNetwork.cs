@@ -34,7 +34,7 @@ namespace ModularMovement
         }
         private void PublishDining() => diningState.Value = new RestaurantDiningNetworkState(dining);
         private void DiningChanged(RestaurantDiningNetworkState previous, RestaurantDiningNetworkState current)
-        { if (dining != null) dining.ApplyReplica((RestaurantDiningPhase)current.Phase, station.Catalog.Find(current.Dish), current.Guest, current.Seconds); }
+        { if (dining != null) dining.ApplyReplica((RestaurantDiningPhase)current.Phase, station.Catalog.Find(current.Dish), current.Guest, current.Seconds, current.Stage); }
         private void PublishPreparation() => preparationState.Value = new RestaurantPreparationNetworkState(preparation);
         private void PreparationChanged(RestaurantPreparationNetworkState previous, RestaurantPreparationNetworkState current)
         { if (preparation != null) preparation.ApplyReplica(current.Seconds, current.Working); }

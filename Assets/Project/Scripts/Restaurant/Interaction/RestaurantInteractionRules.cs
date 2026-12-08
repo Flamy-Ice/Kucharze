@@ -14,7 +14,7 @@ namespace ModularMovement
 
         public static bool CanReach(RestaurantCarrier carrier, RestaurantStation station)
         {
-            if (carrier == null || station == null || !carrier.isActiveAndEnabled || !station.isActiveAndEnabled
+            if (carrier == null || station == null || station.ServiceStopped || !carrier.isActiveAndEnabled || !station.isActiveAndEnabled
                 || carrier.gameObject.scene != station.gameObject.scene) return false;
             Vector3 delta = station.InteractionPoint - carrier.transform.position;
             Vector3 horizontal = Vector3.ProjectOnPlane(delta, Vector3.up);

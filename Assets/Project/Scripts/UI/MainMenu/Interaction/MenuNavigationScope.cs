@@ -7,6 +7,8 @@ namespace ModularMovement
     public sealed class MenuNavigationScope : MonoBehaviour
     {
         [SerializeField] private Selectable[] controls;
+        [SerializeField, Tooltip("Disable when a dedicated navigator supplies explicit directional links.")] private bool manageDirections=true;
+        [SerializeField, Tooltip("Up/Down follows successive rows; Left/Right stays in the same row.")] private bool followVerticalRows;
         private int lastSignature=int.MinValue;
         public Selectable FirstAvailable
         {
@@ -15,9 +17,13 @@ namespace ModularMovement
         private static bool Available(Selectable control)=>control!=null && control.IsActive() && control.IsInteractable();
         private void OnEnable() { lastSignature=int.MinValue; Refresh(); }
         private void LateUpdate()=>Refresh();
+        public void SetDirectionManagement(bool value)
+        {
+            manageDirections=value; lastSignature=int.MinValue; Refresh();
+        }
         public void Refresh()
         {
-            if(controls==null) return;
+            if(controls==null || !manageDirections) return;
             int signature=17;
             foreach(var control in controls) signature=unchecked(signature*31+(Available(control)?1:0));
             if(signature==lastSignature) return;
@@ -39,7 +45,7 @@ namespace ModularMovement
         }
         private Selectable Neighbor(Selectable origin,Vector2 direction)
         {
-            Selectable best=null; float bestScore=float.PositiveInfinity;
+            Selectable best=null; float bestScore=float.PositiveInfinity, bestSideways=float.PositiveInfinity;
             Vector2 start=Center(origin);
             foreach(var candidate in controls)
             {
@@ -49,9 +55,10 @@ namespace ModularMovement
                 if(forward<=1) continue;
                 float sideways=Mathf.Abs(delta.x*direction.y-delta.y*direction.x);
                 // Prefer the same row/column, then the closest available diagonal control.
-                if(sideways>forward*2) continue;
-                float score=forward+sideways*2;
-                if(score<bestScore) { best=candidate; bestScore=score; }
+                if(followVerticalRows ? direction.y==0 && sideways>1 : sideways>forward*2) continue;
+                float score=followVerticalRows ? forward : forward+sideways*2;
+                if(score<bestScore || followVerticalRows && Mathf.Approximately(score,bestScore) && sideways<bestSideways)
+                { best=candidate; bestScore=score; bestSideways=sideways; }
             }
             return best;
         }

@@ -90,7 +90,7 @@ public static class MainMenuControllerSetup
         serialized.FindProperty("typingHint").objectReferenceValue=null; serialized.ApplyModifiedPropertiesWithoutUndo();
         outline.gameObject.SetActive(false);
     }
-    private static void ConfigureOption(Selectable control)
+    public static void ConfigureOption(Selectable control)
     {
         var outline=control.transform.Find("Control Focus");
         if(outline==null) { outline=new GameObject("Control Focus",typeof(RectTransform),typeof(MenuRoundedPanel)).transform; outline.SetParent(control.transform,false); }

@@ -61,6 +61,13 @@ namespace ModularMovement
         private void UpdateHeldInteraction()
         {
             if (!held || preparation == null) return;
+            if (pressedStation != null && Target == pressedStation && pressedStation.TryGetComponent(out RestaurantDiningTable table) && table.CanTakeOrder)
+            {
+                if (Time.unscaledTime < nextHoldRequest) return;
+                nextHoldRequest = Time.unscaledTime + .1f;
+                preparation.RequestHold(pressedStation, true);
+                return;
+            }
             if (pressedStation == null || Target != pressedStation
                 || !pressedStation.TryGetComponent(out RestaurantPreparationStation work) || !work.CanPrepare || !work.CanWorkWith(carrier))
             {

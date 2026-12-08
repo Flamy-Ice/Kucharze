@@ -10,6 +10,7 @@ Assets/
     Gameplay/
       LevelBuilding/Definitions/
       Restaurant/              # Definicje przedmiotów, przepisów, stacji i animacje
+        BurgerRestaurant/      # Podłogi, ściana i konfiguracja trzyminutowej obsługi
         Pizza/Definitions/
         Kebab/Definitions/
       Prefabs/                 # Wspólny Player i kamera rozgrywki
@@ -21,6 +22,7 @@ Assets/
     Placeholders/
       LevelBuilding/Prefabs/   # Zastępcze podłogi, ściany, modele wyposażenia
       Restaurant/
+        BurgerRestaurant/      # Podłogi, ściana, stolik obsługi i gość kolejki
         Shared/Prefabs/        # Wspólne modele jedzenia, blatów, zlewu i gości
         Pizza/Prefabs/
         Kebab/Prefabs/
@@ -30,7 +32,7 @@ Assets/
         Restaurant/            # InteractionPlayer i lista prefabów testowych
         Legacy/                # Starszy OnlinePlayer i jego lista
       Scenes/
-        Restaurant/            # Burger.unity, Pizza.unity, Kebab.unity
+        Restaurant/            # Burger.unity, BurgerRestaurant.unity, Pizza.unity, Kebab.unity
         Networking/            # Przykłady online i wcześniejsze testy
         Development/           # Kuba.unity, obecny szablon poziomu w buildzie
       ReferenceCaptures/       # Zachowane wcześniejsze zrzuty/referencje

@@ -15,6 +15,7 @@ Krótkie zasady wspólne i wybór obowiązkowej lektury są w [AGENTS.md](../../
 - [Sterowanie PC, gamepad i mobile: podnoszenie, praca i dash](Restaurant/Controls.md)
 - [Kuchenka: reguły, konfiguracja i synchronizacja](Restaurant/Cooking.md)
 - [Składanie burgera: talerze, bułki i przepis](Restaurant/Assembly.md)
+- [BurgerRestaurant: trzyminutowa obsługa, kolejka i cierpliwość](Restaurant/ServiceLoop.md)
 - [Pizza: przygotowanie, pieczenie, zamówienia i naczynia](Restaurant/Pizza.md)
 - [Kebab: ruszt, sosy, zwijanie, ogrzewacz i magiczny kocioł](Restaurant/Kebab.md)
 

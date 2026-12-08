@@ -17,6 +17,7 @@ namespace ModularMovement
         private static void Reset() { UsingNavigation = false; consumedBackFrame=-1; }
 
         public static void UsePointer() => UsingNavigation = false;
+        public static void UseNavigation() => UsingNavigation = true;
 
         public static bool ReadNavigationInput()
         {

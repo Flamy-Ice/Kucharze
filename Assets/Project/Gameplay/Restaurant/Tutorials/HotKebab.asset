@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1511b32695a04114b8eae3b83332e636, type: 3}
+  m_Name: HotKebab
+  m_EditorClassIdentifier: Assembly-CSharp::ModularMovement.RestaurantRecipeTutorial
+  title: It's Toilet Time
+  icon: {fileID: 0}
+  ingredients: Tortilla + spit meat + salad + hot sauce + clean plate
+  steps:
+  - instruction: Take a tortilla. At the meat spit, collect a portion of meat for the tortilla.
+    preparation: {fileID: 11400000, guid: d2868a74b2c0f7e41a389bdb8f9d392d, type: 2}
+    cooking: {fileID: 0}
+  - instruction: Combine tortilla, spit meat and salad on a counter. Meat and salad may be added in either order; each ingredient fits only once.
+    preparation: {fileID: 0}
+    cooking: {fileID: 0}
+  - instruction: Place the filled tortilla at the HOT sauce station. Shake and pour the sauce.
+    preparation: {fileID: 11400000, guid: 39a72ee9cdb83dc44b63dffd3cfe9dec, type: 2}
+    cooking: {fileID: 0}
+  - instruction: Wrap the seasoned tortilla at a kebab counter or sauce station.
+    preparation: {fileID: 11400000, guid: 3215462e937f9b3428e443e551db3bb2, type: 2}
+    cooking: {fileID: 0}
+  - instruction: Place the wrapped hot kebab in the WARMER without a plate. Remove it when ready; leaving it longer burns it.
+    preparation: {fileID: 0}
+    cooking: {fileID: 11400000, guid: 556dd209b1e975542825d65c31dfc030, type: 2}
+  - instruction: Place the finished dish on a clean plate and serve it to a guest who ordered it.
+    preparation: {fileID: 0}
+    cooking: {fileID: 0}

@@ -150,3 +150,11 @@ Na Androidzie dotknięcie pola otwiera natywną klawiaturę systemową Unity Inp
 
 **Tools > Kucharze > Main Menu > Configure Controller Navigation** zapisuje kolejność nawigacji i obrysy istniejących pól bez przebudowy grafiki, po zapisaniu sceny i wyjściu z Play Mode. MenuNavigationScope odpowiada za dostępne przejścia w widocznych kierunkach, MenuControlFocus za obrys opcji, MenuTextField za prezentację/stan edycji, a MainMenuNavigation za ekrany i znaczenie Back. Nickname setup wywołuje tę samą konfigurację, więc odświeżenie menu jej nie usuwa. Host/Join, walidacja nicku i Relay zachowują dotychczasowe reguły.
 
+
+
+MenuRoundedPanel przy Border Width = 0 wygładza krawędź kolorem wypełnienia. Nieużywany Border Color nie tworzy wtedy ciemnego konturu. Przy dodatnim Border Width dotychczasowe rysowanie obrysu pozostaje zachowane, w tym obrysy fokusu pól i opcji.
+
+
+
+MenuNavigationScope ma opcjonalne Follow Vertical Rows dla ekranów ustawień Pause Menu oraz SetDirectionManagement do przekazania kierunków dedykowanej nawigacji. FirstAvailable nadal działa niezależnie od automatycznych kierunków. Main Menu zachowuje domyślną nawigację przestrzenną; HudRecipeNavigation przejmuje kierunki tylko w aktywnym Recipes i oddaje je po wyłączeniu.
+

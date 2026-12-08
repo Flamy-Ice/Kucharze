@@ -41,8 +41,9 @@ namespace ModularMovement
             if (pickupButton != null) pickupButton.interactable = target != null
                 && RestaurantInteractionRules.CanInteract(localController.GetComponent<RestaurantCarrier>(), target);
             if (interactButton != null) interactButton.interactable = target != null
-                && target.TryGetComponent(out RestaurantPreparationStation availableWork) && availableWork.CanPrepare
-                && availableWork.CanWorkWith(localController.GetComponent<RestaurantCarrier>());
+                && (target.TryGetComponent(out RestaurantDiningTable orderTable) && orderTable.CanTakeOrder
+                || target.TryGetComponent(out RestaurantPreparationStation availableWork) && availableWork.CanPrepare
+                && availableWork.CanWorkWith(localController.GetComponent<RestaurantCarrier>()));
             if (prompt == null) return;
             if (target == null) { prompt.text = "Approach a station"; return; }
             bool handsEmpty = localController.GetComponent<RestaurantCarrier>().Item.IsEmpty;

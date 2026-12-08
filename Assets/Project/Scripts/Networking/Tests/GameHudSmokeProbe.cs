@@ -211,7 +211,7 @@ namespace ModularMovement
                     "The menu dimmer was not updated.");
                 if (Find(hud, "MenuContent") != null)
                 {
-                    Check(!Find(hud, "Recipes").GetComponent<Button>().interactable, "Recipes should remain unavailable.");
+                    Check(Find(hud, "Recipes").GetComponent<Button>().interactable, "Recipes should be available.");
                     Check(Find(hud, "LiveBlur").GetComponent<RawImage>().material.HasProperty("_MainTex"),
                         "Blur material is missing the texture property required by UI.");
                     Check(Find(hud, "LiveBlur").GetComponent<RawImage>().material.passCount == 1,
@@ -236,7 +236,7 @@ namespace ModularMovement
                         "Opening the pause menu changed the camera framing.");
                     foreach (var button in Find(hud, "MenuContent").GetComponentsInChildren<Button>())
                     {
-                        var image = button.GetComponent<Image>();
+                        var image = button.targetGraphic;
                         Check(image != null && image.isActiveAndEnabled && image.canvasRenderer.GetAlpha() > 0.1f
                             && button.transform.lossyScale.sqrMagnitude > 0.001f,
                             "Pause button was not visible: " + button.name);

@@ -1,0 +1,39 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1511b32695a04114b8eae3b83332e636, type: 3}
+  m_Name: ChocolatePizza
+  m_EditorClassIdentifier: Assembly-CSharp::ModularMovement.RestaurantRecipeTutorial
+  title: Shitty Special
+  icon: {fileID: 0}
+  ingredients: Dough + tomato + cut cheese + chocolate + clean plate
+  steps:
+  - instruction: Take dough from the flour supply. Put it on the rolling counter and roll it flat.
+    preparation: {fileID: 11400000, guid: 46e97a66f6dfa7644b208eaddbf71299, type: 2}
+    cooking: {fileID: 0}
+  - instruction: Take a tomato. Place it on the preparation counter with the cutting board and crush it into sauce.
+    preparation: {fileID: 11400000, guid: a2db818eaf0bd074c8fd7d19bbace97d, type: 2}
+    cooking: {fileID: 0}
+  - instruction: Combine the crushed tomato with flat dough. Place it on any storage surface and spread the sauce BEFORE adding cheese.
+    preparation: {fileID: 11400000, guid: 9711708aa583fe64a923c31f869094f3, type: 2}
+    cooking: {fileID: 0}
+  - instruction: Take cheese, cut it at the preparation counter, then combine the cut cheese with the dough covered in spread sauce.
+    preparation: {fileID: 11400000, guid: 49992c5d0f084054b972b2ef84acd780, type: 2}
+    cooking: {fileID: 0}
+  - instruction: Put the assembled pizza in the oven WITHOUT a plate. Heating is automatic. Remove it when ready; a plate stops baking.
+    preparation: {fileID: 0}
+    cooking: {fileID: 11400000, guid: 9d857a57600ae2c478ebfaf9e653c7c0, type: 2}
+  - instruction: Place the BAKED pizza at the chocolate station and coat it with chocolate sauce. A plate is optional at this step.
+    preparation: {fileID: 11400000, guid: 165b05bb8db971643946d6bb74368c22, type: 2}
+    cooking: {fileID: 0}
+  - instruction: Place the finished dish on a clean plate and serve it to a guest who ordered it.
+    preparation: {fileID: 0}
+    cooking: {fileID: 0}

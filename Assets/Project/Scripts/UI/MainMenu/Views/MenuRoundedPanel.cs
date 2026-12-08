@@ -20,11 +20,13 @@ namespace ModularMovement
             Rect bounds = GetPixelAdjustedRect();
             float radius = Mathf.Clamp(cornerRadius, 0, Mathf.Min(bounds.width, bounds.height) * 0.5f);
             float border = Mathf.Clamp(borderWidth, 0, Mathf.Min(bounds.width, bounds.height) * 0.5f);
-            Color transparent = borderColor;
+            // Borderless panels must soften their fill color, otherwise the unused border leaves a dark fringe.
+            Color edge = border > 0 ? borderColor : color;
+            Color transparent = edge;
             transparent.a = 0;
             // The transparent outer edge softens the silhouette at different canvas scales.
             AddRing(mesh, bounds, radius, 1, transparent);
-            AddRing(mesh, bounds, radius, 0, borderColor);
+            AddRing(mesh, bounds, radius, 0, edge);
             AddRing(mesh, bounds, radius, -border, color);
             for (int ring = 0; ring < 2; ring++)
                 for (int index = 0; index < RingSize; index++)

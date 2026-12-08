@@ -2,6 +2,8 @@
 
 Burger oraz osobny prototyp RestaurantInteractionOnline mają stół z dwoma krzesłami, siedzącego gościa-placeholder, skończony zapas talerzy i działający zlew. Aktualny przykład przyjmuje łącznie 6 gości, naprzemiennie zamawiających zwykły burger i Heisenburger. Jedna osoba zajmuje stolik naraz; kolejne stoliki można dodać jako wyposażenie kafelków, a wspólna liczba gości nadal wynosi 6. Nie ma jeszcze chodzenia gości, limitu cierpliwości, nagród ani połączenia tego prototypu z wyborem poziomów lobby i zegarem meczu.
 
+BurgerRestaurant korzysta z opcjonalnej [trzyminutowej obsługi z kolejką i cierpliwością](ServiceLoop.md). Opis starszych przykładów poniżej pozostaje aktualny dla stolików bez profilu RestaurantServiceDefinition.
+
 ## Jak grać
 
 1. Zapisz sceny, otwórz Burger i włącz Play. Stolik z krzesłami znajduje się w przedniej lewej części restauracji. Gość pojawia się na siedzeniu po około 2 sekundach. Nad stolikiem widać zamówienie.

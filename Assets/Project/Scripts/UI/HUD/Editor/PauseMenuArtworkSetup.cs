@@ -210,6 +210,7 @@ public static class PauseMenuArtworkSetup
         Ref(controller, "menuContent", content.gameObject);
         Ref(controller, "optionsPanel", optionsPanel);
         ConfigureDismissal(controller);
+        PauseMenuRecipesSetup.Configure(controller);
         EnsureService<MenuAudioSettings>(hud, menuScene);
         EnsureService<MenuVideoSettings>(hud, menuScene);
         if (ShaderUtil.ShaderHasError(material.shader)) throw new InvalidOperationException("Pause menu blur shader failed.");

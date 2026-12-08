@@ -1,0 +1,16 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8295c3e57a2783849bc1a8c6f249f37d, type: 3}
+  m_Name: DiningCream
+  m_EditorClassIdentifier: Assembly-CSharp::ModularMovement.RestaurantFloorDefinition
+  prefab: {fileID: 8953695249687277658, guid: 84aa4a01d738f9a42b08b5980167b3fb, type: 3}
+  authoredCellSize: 2

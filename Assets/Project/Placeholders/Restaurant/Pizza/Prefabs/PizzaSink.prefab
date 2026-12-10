@@ -184,6 +184,8 @@ MonoBehaviour:
   preparation: {fileID: 11400000, guid: 03983b04eaf5f994bb5c1bf59c512961, type: 2}
   additionalPreparations:
   - {fileID: 11400000, guid: 9711708aa583fe64a923c31f869094f3, type: 2}
+  - {fileID: 11400000, guid: be62452d5b8d29344abee42776ca3a68, type: 2}
+  - {fileID: 11400000, guid: 0b8c9ceeced964847846efa0bcd4b698, type: 2}
   stationLabel: Sink
   restrictStorageToRecipe: 0
 --- !u!114 &2698031869976713046

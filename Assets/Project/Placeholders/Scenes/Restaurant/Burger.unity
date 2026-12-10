@@ -533,7 +533,7 @@ MonoBehaviour:
   cell: {x: -3, y: 2}
   floor: {fileID: 11400000, guid: de319b1c33d32dd4586c0a07f4043b97, type: 2}
   equipment: {fileID: 11400000, guid: fdd83271f2ef3df46b19a708b9269d90, type: 2}
-  quarterTurns: 2
+  quarterTurns: 0
   equipmentOffset: {x: 0, y: 0, z: 0}
   north: {fileID: 11400000, guid: 7dfa3372d9270274faf500f86b41ea8b, type: 2}
   east: {fileID: 0}
@@ -5389,7 +5389,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6816464347468813776, guid: 3d76bc4d0e76eb54b9f6bec9c6a363bb, type: 3}
       propertyPath: m_LocalRotation.w
-      value: -0.00000004371139
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6816464347468813776, guid: 3d76bc4d0e76eb54b9f6bec9c6a363bb, type: 3}
       propertyPath: m_LocalRotation.x
@@ -5397,7 +5397,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6816464347468813776, guid: 3d76bc4d0e76eb54b9f6bec9c6a363bb, type: 3}
       propertyPath: m_LocalRotation.y
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6816464347468813776, guid: 3d76bc4d0e76eb54b9f6bec9c6a363bb, type: 3}
       propertyPath: m_LocalRotation.z
@@ -9260,7 +9260,7 @@ MonoBehaviour:
   cellSize: 2
   framingHeight: 3
   generatedWalls: {fileID: 956622873}
-  bakedSignature: 7fb4c042b142df2eca38b989ecf422dc
+  bakedSignature: f58cf85a9eb994bbee2ba87ae16318a7
 --- !u!4 &1751489142
 Transform:
   m_ObjectHideFlags: 0

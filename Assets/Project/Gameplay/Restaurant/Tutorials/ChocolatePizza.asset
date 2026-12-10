@@ -31,8 +31,8 @@ MonoBehaviour:
   - instruction: Put the assembled pizza in the oven WITHOUT a plate. Heating is automatic. Remove it when ready; a plate stops baking.
     preparation: {fileID: 0}
     cooking: {fileID: 11400000, guid: 9d857a57600ae2c478ebfaf9e653c7c0, type: 2}
-  - instruction: Place the BAKED pizza at the chocolate station and coat it with chocolate sauce. A plate is optional at this step.
-    preparation: {fileID: 11400000, guid: 165b05bb8db971643946d6bb74368c22, type: 2}
+  - instruction: Take chocolate from the toilet. Prepare it on a counter for 0,5 s, then combine it with a baked pizza (with or without a plate). Pour the chocolate on the counter; serve on a clean plate.
+    preparation: {fileID: 11400000, guid: 0b8c9ceeced964847846efa0bcd4b698, type: 2}
     cooking: {fileID: 0}
   - instruction: Place the finished dish on a clean plate and serve it to a guest who ordered it.
     preparation: {fileID: 0}

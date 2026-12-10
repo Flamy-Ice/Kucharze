@@ -15,6 +15,8 @@ Assets/
         Kebab/Definitions/
       Prefabs/                 # Wspólny Player i kamera rozgrywki
       UI/                      # Dostarczone grafiki HUD i menu pauzy
+    Models/Environment/        # Dostarczone modele restauracji; Materials/ — materiały URP
+    textures/                  # Tekstury dostarczonych modeli, zachowane ścieżki zespołu
     Shared/
       Characters/              # Model Player zespołu, klipy rig_*, kontroler
       UI/                      # Fonty, Shaders i Materials

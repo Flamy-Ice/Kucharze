@@ -183,7 +183,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ModularMovement.RestaurantPreparationStation
   preparation: {fileID: 11400000, guid: 03983b04eaf5f994bb5c1bf59c512961, type: 2}
-  additionalPreparations: []
+  additionalPreparations:
+  - {fileID: 11400000, guid: be62452d5b8d29344abee42776ca3a68, type: 2}
+  - {fileID: 11400000, guid: 60554377a28843a48891b1c34aa1ea9c, type: 2}
   stationLabel: Sink
   restrictStorageToRecipe: 0
 --- !u!114 &2698031869976713046

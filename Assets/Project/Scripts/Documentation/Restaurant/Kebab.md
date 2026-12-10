@@ -9,8 +9,8 @@ PC: WASD, E podnoszenie, F praca, Spacja dash. Na padzie: A/Cross podnoszenie, p
 1. Pobierz płaską tortillę z tylnego stanowiska TortillaSupply. Możesz ją trzymać lub odłożyć na blat.
 2. Przy sąsiednim MeatSpit przytrzymaj interakcję przez 1 s pracy. Mięso jest już upieczone; czynność zbiera porcję z rusztu. Po zakończeniu trafia od razu do pustych rąk albo łączy się z trzymaną tortillą, także z sałatką. Nie trzeba klikać drugi raz. Tortilla zachowuje tożsamość; niepasujący przedmiot i tortilla mająca już mięso nie pozwalają zacząć zbierania. Ruszt odnawia następną porcję. Jedna osoba zbiera naraz.
 3. Dodaj mięso i sałatkę ze źródła SaladSupply do tortilli. Mięso i sałatka mogą być dodane w obu kolejnościach i przy dowolnym ustawieniu ręce/blat. Wynik zostaje na blacie; nie można dodać składnika drugi raz ani zastąpić zajętego miejsca innym jedzeniem.
-4. Odłóż pełną tortillę na HotSauceStation z czerwonym dzbankiem albo KebabChocolateStation z brązowym. Przytrzymaj przez 1 s: przygotowanie sosu 0,5 s i nalanie 0,5 s są jedną czynnością, jak przy matchy i pizzy. Zapas jest stały, bez noszenia butelki. Nie można doprawić niepełnej tortilli ani zmienić już wybranego sosu.
-5. Zwiń doprawioną tortillę przez 1 s na dowolnym KebabCounter albo na tym samym stanowisku sosu. Dalsze trzymanie przycisku może płynnie rozpocząć zwijanie po nalaniu sosu. Możesz też puścić, odebrać i przenieść danie.
+4. Dla ostrego kebaba odłóż pełną tortillę na HotSauceStation i pracuj przez 1 s jak wcześniej. Dla magicznego pobierz czekoladę z samodzielnej toalety przyciskiem podnoszenia, przygotuj porcję na blacie przez 0,5 s, połącz z tortillą zawierającą mięso i sałatkę, a następnie polewaj przez 0,5 s. Nie można doprawić niepełnej tortilli, użyć surowej czekolady ani dodać drugiego sosu. Toaleta nie przechowuje potraw.
+5. Zwiń doprawioną tortillę przez 1 s na KebabCounter albo na stanowisku ostrego sosu. Po polaniu czekoladą na blacie dalsze trzymanie przycisku może płynnie rozpocząć zwijanie. Toaleta jest wyłącznie źródłem składnika, nie powierzchnią do zwijania.
 6. Ostry kebab włóż do KebabWarmer po lewej: 3 s do gotowości, kolejne 2 s do spalenia. Czekoladowy włóż do fioletowego MagicCauldron po prawej: 4 s do gotowości, kolejna 1 s do przekombinowania (OVERENCHANTED). Niewłaściwe urządzenie tylko przechowuje danie. Oba przechowują także inne przedmioty bez grzania. Zdjęcie zeruje licznik, zachowując aktualny stan.
 7. Gotowy kebab połącz z czystym talerzem i podaj przy stoliku zgodnie z zamówieniem. Pusty talerz można przynieść do dania albo dodać ze stojaka. Przypalone/przekombinowane można położyć na talerzu, ale gość ich nie zje. Surowe, niezwinięte i niepełne dania nie pasują do zamówienia.
 8. Gość je przez 4 s i zostawia ten sam brudny talerz. Zabierz, umyj przez 3 s w KebabSink, odbierz i zwróć do KebabPlateRack. Wspólna pula wynosi 10 sztuk. Śmietnik usuwa jedzenie; wyrzucenie dania na prawdziwym talerzu pozostawia brudny talerz do umycia.
@@ -24,7 +24,8 @@ Przykład obsługuje łącznie 4 gości, naprzemiennie oba kebaby. To liczba ca�
 | Definicja | Przekształcenie |
 |---|---|
 | MeatCollecting | porcja na ruszcie → gotowe mięso, 1 s |
-| HotSauce / ChocolateSauce | pełna tortilla → doprawiona, 1 s |
+| HotSauce | pełna tortilla → ostra, 1 s |
+| ChocolateShaking / ChocolateSauce | porcja czekolady → przygotowana, 0,5 s; tortilla z dodaną porcją (ID 55) → polana, 0,5 s |
 | KebabWrapping | doprawiona tortilla → zwinięta, 1 s; oba sosy |
 | KebabHeating | ostry zwinięty → gotowy → spalony, 3 + 2 s |
 | KebabEnchanting | magiczny zwinięty → gotowy → przekombinowany, 4 + 1 s |

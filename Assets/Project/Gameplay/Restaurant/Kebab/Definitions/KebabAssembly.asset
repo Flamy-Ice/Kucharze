@@ -37,4 +37,7 @@ MonoBehaviour:
   - baseItem: {fileID: 11400000, guid: 4bfd270ee9b96534dac54e06b30674f7, type: 2}
     ingredient: {fileID: 11400000, guid: 096ff991d09ecf143a7229da5ec303c3, type: 2}
     result: {fileID: 11400000, guid: 0cd85fb6a591a5b4f8a6bcfa1fb48c86, type: 2}
+  - baseItem: {fileID: 11400000, guid: b6e35c9aa263d0e47ab3b76751e32604, type: 2}
+    ingredient: {fileID: 11400000, guid: e59dd7da540f9a344bb2e71d9186960c, type: 2}
+    result: {fileID: 11400000, guid: f39b1f4c720e611489768faa6b9a8b4a, type: 2}
   allowReversedInputs: 1

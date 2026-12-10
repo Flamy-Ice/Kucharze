@@ -25,7 +25,7 @@ namespace ModularMovement
         public void RequestHold(RestaurantStation station, bool held)
         {
             if (requester != null) requester.RequestPreparation(station, held);
-            else if (held && station != null && station.TryGetComponent(out RestaurantDiningTable table)) table.TryTakeOrder(Carrier);
+            else if (held && station != null && station.TryGetComponent(out RestaurantDiningTable table) && table.CanTakeOrder) table.TryTakeOrder(Carrier);
             else if (held) RefreshAuthoritative(station);
             else CancelAuthoritative();
         }

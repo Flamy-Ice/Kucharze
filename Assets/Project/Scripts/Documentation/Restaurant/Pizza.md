@@ -6,11 +6,11 @@
 
 Otwórz Pizza i uruchom Play. E podnosi/odkłada, przytrzymanie F pracuje od razu; Spacja wykonuje dash. Na padzie: A/Cross, X/Square i B/Circle. Najpierw odłóż składnik, potem użyj pracy. Wynik zostaje na blacie i wymaga odebrania przyciskiem podnoszenia. Puszczenie pracy lub utrata zaznaczenia stanowiska resetuje niedokończoną pracę; chodzenie i przepychanie przy zachowanym celu jej nie przerywa. Pełny opis: [Controls.md](Controls.md).
 
-1. Pobierz kulkę ciasta przy worku z mąką i wałkuj przez 1 s na sąsiednim blacie.
+1. Pobierz kulkę ciasta z samodzielnego worka mąki na podłodze i wałkuj przez 1 s na sąsiednim blacie.
 2. Pobierz pomidor i ugniataj przez 1 s na jednym blacie z deską i nożem (PreparationCounter). Na tym samym blacie pokrój ser przez 1,5 s. Krojenie i ugniatanie nadal wymagają deski. Rozsmarowywanie sosu działa na wszystkich powierzchniach odkładania: zwykłym blacie, desce, blacie z wałkiem, stacji czekolady, piecu, zlewie i stole.
 3. Połącz rozwałkowane ciasto z ugniecionym pomidorem. Na dowolnej powierzchni rozsmaruj sos przez 0,5 s i dodaj pokrojony ser. Ser można dodać dopiero po zakończeniu rozsmarowywania sosu. Próba dodania go do samego ciasta albo nierozsmarowanego pomidora jest odrzucana bez zużywania składników. Składanie działa w obie strony ręce/blat; wynik zostaje na blacie.
 4. Włóż kompletną surową pizzę do PizzaOven przy lewej ścianie. Po 4 s jest gotowa, kolejne 1,5 s ją przypala. Zabierz i dodaj talerz ze stojaka albo przynieś talerz do pizzy na blacie/piecu. Talerz zatrzymuje grzanie. Piec przechowuje dowolny przedmiot, ale grzeje tylko surową/gotową pizzę bez talerza. Zdjęcie resetuje licznik, zachowując stan.
-5. Dla czekoladowego zamówienia odłóż upieczoną pizzę na ChocolateCounter ze stałym dzbankiem. Przytrzymaj interakcję przez 1 s: przygotowanie sosu (0,5 s) i polewanie (0,5 s) wykonuje się w jednej czynności, tak jak przy matchy. Nie nosimy butelki ani nie łączymy jej z daniem. Pizza może już mieć talerz albo otrzymać go później. Surowej i spalonej pizzy nie można doprawić czekoladą.
+5. Dla czekoladowego zamówienia podejdź pustymi rękami do toalety i pobierz czekoladę przyciskiem podnoszenia. Postaw ją na dowolnej dostępnej powierzchni roboczej i przygotuj przez 0,5 s. Połącz przygotowaną porcję z upieczoną pizzą (z talerzem lub bez), następnie polewaj na powierzchni przez 0,5 s. Surowa czekolada, surowa pizza i spalona pizza nie tworzą tego połączenia. Toaleta jest źródłem składnika, nie blatem do odkładania dań.
 6. Sprawdź zamówienie nad stolikiem. Gość je wyłącznie pasującą gotową pizzę na prawdziwym talerzu. Na stole i w zlewie można przechować inne jedzenie; gość go nie zje.
 7. Po jedzeniu zabierz brudny talerz, umyj w PizzaSink przez 3 s, odbierz i zwróć na PizzaPlateRack. Pula to 10 sztuk wspólnych dla graczy. Brudnych nie można oddać jako czyste. Wyrzucenie dania na talerzu pozostawia brudny talerz w rękach.
 
@@ -24,7 +24,7 @@ W Inspectorze kafelka wybierz Equipment z `Project/Gameplay/Restaurant/Pizza/Def
 |---|---|
 | DoughRolling, TomatoCrushing, CheeseCutting | Przygotowanie pojedynczych składników |
 | TomatoSpreading | Rozsmarowanie pomidora, z serem lub bez |
-| ChocolateFinishing | Przygotowanie i nałożenie czekolady w jednej czynności, także na talerzu |
+| ChocolateShaking, ChocolateSpreading | Przygotowanie pobranej czekolady 0,5 s i polanie po połączeniu 0,5 s, także na talerzu |
 | PizzaAssembly | Natychmiastowe połączenia w obie strony |
 | PizzaBaking | Surowa/gotowa/spalona, 4 + 1,5 s |
 | PizzaDining | Dwa gotowe dania i łączny limit 5 gości |

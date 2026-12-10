@@ -513,6 +513,8 @@ MonoBehaviour:
   additionalPreparations:
   - {fileID: 11400000, guid: 49992c5d0f084054b972b2ef84acd780, type: 2}
   - {fileID: 11400000, guid: 9711708aa583fe64a923c31f869094f3, type: 2}
+  - {fileID: 11400000, guid: be62452d5b8d29344abee42776ca3a68, type: 2}
+  - {fileID: 11400000, guid: 0b8c9ceeced964847846efa0bcd4b698, type: 2}
   stationLabel: Preparation counter
   restrictStorageToRecipe: 0
 --- !u!114 &8132630285132249071

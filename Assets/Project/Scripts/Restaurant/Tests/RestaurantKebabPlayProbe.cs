@@ -74,8 +74,22 @@ namespace ModularMovement
                 Transfer(counter);
                 if(meal==0) { Require(counter.Item.Definition.Identifier==40,"Meat-first filling failed."); Transfer(Supply(39)); Transfer(counter); }
                 Require(counter.Item.Definition.Identifier==42 && counter.Item.Identifier==baseId,"Filling lost its tortilla identity."); Transfer(counter);
-                var sauce=FindObjectsByType<RestaurantPreparationStation>().Single(work=>work.Preparation.Input.Identifier==42 && work.Preparation.Result.Identifier==(meal==0?43:44));
-                Transfer(sauce.Station); yield return Complete(sauce,meal==0?43:44);
+                RestaurantPreparationStation sauce;
+                if(meal==0)
+                {
+                    sauce=FindObjectsByType<RestaurantPreparationStation>().Single(work=>work.Preparation!=null && work.Preparation.Input.Identifier==42 && work.Preparation.Result.Identifier==43);
+                    Transfer(sauce.Station); yield return Complete(sauce,43);
+                }
+                else
+                {
+                    Transfer(counter); Transfer(Supply(30));
+                    Place(actor,counter); Require(!RestaurantInteractionRules.TryInteract(actor,counter),"Unprepared chocolate was accepted.");
+                    var spare=stations.First(station=>station.Kind==RestaurantStationKind.Counter && station!=counter);
+                    Transfer(spare); yield return Complete(spare.GetComponent<RestaurantPreparationStation>(),31); Transfer(spare);
+                    Transfer(counter); sauce=counter.GetComponent<RestaurantPreparationStation>();
+                    Require(counter.Item.Definition.Identifier==55 && counter.Item.Identifier==baseId,"Chocolate combination lost tortilla identity.");
+                    yield return Complete(sauce,44);
+                }
                 Require(sauce.CanPrepare,"Sauced tortilla cannot be rolled on the sauce counter.");
                 yield return Complete(sauce,meal==0?45:48); Transfer(sauce.Station);
                 var heater=FindObjectsByType<RestaurantStove>().Single(item=>item.Cooking.Raw.Identifier==(meal==0?45:48));

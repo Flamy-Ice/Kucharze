@@ -49,6 +49,14 @@ namespace ModularMovement
             var table = FindObjectsByType<RestaurantDiningTable>().Single();
             yield return null;
             Require(pool.Capacity == 10 && pool.AvailableCount == 10, "Pizza plate budget is not ten.");
+            var toilet=Supply(30);
+            Require(toilet.Kind==RestaurantStationKind.IngredientSupply && toilet.GetComponent<RestaurantPreparationStation>()==null
+                && toilet.transform.Find("Cabinet")==null && toilet.transform.Find("Worktop")==null,"Toilet retained its old station/counter.");
+            Transfer(toilet); ulong portion=actor.Item.Identifier;
+            Place(actors[1],toilet); Require(RestaurantInteractionRules.TryInteract(actors[1],toilet)
+                && actors[1].Item.Identifier!=portion,"Two players received the same chocolate item.");
+            Require(RestaurantInteractionRules.TryInteract(actors[1],toilet) && actors[1].Item.IsEmpty,"Could not return the peer's chocolate.");
+            Transfer(toilet); Require(actor.Item.IsEmpty,"Could not return raw chocolate to its source.");
             // The second actor stays clear of every test interaction.
             Place(actors[1], stations.Single(station => station.Kind == RestaurantStationKind.Trash), 0.6f);
             foreach (var surface in stations.Where(station => station.Kind != RestaurantStationKind.IngredientSupply && station.Kind != RestaurantStationKind.Trash))
@@ -88,8 +96,12 @@ namespace ModularMovement
                 ulong plateId = actor.Item.Identifier;
                 if (meal == 1)
                 {
-                    var chocolate = WorkStation(26); Transfer(chocolate.Station);
-                    yield return Complete(chocolate, 34); Transfer(chocolate.Station);
+                    Transfer(counter); Take(30);
+                    Reject(counter);
+                    Transfer(spare);
+                    yield return Complete(spare.GetComponent<RestaurantPreparationStation>(), 31); Transfer(spare);
+                    Transfer(counter);
+                    yield return Complete(counter.GetComponent<RestaurantPreparationStation>(), 34); Transfer(counter);
                     Require(actor.Item.Identifier == plateId, "Chocolate work lost the plate.");
                 }
                 yield return null;

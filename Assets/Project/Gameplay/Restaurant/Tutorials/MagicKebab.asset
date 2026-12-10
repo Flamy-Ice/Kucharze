@@ -22,7 +22,7 @@ MonoBehaviour:
   - instruction: Combine tortilla, spit meat and salad on a counter. Meat and salad may be added in either order; each ingredient fits only once.
     preparation: {fileID: 0}
     cooking: {fileID: 0}
-  - instruction: Place the filled tortilla at the CHOCOLATE sauce station. Shake and pour the sauce.
+  - instruction: Take chocolate from the toilet. Prepare it on a counter for 0,5 s, then combine it with a tortilla filled with meat and salad. Pour the chocolate on the counter; then roll the tortilla and use the magic cauldron.
     preparation: {fileID: 11400000, guid: 60554377a28843a48891b1c34aa1ea9c, type: 2}
     cooking: {fileID: 0}
   - instruction: Wrap the seasoned tortilla at a kebab counter or sauce station.

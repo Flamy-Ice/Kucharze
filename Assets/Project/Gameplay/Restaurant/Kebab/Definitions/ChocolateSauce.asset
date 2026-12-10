@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4f54b6829cd2e9941aa2f752156c9cdb, type: 3}
   m_Name: ChocolateSauce
   m_EditorClassIdentifier: Assembly-CSharp::ModularMovement.RestaurantPreparationDefinition
-  input: {fileID: 11400000, guid: b6e35c9aa263d0e47ab3b76751e32604, type: 2}
+  input: {fileID: 11400000, guid: f39b1f4c720e611489768faa6b9a8b4a, type: 2}
   result: {fileID: 11400000, guid: 17d916e84c57d3049a9c9eca4d6a1346, type: 2}
   variants: []
-  actionLabel: Prepare and pour chocolate
-  duration: 1
+  actionLabel: Pour chocolate sauce
+  duration: 0.5

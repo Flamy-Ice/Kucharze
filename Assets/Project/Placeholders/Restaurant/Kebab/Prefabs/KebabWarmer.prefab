@@ -584,6 +584,8 @@ GameObject:
   - component: {fileID: 6946972499148908411}
   - component: {fileID: 7551870070779263422}
   - component: {fileID: 7563703535076704788}
+  - component: {fileID: 7297001138939830282}
+  - component: {fileID: 4120300139289948618}
   m_Layer: 0
   m_Name: KebabWarmer
   m_TagString: Untagged
@@ -680,6 +682,39 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ModularMovement.RestaurantAssemblyCounter
   recipes:
   - {fileID: 11400000, guid: 0ecf1352c85fea64b966b84f17da8f46, type: 2}
+--- !u!114 &7297001138939830282
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7057179475141666397}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6dcdd9d811c5e1c4fbc5264d2167ca27, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ModularMovement.RestaurantPreparationStation
+  preparation: {fileID: 11400000, guid: be62452d5b8d29344abee42776ca3a68, type: 2}
+  additionalPreparations:
+  - {fileID: 11400000, guid: be62452d5b8d29344abee42776ca3a68, type: 2}
+  - {fileID: 11400000, guid: 60554377a28843a48891b1c34aa1ea9c, type: 2}
+  stationLabel: Matcha station
+  restrictStorageToRecipe: 0
+--- !u!114 &4120300139289948618
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7057179475141666397}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0a4af8718b1856f4ba9665c5170afefe, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ModularMovement.RestaurantPreparationView
+  pouringStream: {fileID: 0}
+  progressLabel: MATCHA
+  progressColor: {r: 0.3, g: 0.65, b: 0.12, a: 1}
 --- !u!1 &7678512319017968462
 GameObject:
   m_ObjectHideFlags: 0

@@ -205,6 +205,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ModularMovement.RestaurantPreparationStation
   preparation: {fileID: 11400000, guid: a2db818eaf0bd074c8fd7d19bbace97d, type: 2}
+  additionalPreparations:
+  - {fileID: 11400000, guid: be62452d5b8d29344abee42776ca3a68, type: 2}
+  - {fileID: 11400000, guid: 0b8c9ceeced964847846efa0bcd4b698, type: 2}
   stationLabel: Crush tomato
   restrictStorageToRecipe: 0
 --- !u!114 &1266764421007458938

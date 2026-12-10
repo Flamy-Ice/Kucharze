@@ -7,7 +7,7 @@ Zmiana dotyczy BurgerRestaurant. Pozostałe przykłady Burger/Pizza/Kebab zachow
 Górny tekst diagnostyczny i PlayerMovementDebug są wyłączone. Dolny CountdownTimer zaczyna od **3:00**. Pierwszy klient przychodzi po 2 s, kolejni co 10 s: domyślnie 18 przyjść podczas otwarcia, bez starego limitu sześciu osób. Zamówienia nadal naprzemiennie dotyczą zwykłego i magicznego burgera.
 
 1. Wolny stolik przyjmuje gościa. **Thinking** trwa 3 s, danie pozostaje ukryte.
-2. **Ready to order**: kelner ma 35 s na podejście i naciśnięcie przycisku pracy/interakcji: **F**, **X/Square** lub dotykowego przycisku pracy. Podnoszenie nadal służy przenoszeniu rzeczy. Zamówienie można zebrać z zajętymi rękami.
+2. **Ready to order**: kelner ma 35 s na podejście i naciśnięcie przycisku pracy/interakcji: **F**, **X/Square** lub dotykowego przycisku pracy. Podnoszenie nadal służy przenoszeniu rzeczy. Zamówienie można zebrać z zajętymi rękami. Praca na stole jest kierowana do zbierania zamówienia tylko w tej fazie; poza nią nadal działa dostępne przygotowanie, np. rozsmarowywanie sosu na pizzy.
 3. Gość ujawnia zamówienie i ma 50 s cierpliwości na dokładnie pasujące danie na prawdziwym talerzu. Stół nadal przyjmuje dowolne rzeczy, ale inne jedzenie nie zaspokaja zamówienia. Wcześniej postawiony prawidłowy posiłek zaczyna być jedzony dopiero po zebraniu zamówienia.
 4. Jedzenie trwa 8 s, potem zostaje ten sam brudny talerz. Nowy gość nie siada do jego zebrania. Mycie i zwrot pozostają bez zmian.
 

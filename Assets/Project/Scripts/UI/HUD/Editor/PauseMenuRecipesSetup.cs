@@ -274,7 +274,7 @@ public static class PauseMenuRecipesSetup
             ("Combine the crushed tomato with flat dough. Place it on any storage surface and hold Work to spread the sauce BEFORE adding cheese.","Pizza/Definitions/TomatoSpreading"),
             ("Take cheese, cut it at the preparation counter, then combine the cut cheese with the dough covered in spread sauce.","Pizza/Definitions/CheeseCutting"),
             ("Put the assembled pizza in the oven WITHOUT a plate. Heating is automatic. Remove it when ready; a plate stops baking.","Pizza/Definitions/PizzaBaking")};
-        if(chocolate) steps.Add(("Place the BAKED pizza at the chocolate station and hold Work. Shaking and pouring happen together; no bottle needs carrying. A plate is optional at this step.","Pizza/Definitions/ChocolateFinishing"));
+        if(chocolate) steps.Add(("Take chocolate from the toilet. Prepare it on a counter for 0.5 s, combine it with the BAKED pizza, then pour it. A plate is optional at this step.","Pizza/Definitions/ChocolateSpreading"));
         steps.Add(("Add a clean plate and serve only the matching order. After eating, wash the dirty plate in the sink, collect it and return it to the rack.","Definitions/PlateWashing"));
         return Recipe(chocolate?"ChocolatePizza":"Pizza",chocolate?"Shitty Special":"Regular Dude",chocolate?"Dough + tomato + cut cheese + chocolate + clean plate":"Dough + tomato + cut cheese + clean plate",steps.ToArray());
     }
@@ -283,7 +283,7 @@ public static class PauseMenuRecipesSetup
         return Recipe(magic?"MagicKebab":"HotKebab",magic?"Sultan Princess":"It's Toilet Time",magic?"Tortilla + spit meat + salad + chocolate sauce + clean plate":"Tortilla + spit meat + salad + hot sauce + clean plate",
             ("Take a tortilla. At the meat spit, hold Work: the portion goes straight into empty hands or onto the tortilla you are holding.","Kebab/Definitions/MeatCollecting"),
             ("Combine tortilla, spit meat and salad on a counter. Meat and salad may be added in either order; each ingredient fits only once.",null),
-            (magic?"Place the filled tortilla at the CHOCOLATE sauce station. Hold Work to shake and pour the sauce.":"Place the filled tortilla at the HOT sauce station. Hold Work to shake and pour the sauce.",magic?"Kebab/Definitions/ChocolateSauce":"Kebab/Definitions/HotSauce"),
+            (magic?"Take chocolate from the toilet. Prepare it on a counter for 0.5 s, combine it with the filled tortilla, then pour it.":"Place the filled tortilla at the HOT sauce station. Hold Work to shake and pour the sauce.",magic?"Kebab/Definitions/ChocolateSauce":"Kebab/Definitions/HotSauce"),
             ("Hold Work to wrap the seasoned tortilla at a kebab counter or sauce station. Pick it up with the separate Pickup action.","Kebab/Definitions/KebabWrapping"),
             (magic?"Place the wrapped chocolate kebab in the MAGIC CAULDRON without a plate. Remove it when ready; leaving it longer overenchants it.":"Place the wrapped hot kebab in the WARMER without a plate. Remove it when ready; leaving it longer burns it.",magic?"Kebab/Definitions/KebabEnchanting":"Kebab/Definitions/KebabHeating"),
             ("Add a clean plate and serve the matching order. After eating, wash the dirty plate in the sink, collect it and return it to the rack.","Definitions/PlateWashing"));

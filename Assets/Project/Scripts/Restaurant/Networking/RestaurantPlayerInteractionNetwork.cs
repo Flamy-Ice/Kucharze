@@ -82,7 +82,7 @@ namespace ModularMovement
             var station = target.GetComponent<RestaurantStation>();
             if (station == null || target.GetComponent<RestaurantStationNetwork>() == null || station.Revision != revision
                 || station.Item.Identifier != itemIdentifier) return;
-            if (station.TryGetComponent(out RestaurantDiningTable table)) { table.TryTakeOrder(preparation.Carrier); return; }
+            if (station.TryGetComponent(out RestaurantDiningTable table) && table.CanTakeOrder) { table.TryTakeOrder(preparation.Carrier); return; }
             if (station.Item.IsEmpty) return;
             preparation.RefreshAuthoritative(station);
         }

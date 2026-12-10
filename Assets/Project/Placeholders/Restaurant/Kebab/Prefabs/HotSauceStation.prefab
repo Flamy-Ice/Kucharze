@@ -421,6 +421,8 @@ MonoBehaviour:
   preparation: {fileID: 11400000, guid: 39a72ee9cdb83dc44b63dffd3cfe9dec, type: 2}
   additionalPreparations:
   - {fileID: 11400000, guid: 3215462e937f9b3428e443e551db3bb2, type: 2}
+  - {fileID: 11400000, guid: be62452d5b8d29344abee42776ca3a68, type: 2}
+  - {fileID: 11400000, guid: 60554377a28843a48891b1c34aa1ea9c, type: 2}
   stationLabel: HotSauceStation
   restrictStorageToRecipe: 0
 --- !u!114 &1909947604626992162

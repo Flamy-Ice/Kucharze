@@ -53,6 +53,7 @@ public static class RestaurantKebabKitchenSetup
                 RestaurantInteractionSetup.SetReference(root.GetComponent<RestaurantStove>(),"cooking",AssetDatabase.LoadAssetAtPath<RestaurantCookingDefinition>(Root + "/Definitions/" + (name == "KebabWarmer" ? "KebabHeating" : "KebabEnchanting") + ".asset"));
             if (name == "KebabDiningTable") RestaurantInteractionSetup.SetReference(root.GetComponent<RestaurantDiningTable>(),"dining",AssetDatabase.LoadAssetAtPath<RestaurantDiningDefinition>(Root + "/Definitions/KebabDining.asset"));
             Decorate(root,name,catalog,supplied);
+            RestaurantCounterWrappingSetup.Configure(root);
             PrefabUtility.SaveAsPrefabAsset(root,path);
         }
         finally { PrefabUtility.UnloadPrefabContents(root); }
@@ -87,7 +88,6 @@ public static class RestaurantKebabKitchenSetup
             Part("Magic liquid",PrimitiveType.Cylinder,new Vector3(0,1.81f,0.15f),new Vector3(1.2f,0.015f,1.2f),RestaurantInteractionSetup.Material("KebabMagicLiquid",new Color(0.4f,0.1f,0.8f)));
         }
         else if (name == "KebabWarmer") Part("Warmer hood",PrimitiveType.Cube,new Vector3(0,1.85f,0.55f),new Vector3(1.7f,0.45f,0.6f),steel);
-        else if (name == "KebabCounter") Part("Wrapping board",PrimitiveType.Cube,new Vector3(0,1.22f,0),new Vector3(1.5f,0.04f,1.15f),RestaurantInteractionSetup.Material("KebabBoard",new Color(0.65f,0.45f,0.25f)));
     }
 }
 #endif

@@ -70,7 +70,7 @@ public static class BurgerRestaurantSetup
         if (z == 4 && x == 4) return "BunSupply";
         if (x == 5 && (z == 1 || z == 2 || z == 4)) return "InteractionCounter";
         if (x == 5 && z == 0) return "MatchaStation";
-        if (z == -3 && x == 1) return "PlateStack";
+        if (z == 1 && x == 2) return "PlateStack";
         if (z == -3 && x == 2) return "WashingSink";
         if (z == -3 && x == 3) return "TrashBin";
         if (x == -3 && (z == 3 || z == 0 || z == -2)) return "DiningTable";
@@ -134,7 +134,8 @@ public static class BurgerRestaurantSetup
         }
         var markers = grid.gameObject.scene.GetRootGameObjects().Single(root => root.name.StartsWith("Chef Spawn Markers", StringComparison.Ordinal));
         for (int i = 0; i < markers.transform.childCount; i++) markers.transform.GetChild(i).position = Spawn(i);
-        Object.FindObjectsByType<RestaurantCarrier>().Single().transform.position = Spawn(0);
+        var localPlayer = Object.FindObjectsByType<RestaurantCarrier>().SingleOrDefault();
+        if (localPlayer != null) localPlayer.transform.position = Spawn(0);
         RestaurantLevelAuthoring.Rebuild(grid, false);
         foreach (var rig in Object.FindObjectsByType<RestaurantCameraRig>()) { rig.RefreshRoomBounds(); rig.FrameNow(); }
         EditorSceneManager.SaveScene(scene); AssetDatabase.SaveAssets();
@@ -166,7 +167,8 @@ public static class BurgerRestaurantSetup
         Require(Object.FindObjectsByType<RestaurantDiningTable>().Length == 3, "Expected three dining tables.");
         Require(Object.FindObjectsByType<RestaurantPlatePool>().Single().Capacity == 10, "Expected one ten-plate pool.");
         Require(Object.FindObjectsByType<RestaurantGuestSchedule>().Length == 1, "Expected one guest schedule.");
-        Require(Object.FindObjectsByType<RestaurantCarrier>().Length == 1, "Expected one authoring player.");
+        bool online = Object.FindAnyObjectByType<LobbyLayout>() != null;
+        Require(Object.FindObjectsByType<RestaurantCarrier>().Length == (online ? 0 : 1), "Unexpected scene-authored player count.");
         foreach (var root in grid.gameObject.scene.GetRootGameObjects())
         foreach (var transform in root.GetComponentsInChildren<Transform>(true))
             Require(GameObjectUtility.GetMonoBehavioursWithMissingScriptCount(transform.gameObject) == 0, "Missing scene script.");
@@ -189,7 +191,7 @@ public static class BurgerRestaurantSetup
         Require(visited.Count == open.Count, "An empty cell is isolated.");
         var crossings = tiles.Where(t => t.Cell.x == 0 && t.Equipment == null && t.Wall(RestaurantSide.West) == null).ToArray();
         Require(crossings.Length == 1 && crossings[0].Cell.y == -1, "Expected one kitchen/dining doorway.");
-        Debug.Log("PASS BurgerRestaurant: 88 touching cells, connected rooms, three tables, one doorway, ten plates, one player, no missing scripts.");
+        Debug.Log("PASS burger restaurant: 88 touching cells, connected rooms, three tables, one doorway, ten plates, valid player setup, no missing scripts.");
     }
 
     public static void PlayBatch()

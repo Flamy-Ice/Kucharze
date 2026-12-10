@@ -1,23 +1,30 @@
-# BurgerRestaurant — pierwszy układ restauracji
+﻿# burgerlevels — restauracja burgerowa
 
-Scena: `Assets/Project/Placeholders/Scenes/Restaurant/BurgerRestaurant.unity`.
-Otwórz ją w **Project > Assets > Project > Placeholders > Scenes > Restaurant**, następnie wybierz **Play**.
-Oryginalna scena Burger pozostaje osobnym przykładem mechanik. Nowa scena korzysta z jej gracza, sterowania, HUD-u, kamery i usług restauracji, bez zmieniania wspólnych prefabów.
+Scena: `Assets/Project/Scenes/Levels/burgerlevels.unity` (dawniej burger1/BurgerRestaurant, zachowany GUID).
+Pierwsze trzy pola lobby wybierają warianty **Burger 3/5/7 min** tej samej restauracji, bez lokalnej postaci i bez drugiego NetworkManagera. Uruchom Main Menu, utwórz lobby, dołącz drugą osobą, wybierz wariant i wejdźcie razem do strefy startowej na 5 s. Sama scena otwarta przez Play nie tworzy lokalnego gracza. Burger pozostaje niezależnym przykładem do pracy nad mechanikami. Profile: [Levels.md](Levels.md).
 
 ## Układ
 
 - 11 × 8 przylegających kafelków po 2 m: 22 × 16 m. Układ inspirowany dostarczonymi referencjami: sala po lewej i kompaktowa kuchnia po prawej.
-- Kuchnia: lodówka (1, 4), dwie kuchenki (2, 4)/(3, 4), bułki (4, 4), blaty przy prawej ścianie oraz matcha (5, 0). Stojak z 10 talerzami (1, −3), zlew (2, −3) i śmietnik (3, −3) tworzą dolny ciąg zmywania. Środek kuchni pozostaje wolny, bez wysp i wymuszonych objazdów.
+- Kuchnia: lodówka (1, 4), dwie kuchenki (2, 4)/(3, 4), bułki (4, 4), blaty przy prawej ścianie oraz matcha (5, 0). Stojak z 10 talerzami jest przy spawnach w komórce (2, 1), czyli na pozycji świata (4, 0, 2). Zlew (2, −3) i śmietnik (3, −3) pozostają w dolnym ciągu zmywania. Stojak pokazuje tylko licznik dostępnych czystych naczyń, np. **10/10**.
 - Pionowa zielona ściana o wysokości 1,6 m oddziela pomieszczenia na X = −1 m. Jedyne przejście ma szerokość jednego kafelka (2 m), przy Z = −2 m. Pozostałe przerwy w ścianie wypełnia wydawka: można przekazywać przedmioty, ale nie przechodzić.
 - Dwupolowa wydawka w komórkach (0, 0) i (0, 1) leży tuż nad przejściem. Blaty zachowują zwykłe reguły przechowywania i składania, bez napisów i ograniczeń typu jedzenia.
 - Sala ma trzy stoliki przy (−3, 3), (−3, 0), (−3, −2), z miejscem na podejście i obsługę. Ruch skupia się przy wydawce oraz przejściu; dotychczasowe przepychanie i dash działają bez zmian.
-- Niskie ściany od strony kamery zapewniają widoczność i zatrzymują postać na podłodze. Usunięto dekoracyjne napisy SERVICE, DISH RETURN i BURGER HOUSE; informacje o zamówieniach nadal należą do istniejącego UI rozgrywki.
+- Niskie ściany od strony kamery zapewniają widoczność. Każda ściana, również przegroda, ma pełną kolizję 2,48 m wysokości i 0,22 m grubości, niezależną od rozmiaru grafiki. Usunięto dekoracyjne napisy SERVICE, DISH RETURN i BURGER HOUSE; informacje o zamówieniach nadal należą do istniejącego UI rozgrywki.
 
 ## Obsługa
 
 Przygotuj zwykłego lub magicznego burgera zgodnie z [Assembly.md](Assembly.md) i przekaż go przez ladę. Zanieś dokładnie zamówione danie na czystym talerzu do stolika. Po posiłku odbierz brudny talerz, odłóż do zlewu, umyj przytrzymując pracę i ręcznie zwróć na stojak. Obowiązują istniejące reguły [Dining.md](Dining.md); pula naczyń jest wspólna dla wszystkich stolików.
 
-BurgerRestaurant ma teraz [trzyminutową zmianę, kolejkę i cierpliwość](ServiceLoop.md): dolny zegar 3:00, nowy klient co 10 s, namysł, ręczne zebranie zamówienia i Game Over po utracie cierpliwości. Dawny harmonogram sześciu gości jest tu wyłączony. Przed salą dodano miejsce oczekiwania i wejście w przedniej ścianie. Scena zachowuje jednego lokalnego gracza do pracy w edytorze; cztery puste Chef Spawn są znacznikami. Integracja z lobby pozostaje osobnym etapem.
+Poziom ma [trzyminutową zmianę, kolejkę i cierpliwość](ServiceLoop.md): dolny zegar 3:00, nowy klient co 10 s, namysł, ręczne zebranie zamówienia i Game Over po utracie cierpliwości. Dawny harmonogram sześciu gości jest tu wyłączony. Przed salą jest miejsce oczekiwania i wejście w przedniej ścianie. Zegar, goście, naczynia i stanowiska używają istniejących adapterów serwerowych.
+
+## Start online
+
+`Chef Spawn Markers > Lobby Layout > Room Spawns` zawiera cztery punkty w kuchni: (4, 1.08, 0), (6, 1.08, 0), (4, 1.08, 4), (6, 1.08, 4). Istniejący przydział slotów lobby umieszcza tam uczestników po wspólnym załadowaniu sceny. Gracze zachowują swoje sieciowe obiekty, właścicieli, kolory i nicki. LobbyPlayer ma wspólny katalog składników, noszenie, pracę i adapter interakcji. Przedmioty w rękach i aktywna praca są czyszczone przy zmianie sceny.
+
+Trzy sceny Levels są włączone we wspólnej liście scen Windows/Android. Wszystkie dziewięć pól lobby jest podłączonych: trzy warianty burgerów, trzy pizzy i trzy kebaba. Wszyscy uczestnicy muszą używać aktualnego, tego samego buildu.
+
+Podczas odbudowy kafelków RestaurantOnlineAuthoring ponownie dodaje adaptery do stanowisk tylko w scenach z RestaurantDiningServiceNetwork. Zwykłe prefaby i lokalne przykłady nie otrzymują adapterów. Nie edytuj komponentów wygenerowanego wyposażenia ręcznie. `BurgerLevelOnlineSetup.ValidateBatch` sprawdza zapisaną konfigurację, a jawny deweloperski `-burger1-online-probe` służy do testu rzeczywistych peerów.
 
 ## Edycja
 

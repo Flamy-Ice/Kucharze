@@ -77,6 +77,7 @@ public static class RestaurantMatchaSetup
                 // This reservoir supplies matcha without needing another inventory slot.
                 Shape(instance.transform, "Reservoir Spout", PrimitiveType.Cube, new Vector3(0.07f, 2.25f, 0.075f), new Vector3(0.9f, 0.08f, 0.11f), ceramic);
                 stream.SetActive(false);
+                RestaurantCounterWrappingSetup.Configure(instance);
                 prefab = PrefabUtility.SaveAsPrefabAsset(instance, path);
             }
             finally { UnityEngine.Object.DestroyImmediate(instance); }

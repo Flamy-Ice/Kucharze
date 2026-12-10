@@ -19,12 +19,14 @@ namespace ModularMovement
         private static readonly HashSet<RestaurantPlatePool> activePools = new HashSet<RestaurantPlatePool>();
         private bool initialized;
         private int replicaClean, replicaDirty;
+        private bool hasReplicaState;
         public int Capacity => Mathf.Max(1, capacity);
         public int AvailableCount => HasAuthority ? clean.Count : replicaClean;
         public int RecoveryCount => HasAuthority ? recovery.Count : replicaDirty;
         public RestaurantItemDefinition CleanPlate => cleanPlate;
         public RestaurantItemDefinition DirtyPlate => dirtyPlate;
         public bool HasAuthority { get; private set; } = true;
+        public bool HasStockState => HasAuthority ? initialized : hasReplicaState;
         public event Action Changed;
         public static RestaurantPlatePool FindForScene(Scene scene)
         {
@@ -46,7 +48,11 @@ namespace ModularMovement
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         private static void ResetRegistry() => activePools.Clear();
         private void Start() => Initialize();
-        public void SetAuthority(bool value) => HasAuthority = value;
+        public void SetAuthority(bool value)
+        {
+            HasAuthority = value;
+            if (value) Initialize();
+        }
         public void Initialize()
         {
             if (!HasAuthority || initialized || cleanPlate == null || dirtyPlate == null) return;
@@ -87,6 +93,7 @@ namespace ModularMovement
         public void ApplyReplica(int available, int returnedDirty)
         {
             if (HasAuthority) return;
+            hasReplicaState = true;
             replicaClean = Mathf.Clamp(available, 0, Capacity);
             replicaDirty = Mathf.Clamp(returnedDirty, 0, Capacity - replicaClean);
             NotifyChanged();

@@ -22,6 +22,8 @@ W runtime `RestaurantPlatePool.FindForScene` korzysta z rejestru aktywnych pul, 
 
 Każdy z 10 talerzy otrzymuje jedną tożsamość przy starcie poziomu. Identyfikator przechodzi przez pusty talerz, zestaw, danie, brudny talerz i ponownie czysty talerz. Żaden etap nie tworzy nowego naczynia. Zwrot tej samej tożsamości dwa razy jest odrzucany.
 
+Serwer inicjalizuje zapas od razu przy nadaniu autorytetu puli. Inicjalizacja jest jednorazowa dla danej instancji poziomu: kolejne wywołania, włączenie komponentu lub dołączenie gracza nie uzupełniają zużytych naczyń. Klient czeka na potwierdzony stan zapasu; domyślna niezainicjalizowana migawka sieciowa nie jest traktowana jak zero talerzy. Stojak pokazuje tylko **dostępne/pojemność**, np. **10/10**, bez instrukcji i dopisków. W burger1 stoi przy spawnach, na polu (2, 1). Zmiana sieciowej migawki wymaga aktualnego, zgodnego buildu u wszystkich uczestników.
+
 Zmienia to wcześniejszą zasadę śmietnika: wyrzucenie jedzenia z talerza zostawia brudny talerz w rękach. Pustego czystego ani brudnego talerza nie można zniszczyć śmietnikiem. Jedzenie bez talerza nadal znika w całości. Dzięki temu drużyna nie traci całej puli.
 
 Jeśli gracz rozłączy się z niesionym talerzem lub daniem, serwer odkłada ten talerz jako brudny zwrot na stojaku. Przed kolejnymi czystymi naczyniami można odebrać ten zwrot do umycia. Nie jest automatycznie czyszczony ani duplikowany. Naczynia na blatach i w zlewie pozostają na miejscu.

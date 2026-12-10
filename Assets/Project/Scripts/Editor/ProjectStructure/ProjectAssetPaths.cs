@@ -15,7 +15,10 @@ public static class ProjectAssetPaths
     public const string LobbyScene = GameScenes + "/Lobby.unity";
     public const string GameScene = PlaceholderScenes + "/Development/Kuba.unity";
     public const string BurgerExampleScene = PlaceholderScenes + "/Restaurant/Burger.unity";
-    public const string BurgerRestaurantScene = PlaceholderScenes + "/Restaurant/BurgerRestaurant.unity";
+    public const string ReadyLevelScenes = "Assets/Project/Scenes/Levels";
+    public const string BurgerRestaurantScene = ReadyLevelScenes + "/burgerlevels.unity";
+    public const string PizzaRestaurantScene = ReadyLevelScenes + "/pizzalevels.unity";
+    public const string KebabRestaurantScene = ReadyLevelScenes + "/kebablevels.unity";
     public const string PizzaExampleScene = PlaceholderScenes + "/Restaurant/Pizza.unity";
     public const string KebabExampleScene = PlaceholderScenes + "/Restaurant/Kebab.unity";
     public const string GameplayExampleScene = BurgerExampleScene;

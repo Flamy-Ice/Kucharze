@@ -77,7 +77,7 @@ public static class MainMenuControllerValidation
     private static void BuildMenu()
     {
         string path=Path.Combine(Path.GetTempPath(),"KucharzeMenuControls","Menu.exe"); Directory.CreateDirectory(Path.GetDirectoryName(path));
-        var report=BuildPipeline.BuildPlayer(new BuildPlayerOptions{ scenes=new[]{ProjectAssetPaths.MenuScene,ProjectAssetPaths.LobbyScene,ProjectAssetPaths.GameScene},
+        var report=BuildPipeline.BuildPlayer(new BuildPlayerOptions{ scenes=EditorBuildSettings.scenes.Where(scene=>scene.enabled).Select(scene=>scene.path).ToArray(),
             locationPathName=path,target=BuildTarget.StandaloneWindows64,options=BuildOptions.Development });
         Require(report.summary.result==UnityEditor.Build.Reporting.BuildResult.Succeeded,"Menu controls build failed.");
     }

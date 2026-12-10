@@ -15,10 +15,9 @@ namespace ModularMovement
         {
             if (label == null || rack.Pool == null) return;
             var pool = rack.Pool;
-            label.text = "Clean plates " + pool.AvailableCount + " / " + pool.Capacity
-                + (pool.RecoveryCount > 0 ? "\nDirty returns " + pool.RecoveryCount : "\nReturn washed plates here");
+            label.text = pool.HasStockState ? pool.AvailableCount + "/" + pool.Capacity : "";
             for (int index = 0; index < displayPlates.Length; index++)
-                if (displayPlates[index] != null) displayPlates[index].gameObject.SetActive(index < pool.AvailableCount);
+                if (pool.HasStockState && displayPlates[index] != null) displayPlates[index].gameObject.SetActive(index < pool.AvailableCount);
             RestaurantWorldLabel.Position(label, transform.position + Vector3.up * 2.4f);
         }
         private void OnDisable() { if (label != null) Destroy(label.transform.parent.gameObject); }

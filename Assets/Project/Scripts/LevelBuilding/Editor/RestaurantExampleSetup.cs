@@ -119,6 +119,7 @@ public static class RestaurantExampleSetup
         {
             Block("Wall", root, new Vector3(0, height / 2, 0), new Vector3(2, height, 0.18f), Material("Architecture/WallFace"));
             Block("Cap", root, new Vector3(0, height + 0.04f, 0), new Vector3(2, 0.08f, 0.22f), Material("Architecture/WallCap"));
+            RestaurantWallCollisionAuthoring.Apply(root, 2, false);
         });
         return Definition<RestaurantWallDefinition>(name, prefab);
     }

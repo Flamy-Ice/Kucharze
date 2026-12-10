@@ -17,6 +17,7 @@ namespace ModularMovement
             public string title;
             public string scenePath;
             public Sprite icon;
+            public RestaurantLevelVariant variant;
         }
 
         [SerializeField] private Level[] levels = new Level[LevelCount];
@@ -27,6 +28,7 @@ namespace ModularMovement
         public float SelectionHoldSeconds => Mathf.Max(0, selectionHoldSeconds);
         public bool HasSelection => IsSpawned && IsLevelAvailable(SelectedIndex);
         public string SelectedScenePath => HasSelection ? levels[SelectedIndex].scenePath : "";
+        public RestaurantLevelVariant SelectedVariant => HasSelection ? levels[SelectedIndex].variant : null;
 
         public override void OnNetworkSpawn()
         {
@@ -42,6 +44,8 @@ namespace ModularMovement
 
         public Sprite GetIcon(int index)
             => IsIndexValid(index) && levels[index] != null ? levels[index].icon : null;
+        public RestaurantLevelVariant GetVariant(int index)
+            => IsIndexValid(index) && levels[index] != null ? levels[index].variant : null;
 
         public bool IsLevelAvailable(int index)
         {

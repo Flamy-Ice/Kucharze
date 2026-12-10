@@ -10036,7 +10036,7 @@ MonoBehaviour:
   cellSize: 2
   framingHeight: 3
   generatedWalls: {fileID: 956622873}
-  bakedSignature: b00ab795fdbe805203cac4a006356e96
+  bakedSignature: 777cbf61a5b001a1f8990af3715269c7
 --- !u!4 &1751489142
 Transform:
   m_ObjectHideFlags: 0

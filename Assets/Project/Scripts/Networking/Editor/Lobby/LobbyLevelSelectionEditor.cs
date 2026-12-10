@@ -25,6 +25,7 @@ public sealed class LobbyLevelSelectionEditor : Editor
             var chosen = (SceneAsset)EditorGUILayout.ObjectField("Gameplay Scene", scene, typeof(SceneAsset), false);
             if (EditorGUI.EndChangeCheck()) path.stringValue = chosen != null ? AssetDatabase.GetAssetPath(chosen) : "";
             EditorGUILayout.PropertyField(level.FindPropertyRelative("icon"), new GUIContent("Icon"));
+            EditorGUILayout.PropertyField(level.FindPropertyRelative("variant"), new GUIContent("Shift Variant"));
             if (string.IsNullOrEmpty(path.stringValue))
                 EditorGUILayout.HelpBox("Not configured. This pad is unavailable.", MessageType.None);
             else if (!EditorBuildSettings.scenes.Any(entry => entry.enabled && entry.path == path.stringValue))

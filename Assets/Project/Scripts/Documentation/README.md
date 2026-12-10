@@ -12,6 +12,7 @@ Krótkie zasady wspólne i wybór obowiązkowej lektury są w [AGENTS.md](../../
 ## Specyfikacje
 
 - [Restauracja: interakcje, smażenie i plan przepisów](Restaurant/README.md)
+- [Trzy sceny restauracji i dziewięć wariantów lobby](Restaurant/Levels.md)
 - [Sterowanie PC, gamepad i mobile: podnoszenie, praca i dash](Restaurant/Controls.md)
 - [Kuchenka: reguły, konfiguracja i synchronizacja](Restaurant/Cooking.md)
 - [Składanie burgera: talerze, bułki i przepis](Restaurant/Assembly.md)

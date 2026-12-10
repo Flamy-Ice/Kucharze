@@ -147,8 +147,11 @@ public static class LobbySceneSetup
     public static void BuildLobbyTest()
     {
         Validate();
-        OnlineTestBuildQueue.Request(Report, new[] { LobbyPath, RoundPath }, "KucharzeLobbyTest");
+        OnlineTestBuildQueue.Request(Report, LobbyBuildScenes(), "KucharzeLobbyTest");
     }
+
+    private static string[] LobbyBuildScenes() => EditorBuildSettings.scenes
+        .Where(scene => scene.enabled && scene.path != ProjectAssetPaths.MenuScene).Select(scene => scene.path).ToArray();
 
     private static void BuildLobby(GameObject connectionPrefab)
     {
@@ -258,7 +261,7 @@ public static class LobbySceneSetup
         Preview();
         var result = BuildPipeline.BuildPlayer(new BuildPlayerOptions
         {
-            scenes = new[] { LobbyPath, RoundPath },
+            scenes = LobbyBuildScenes(),
             locationPathName = Path.Combine(Directory.GetCurrentDirectory(), "TestBuild", "LobbyTest.exe"),
             target = BuildTarget.StandaloneWindows64,
             options = BuildOptions.Development

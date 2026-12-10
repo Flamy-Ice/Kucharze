@@ -14,5 +14,14 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Project/Placeholders/Scenes/Development/Kuba.unity
     guid: be84c6ad8c0baf54eb4c7ebc0891e515
+  - enabled: 1
+    path: Assets/Project/Scenes/Levels/burgerlevels.unity
+    guid: e478f941dbfb53543adfc85b576a9e84
+  - enabled: 1
+    path: Assets/Project/Scenes/Levels/pizzalevels.unity
+    guid: b63cd4f15dd57cd4e9e399353ef9f102
+  - enabled: 1
+    path: Assets/Project/Scenes/Levels/kebablevels.unity
+    guid: 7f6972b14c5a47a4ba376550947e599f
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}

@@ -1,12 +1,6 @@
 Main Menu
-    Sprawdzenie z każdym czy jest git
     Mati
         Music
-    Ada
-        Buttons
-            Host Game
-            Join Game
-            Cancel
 
 Lobby
     Kto robi lobby? (Tutorial Level do każdego dania)
@@ -14,7 +8,6 @@ Lobby
     Sprawdzenie z każdym czy jest git
 
 Pause Menu
-    Dzwieki?
     Do zrobienia, chyba?
     Recipes
         Ikony

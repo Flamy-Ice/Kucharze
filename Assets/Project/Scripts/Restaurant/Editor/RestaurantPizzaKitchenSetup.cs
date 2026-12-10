@@ -80,6 +80,7 @@ public static class RestaurantPizzaKitchenSetup
             if (name == "PizzaDiningTable") RestaurantInteractionSetup.SetReference(contents.GetComponent<RestaurantDiningTable>(), "dining",
                 AssetDatabase.LoadAssetAtPath<RestaurantDiningDefinition>(Root + "/Definitions/PizzaDining.asset"));
             SpreadAnywhere(contents);
+            RestaurantCounterWrappingSetup.Configure(contents);
             PrefabUtility.SaveAsPrefabAsset(contents, path);
         }
         finally { PrefabUtility.UnloadPrefabContents(contents); }

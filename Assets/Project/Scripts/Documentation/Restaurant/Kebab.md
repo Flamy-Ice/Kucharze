@@ -1,6 +1,6 @@
 # Kebab — oba przepisy
 
-Scena `Assets/Project/Placeholders/Scenes/Restaurant/Kebab.unity` jest osobnym przykładem ostrych i magicznych kebabów. Zachowuje kamerę, 48 przylegających kafelków, ściany, jednego lokalnego Playera i punkt trzymania z pozostałych przykładów. Burger i Pizza mają własne wyposażenie. Lobby, warianty 3/5/7 minut i nagrody pozostają osobnym etapem.
+Scena `Assets/Project/Placeholders/Scenes/Restaurant/Kebab.unity` pozostaje osobnym przykładem ostrych i magicznych kebabów z lokalną postacią. Grywalna restauracja online jest w `Assets/Project/Scenes/Levels/kebablevels.unity`: sala, kuchnia, wydawka, kolejka, zlew, 10 talerzy i cztery spawny. Pola 7–9 lobby wybierają warianty 3/5/7 minut tej samej sceny. Parametry i instrukcja edycji: [Levels.md](Levels.md). Nagród nie dodano.
 
 ## Jak grać
 
@@ -10,7 +10,7 @@ PC: WASD, E podnoszenie, F praca, Spacja dash. Na padzie: A/Cross podnoszenie, p
 2. Przy sąsiednim MeatSpit przytrzymaj interakcję przez 1 s pracy. Mięso jest już upieczone; czynność zbiera porcję z rusztu. Po zakończeniu trafia od razu do pustych rąk albo łączy się z trzymaną tortillą, także z sałatką. Nie trzeba klikać drugi raz. Tortilla zachowuje tożsamość; niepasujący przedmiot i tortilla mająca już mięso nie pozwalają zacząć zbierania. Ruszt odnawia następną porcję. Jedna osoba zbiera naraz.
 3. Dodaj mięso i sałatkę ze źródła SaladSupply do tortilli. Mięso i sałatka mogą być dodane w obu kolejnościach i przy dowolnym ustawieniu ręce/blat. Wynik zostaje na blacie; nie można dodać składnika drugi raz ani zastąpić zajętego miejsca innym jedzeniem.
 4. Dla ostrego kebaba odłóż pełną tortillę na HotSauceStation i pracuj przez 1 s jak wcześniej. Dla magicznego pobierz czekoladę z samodzielnej toalety przyciskiem podnoszenia, przygotuj porcję na blacie przez 0,5 s, połącz z tortillą zawierającą mięso i sałatkę, a następnie polewaj przez 0,5 s. Nie można doprawić niepełnej tortilli, użyć surowej czekolady ani dodać drugiego sosu. Toaleta nie przechowuje potraw.
-5. Zwiń doprawioną tortillę przez 1 s na KebabCounter albo na stanowisku ostrego sosu. Po polaniu czekoladą na blacie dalsze trzymanie przycisku może płynnie rozpocząć zwijanie. Toaleta jest wyłącznie źródłem składnika, nie powierzchnią do zwijania.
+5. Zwiń doprawioną tortillę przez 1 s na dowolnym interaktywnym blacie, także wydawce lub stanowisku przygotowania. Nie ma specjalnej deski ani innego modelu blatu kebabowego. Po polaniu czekoladą na blacie dalsze trzymanie przycisku może płynnie rozpocząć zwijanie. Niepełnej tortilli nie można zawinąć. Źródła składników, toaleta, kuchenki/ogrzewacze, zlew i stoły gości zachowują swoje role.
 6. Ostry kebab włóż do KebabWarmer po lewej: 3 s do gotowości, kolejne 2 s do spalenia. Czekoladowy włóż do fioletowego MagicCauldron po prawej: 4 s do gotowości, kolejna 1 s do przekombinowania (OVERENCHANTED). Niewłaściwe urządzenie tylko przechowuje danie. Oba przechowują także inne przedmioty bez grzania. Zdjęcie zeruje licznik, zachowując aktualny stan.
 7. Gotowy kebab połącz z czystym talerzem i podaj przy stoliku zgodnie z zamówieniem. Pusty talerz można przynieść do dania albo dodać ze stojaka. Przypalone/przekombinowane można położyć na talerzu, ale gość ich nie zje. Surowe, niezwinięte i niepełne dania nie pasują do zamówienia.
 8. Gość je przez 4 s i zostawia ten sam brudny talerz. Zabierz, umyj przez 3 s w KebabSink, odbierz i zwróć do KebabPlateRack. Wspólna pula wynosi 10 sztuk. Śmietnik usuwa jedzenie; wyrzucenie dania na prawdziwym talerzu pozostawia brudny talerz do umycia.
@@ -20,6 +20,8 @@ Przykład obsługuje łącznie 4 gości, naprzemiennie oba kebaby. To liczba ca�
 ## Dane i architektura
 
 `Project/Gameplay/Restaurant/Kebab/Definitions/` zawiera przedmioty, przepisy i definicje wyposażenia kafelków; modele zastępcze są w `Project/Placeholders/Restaurant/Kebab/Prefabs/`. Czasy można zmieniać na ScriptableObjects:
+
+`RestaurantCounterWrappingSetup` dopisuje istniejący KebabWrapping do profili siedmiu typów zwykłych blatów. Nie zastępuje głównych przepisów: wałkowanie, krojenie, ugniatanie, rozsmarowywanie, matcha i sos nadal korzystają z własnych profili. Nowe blaty tworzone przez istniejące generatory zachowują tę konfigurację; własny prefab wymaga RestaurantStation i RestaurantPreparationStation z KebabWrapping w Additional Preparations. Runtime nadal korzysta z istniejącego wspólnego systemu pracy i jego adapterów sieciowych.
 
 | Definicja | Przekształcenie |
 |---|---|

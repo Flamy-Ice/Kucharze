@@ -1,6 +1,6 @@
-# BurgerRestaurant — trzyminutowa obsługa
+﻿# BurgerRestaurant — trzyminutowa obsługa
 
-Zmiana dotyczy BurgerRestaurant. Pozostałe przykłady Burger/Pizza/Kebab zachowują dawny harmonogram i automatyczne ujawnianie zamówień. Nowa scena nadal jest przykładem autorskim, nie jest podłączona do wyboru poziomów lobby.
+Pętla działa w `burgerlevels`, `pizzalevels` i `kebablevels`, bez lokalnych postaci; wejście odbywa się przez lobby dla 2–4 graczy. Dziewięć pól wybiera [profile 3/5/7 minut](Levels.md), korzystając z trzech scen. Wartości poniżej opisują bazowy wariant burgerowy 3 min. Przykłady Burger/Pizza/Kebab w Placeholders zachowują dawny harmonogram i automatyczne ujawnianie zamówień.
 
 ## Przebieg
 
@@ -17,11 +17,11 @@ Wyczerpanie cierpliwości kolejki, oczekiwania na zebranie zamówienia lub na je
 
 ## Ustawienia i architektura
 
-- **Project > Gameplay > Restaurant > BurgerRestaurant > ServiceTiming**: Arrival Seconds — odstęp przyjść; Thinking Seconds, Order Patience Seconds, Food Patience Seconds, Eating Seconds i Queue Patience Seconds — czasy etapów.
-- W Hierarchy rozwiń HUD restauracji, potem **Safe Area > Service HUD > Clock panel > Countdown Timer > Duration Seconds = 180**.
+- **Project > Gameplay > Restaurant > Levels > Burger3MinutesTiming** (albo odpowiedni wariant): Arrival Seconds — odstęp przyjść; Thinking Seconds, Order Patience Seconds, Food Patience Seconds, Eating Seconds i Queue Patience Seconds — czasy etapów.
+- **Burger3Minutes > Duration Seconds = 180** określa czas wariantu. Wartość Duration Seconds na CountdownTimer w scenie jest ustawieniem awaryjnym; wybrany profil nadpisuje ją przy starcie.
 - **ServiceDiningTable.asset/prefab** zachowuje profil podczas odbudowy kafelków. Markery kolejki edytuje się pod Outside Waiting Area.
 - RestaurantServiceDefinition przechowuje parametry, RestaurantDiningTable prowadzi pojedynczy stolik, RestaurantServiceShift przyjścia/kolejkę/koniec zmiany, a CountdownTimer sam zegar. QueueView, DiningView i ServiceHud tylko prezentują stan. Wyłączenie Shift zatrzymuje jego zegar i stanowiska, ponowne włączenie wznawia niezakończoną zmianę.
 - Stare wartości enumu faz 0–3 pozostały zachowane, nowe dopisano na końcu. Null profilu zachowuje stare reguły. Station.ServiceStopped blokuje reguły i symulację po końcu, zachowując oddzielnie autorytet adaptera.
-- DiningServiceNetwork replikuje kolejkę, zegar i wynik; StationNetwork fazy i postęp stolika, a istniejący RPC pracy waliduje zebranie zamówienia na serwerze. Nowy format wymaga zgodnych buildów wszystkich peerów. Samo przygotowanie adapterów nie oznacza przetestowania sceny online.
+- DiningServiceNetwork replikuje kolejkę, zegar i wynik; StationNetwork fazy i postęp stolika, a istniejący RPC pracy waliduje zebranie zamówienia na serwerze. Serwer rozpoczyna zmianę po zakończeniu wspólnego ładowania przez LobbySession; czas klientów nie ucieka podczas ładowania. Nowy zestaw komponentów LobbyPlayer wymaga zgodnych buildów wszystkich peerów. Faktycznie wykonane testy są w Validation.md.
 
 Inspiracja etapami obsługi: [PlateUp Wiki — patience stages](https://wiki.plateupgame.com/Decorations). Nasze wartości czasów i prosty wspólny budżet kolejki są lokalnym balansem; nie kopiują wszystkich modyfikatorów PlateUp, grup, pogody ani kart.

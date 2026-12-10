@@ -49,7 +49,9 @@ Na pustym polu powstaje kopia kafelka. Na zajętym polu zastępowane są jego po
 
 Wschodnia krawędź pola (0,0) i zachodnia krawędź pola (1,0) mają jeden wspólny adres. Wystarczy skonfigurować ścianę z jednej strony. Wybranie tej samej definicji po obu stronach nadal tworzy tylko jeden prefab. Dwie różne definicje na tej samej krawędzi dają ostrzeżenie; rozstrzygnięcie jest stałe: pierwszeństwo ma pierwszy kafelek w Hierarchy. Usuń sprzeczne ustawienie albo ustaw ten sam typ po obu stronach.
 
-Odcinki są umieszczane na wspólnych końcach krawędzi, również przy narożnikach. Długość dopasowuje się do pola; wysokość i grubość pozostają cechą prefabu. System nie dodaje automatycznie drzwi ani rozbudowanych wariantów narożników.
+Odcinki są umieszczane na wspólnych końcach krawędzi, również przy narożnikach. Długość dopasowuje się do pola; wysokość i grubość grafiki pozostają cechą modelu. Kolizja ma wspólne wymiary opisane poniżej. System nie dodaje automatycznie drzwi ani rozbudowanych wariantów narożników.
+
+Grafika ścian może mieć różną wysokość, ale kolizja jest wspólna dla każdego typu: pojedynczy BoxCollider od podłogi do **2,48 m**, o grubości **0,22 m** (obrys najwyższej bieżącej ściany razem z nakładką). Długość bariery wypełnia dokładnie krawędź pola. Dotychczasowe collidery modelu są wyłączane; podgląd i zapis automatycznie odtwarzają pełną barierę także dla nowych definicji, obrotów i zmiany Cell Size. Nie usuwaj ściany z pola, jeśli ma ono pozostać zablokowane; niska grafika nie tworzy przejścia. Otwarte krawędzie bez definicji nadal pozostają przejściami. `RestaurantWallCollisionAuthoring` wykonuje to wyłącznie w edytorze; build używa zapisanych colliderów.
 
 ## Tworzenie kolejnego poziomu
 

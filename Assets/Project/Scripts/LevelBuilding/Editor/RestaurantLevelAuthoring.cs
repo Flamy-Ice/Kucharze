@@ -17,6 +17,7 @@ public static class RestaurantLevelAuthoring
     private static double nextUpdate;
     private static bool rebuilding;
     private static int pendingUndoGroup = -1;
+    public static event Action<RestaurantGrid, bool> SceneryRebuilt;
 
     static RestaurantLevelAuthoring()
     {
@@ -76,7 +77,7 @@ public static class RestaurantLevelAuthoring
 
     public static string Signature(RestaurantGrid grid)
     {
-        var text = new StringBuilder("restaurant-v1|");
+        var text = new StringBuilder("restaurant-v2|");
         text.Append(grid.CellSize.ToString("R", System.Globalization.CultureInfo.InvariantCulture));
         text.Append('|').Append(grid.GeneratedWalls != null ? grid.GeneratedWalls.childCount : -1);
         foreach (RestaurantTile tile in Tiles(grid))
@@ -189,7 +190,9 @@ public static class RestaurantLevelAuthoring
                 Vector3 scale = pair.Value.Prefab.transform.localScale;
                 scale.x *= grid.CellSize / pair.Value.AuthoredLength;
                 Place(wall, pair.Key.Center(grid.CellSize), Quaternion.Euler(0, pair.Key.AlongZ ? 90 : 0, 0), scale, recordUndo);
+                RestaurantWallCollisionAuthoring.Apply(wall, grid.CellSize, recordUndo);
             }
+            SceneryRebuilt?.Invoke(grid, recordUndo);
             grid.BakedSignature = Signature(grid);
             EditorUtility.SetDirty(grid);
             EditorSceneManager.MarkSceneDirty(grid.gameObject.scene);

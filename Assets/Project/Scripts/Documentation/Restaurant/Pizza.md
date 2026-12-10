@@ -1,6 +1,6 @@
 # Pizza — kompletna pętla dań
 
-`Assets/Project/Placeholders/Scenes/Restaurant/Pizza.unity` zawiera margheritę i pizzę z czekoladą, gości, stół z krzesłami oraz obieg 10 talerzy. Burger pozostaje osobnym przykładem. Lobby, warianty czasowe i punktacja czekają na zakończenie wszystkich dań.
+`Assets/Project/Placeholders/Scenes/Restaurant/Pizza.unity` pozostaje przykładem autorskim obu dań. Grywalna restauracja online jest w `Assets/Project/Scenes/Levels/pizzalevels.unity`: sala, kuchnia, wydawka, kolejka i obieg 10 talerzy. Pola 4–6 lobby wybierają warianty 3/5/7 minut tej samej sceny. Parametry i instrukcja edycji: [Levels.md](Levels.md). Punktacji nie dodano.
 
 ## Jak grać
 

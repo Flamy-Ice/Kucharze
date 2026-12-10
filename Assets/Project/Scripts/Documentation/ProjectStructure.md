@@ -10,6 +10,7 @@ Assets/
     Gameplay/
       LevelBuilding/Definitions/
       Restaurant/              # Definicje przedmiotów, przepisów, stacji i animacje
+        Levels/                # 9 wariantów 3/5/7 min, profile tempa i definicje stolików obsługi
         BurgerRestaurant/      # Podłogi, ściana i konfiguracja trzyminutowej obsługi
         Pizza/Definitions/
         Kebab/Definitions/
@@ -34,10 +35,11 @@ Assets/
         Restaurant/            # InteractionPlayer i lista prefabów testowych
         Legacy/                # Starszy OnlinePlayer i jego lista
       Scenes/
-        Restaurant/            # Burger.unity, BurgerRestaurant.unity, Pizza.unity, Kebab.unity
+        Restaurant/            # Burger.unity, Pizza.unity, Kebab.unity — przykłady autorskie
         Networking/            # Przykłady online i wcześniejsze testy
-        Development/           # Kuba.unity, obecny szablon poziomu w buildzie
+        Development/           # Kuba.unity — wcześniejszy szablon
       ReferenceCaptures/       # Zachowane wcześniejsze zrzuty/referencje
+    Scenes/Levels/             # burgerlevels, pizzalevels, kebablevels — 9 wariantów lobby
     Scenes/Debug/
       Kuba/                    # Main Menu.unity i Lobby.unity
       Ada/, Mati/, Szymon/      # Niezmienione sceny współpracowników
@@ -65,7 +67,7 @@ Placeholder oznacza tymczasowy model, materiał albo scenę testową, nie niedok
 - Generatory korzystają ze wspólnych stałych w `Scripts/Editor/ProjectStructure/ProjectAssetPaths.cs`. Przy zmianie ścieżek aktualizuj też tekstowe odwołania, listę scen i dokumentację. Przenoś assety razem z `.meta` przez Unity.
 - Żądania i raporty technicznych testów trafiają do systemowego `%TEMP%`, zamiast zaśmiecać folder skryptów.
 
-Audyt jest wykazem zależności, nie automatycznym dowodem zbędności. Profile buildu, źródłowe animacje, paleta materiałów oraz definicje dawnych generatorów mogą nie mieć konsumenta w scenie. Nie usunięto ich. Zachowane starsze definicje pizzy służą zgodności zapisanych konfiguracji. Szczegóły w raporcie; wykonane testy w [Movement/Validation.md](Movement/Validation.md).
+Audyt obejmuje sceny, dane, prefaby, materiały i kod generatorów; sam brak obiektu w scenie nie oznacza zbędności. Counter/Sink/Stove w LevelBuilding są nadal używane jako szablony budowania stanowisk. Pięć wycofanych stanowisk pizzy i ich osierocone definicje usunięto po sprawdzeniu konsumentów; zachowano używane placeholdery oraz zasoby bibliotek i narzędzi. `ProjectPrefabUsageAudit` tworzy tymczasowy wykaz zależności, a `RestaurantUnusedAssetsCleanup` sprawdza każdą usuwaną referencję. Wykonane testy są w [Movement/Validation.md](Movement/Validation.md).
 
 ## Android
 

@@ -131,7 +131,8 @@ public static class RestaurantPizzaSetup
                     var view = instance.AddComponent<RestaurantPreparationView>(); settings = new SerializedObject(view);
                     settings.FindProperty("progressLabel").stringValue = "ROLLING"; settings.ApplyModifiedPropertiesWithoutUndo();
                 }
-                instance.AddComponent<RestaurantItemView>(); prefab = PrefabUtility.SaveAsPrefabAsset(instance, path);
+                instance.AddComponent<RestaurantItemView>(); RestaurantCounterWrappingSetup.Configure(instance);
+                prefab = PrefabUtility.SaveAsPrefabAsset(instance, path);
             }
             finally { UnityEngine.Object.DestroyImmediate(instance); }
         }

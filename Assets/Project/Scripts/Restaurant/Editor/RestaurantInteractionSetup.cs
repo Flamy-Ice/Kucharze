@@ -147,6 +147,7 @@ public static class RestaurantInteractionSetup
             settings.FindProperty("suppliedIngredient").objectReferenceValue = supply ? catalog.Find(1) : null;
             settings.ApplyModifiedPropertiesWithoutUndo();
             root.AddComponent<RestaurantItemView>();
+            RestaurantCounterWrappingSetup.Configure(root);
             prefab = PrefabUtility.SaveAsPrefabAsset(root, path);
             Object.DestroyImmediate(root);
         }

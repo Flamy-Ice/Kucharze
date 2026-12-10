@@ -14,6 +14,9 @@ namespace ModularMovement
         [SerializeField] private CountdownTimer timer;
         [SerializeField] private RestaurantDiningDefinition dining;
         [SerializeField] private RestaurantServiceDefinition service;
+        [SerializeField] private RestaurantLevelVariant defaultVariant;
+        private RestaurantLevelVariant appliedVariant;
+        public RestaurantLevelVariant Variant => appliedVariant != null ? appliedVariant : defaultVariant;
         private RestaurantDiningTable[] tables = Array.Empty<RestaurantDiningTable>();
         private readonly Queue<int> queue = new Queue<int>();
         private readonly List<RestaurantStation> stations = new List<RestaurantStation>();
@@ -52,6 +55,7 @@ namespace ModularMovement
         public void Begin()
         {
             if (started || !HasAuthority || timer == null || service == null || dining == null) return;
+            if (Variant != null) ConfigureVariant(Variant);
             started = true; untilArrival = service.FirstArrivalSeconds; QueueSeconds = service.QueuePatienceSeconds;
             stations.Clear();
             foreach (var table in tables) if (table != null) table.GuestLost -= Lost;
@@ -64,7 +68,17 @@ namespace ModularMovement
                 }
             sceneTables.Sort((a, b) => a.transform.position.z.CompareTo(b.transform.position.z));
             tables = sceneTables.ToArray(); foreach (var table in tables) table.GuestLost += Lost;
-            timer.RestartTimer(); Changed?.Invoke();
+            if (Variant != null) timer.RestartTimer(Variant.DurationSeconds); else timer.RestartTimer();
+            Changed?.Invoke();
+        }
+        public bool ConfigureVariant(RestaurantLevelVariant variant)
+        {
+            if (started || variant == null || variant.Service == null) return false;
+            appliedVariant = variant; service = variant.Service;
+            foreach (var station in RestaurantStation.Active)
+                if (station.gameObject.scene == gameObject.scene && station.TryGetComponent(out RestaurantDiningTable table))
+                    table.ConfigureService(service);
+            return true;
         }
         private void Update() => Advance(Time.deltaTime);
         internal void Advance(float seconds)

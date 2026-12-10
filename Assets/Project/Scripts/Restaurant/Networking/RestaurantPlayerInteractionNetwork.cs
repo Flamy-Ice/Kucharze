@@ -1,6 +1,7 @@
 #if KUCHARZE_ONLINE
 using Unity.Netcode;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 namespace ModularMovement
 {
@@ -26,6 +27,7 @@ namespace ModularMovement
         }
         public override void OnNetworkSpawn()
         {
+            SceneManager.activeSceneChanged += SceneChanged;
             carrier.SetAuthority(IsServer);
             if (IsServer)
             {
@@ -41,6 +43,13 @@ namespace ModularMovement
         private void PublishWorking() => working.Value = preparation != null && preparation.IsWorking;
         private void WorkingChanged(bool previous, bool current) { if (preparation != null) preparation.ApplyWorking(current); }
         private void Publish() => held.Value = new RestaurantItemNetworkState(carrier.Item);
+        private void SceneChanged(Scene previous, Scene current)
+        {
+            // The same network player survives level changes; food belongs to the restaurant being left.
+            if (!IsServer) return;
+            if (preparation != null) preparation.CancelAuthoritative();
+            carrier.ApplyReplica(default);
+        }
         private void Changed(RestaurantItemNetworkState previous, RestaurantItemNetworkState current) => carrier.ApplyReplica(current.Resolve(carrier.Catalog));
         public void RequestInteraction(RestaurantStation station)
         {
@@ -88,6 +97,7 @@ namespace ModularMovement
         }
         public override void OnNetworkDespawn()
         {
+            SceneManager.activeSceneChanged -= SceneChanged;
             carrier.ItemChanged -= Publish;
             held.OnValueChanged -= Changed;
             working.OnValueChanged -= WorkingChanged;

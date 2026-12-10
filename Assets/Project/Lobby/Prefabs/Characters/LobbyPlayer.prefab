@@ -3284,6 +3284,7 @@ Transform:
   m_Children:
   - {fileID: 6244204364542790521}
   - {fileID: 2569813870878917782}
+  - {fileID: 776010643346284216}
   m_Father: {fileID: 1322784274792731304}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!95 &5330294180848315486
@@ -4755,6 +4756,16 @@ GameObject:
   - component: {fileID: 1953151865872139066}
   - component: {fileID: 8093450076496892251}
   - component: {fileID: 3097911905356492905}
+  - component: {fileID: 8370804348199790943}
+  - component: {fileID: 6034447095156705512}
+  - component: {fileID: 7935914533605826610}
+  - component: {fileID: 8194977470033415424}
+  - component: {fileID: 7905616721534580721}
+  - component: {fileID: 7181202467343225632}
+  - component: {fileID: 8100313461714035374}
+  - component: {fileID: 3730675866114555748}
+  - component: {fileID: 822647200219897940}
+  - component: {fileID: 2592156749830250896}
   m_Layer: 0
   m_Name: LobbyPlayer
   m_TagString: Untagged
@@ -4947,6 +4958,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: PlayerMovementSystem3D::ModularMovement.PlayerMotor
   movingSpeedThreshold: 0.2
+  contactPushSpeed: 2
 --- !u!114 &3690475942304139750
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4960,7 +4972,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: PlayerMovementSystem3D::ModularMovement.PlayerRotation
   modelTransform: {fileID: 3123226337691015705}
-  rotationSpeed: 800
+  rotationSpeed: 1080
   finishRotationWhenStopped: 0
 --- !u!114 &3834926401670242367
 MonoBehaviour:
@@ -5051,6 +5063,8 @@ MonoBehaviour:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+  pushSpeed: 8
+  pushDuration: 0.4
 --- !u!114 &4566492681996566580
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5225,6 +5239,136 @@ MonoBehaviour:
   label: {fileID: 4150874306586983937}
   lobbyScene: Assets/Project/Scenes/Debug/Kuba/Lobby.unity
   offset: {x: 0, y: 2.3, z: 0}
+--- !u!114 &8370804348199790943
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3654469577720293921}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e6e7045f525d32a4db728d393f253f24, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ModularMovement.RestaurantCarrier
+  catalog: {fileID: 11400000, guid: 1c5355648e745c94aadd19a4c52f3dc7, type: 2}
+  interactionRange: 2.4
+  carryPoint: {fileID: 776010643346284216}
+  carryOffset: {x: 0, y: 0.12, z: 0.85}
+--- !u!114 &6034447095156705512
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3654469577720293921}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: beb9aa951d2b43a4b956af298518a919, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ModularMovement.RestaurantPreparationAction
+--- !u!114 &7935914533605826610
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3654469577720293921}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 18dd7500c6b12df4097b9eeb5fe32421, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ModularMovement.RestaurantInteractionController
+--- !u!114 &8194977470033415424
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3654469577720293921}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 635e963fb9854c84bb981bb3ea07a2f8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ModularMovement.RestaurantInteractionInput
+  keyboardBinding: <Keyboard>/e
+  workKeyboardBinding: <Keyboard>/f
+--- !u!114 &7905616721534580721
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3654469577720293921}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e6bc7a70400bc74c87123cbb81e3813, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ModularMovement.RestaurantItemView
+--- !u!114 &7181202467343225632
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3654469577720293921}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 15d81538e99e06940b1825c3e93e5a23, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ModularMovement.RestaurantCarryAnimation
+  blendSeconds: 0.12
+--- !u!114 &8100313461714035374
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3654469577720293921}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e71d5a745599d73498c4d9464c79c2ce, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ModularMovement.RestaurantPreparationAnimation
+--- !u!114 &3730675866114555748
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3654469577720293921}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4a19a6583bc60d7488c2822f2b7e9b2f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ModularMovement.RestaurantTargetHighlight
+  highlightMaterial: {fileID: 2100000, guid: b26a6f1be2adb5142ab44454aa53d453, type: 2}
+  highlightColor: {r: 1, g: 0.85, b: 0.2, a: 1}
+--- !u!114 &822647200219897940
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3654469577720293921}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0d5b2a1386d7eec43b99796aad819d20, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ModularMovement.RestaurantPlayerInteractionNetwork
+  ShowTopMostFoldoutHeaderGroup: 1
+--- !u!114 &2592156749830250896
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3654469577720293921}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1736f2f37e8df0642a07894eb67f7143, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ModularMovement.RestaurantCameraTarget
 --- !u!1 &3657231593660941146
 GameObject:
   m_ObjectHideFlags: 0
@@ -8968,6 +9112,37 @@ Transform:
   - {fileID: 4602480435130954486}
   m_Father: {fileID: 7069657522187555006}
   m_LocalEulerAnglesHint: {x: -90, y: 167.53748, z: 0}
+--- !u!1 &6772736696645653199
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 776010643346284216}
+  m_Layer: 0
+  m_Name: CarryPoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &776010643346284216
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6772736696645653199}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 1.263158, z: 0.75892866}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 3123226337691015705}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &6827040568405829455
 GameObject:
   m_ObjectHideFlags: 0

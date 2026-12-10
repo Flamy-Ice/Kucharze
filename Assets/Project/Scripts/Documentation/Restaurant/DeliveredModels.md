@@ -1,4 +1,4 @@
-# Dostarczone modele restauracji
+﻿# Dostarczone modele restauracji
 
 Podmiana 2026-12-09 używa źródłowych FBX z `Assets/Project/Models/Environment` i tekstur z `Assets/Project/textures`. Zachowano ich GUID-y oraz lokalizacje; nie zmieniano sceny zespołu Szymon ani geometrii modeli.
 
@@ -22,9 +22,38 @@ Usunięto stare blaty i dekoracje przy worku/toalecie oraz puste części starej
 - Stare bryły stołów i korpus lodówki zachowano jako potrzebne niewidoczne collidery. Worek i toaleta mają własne proste BoxCollidery dopasowane do modelu, bez dawnych blatów. Nie dodano colliderów siatkowych.
 - Wspólne prefaby mają historyczne ścieżki pod Placeholders; zawierają nadal m.in. tymczasowe krzesła i korpusy blatów. Dostarczona grafika pozostaje w Models i textures, a nowe materiały przy modelach. Nie przenoszono niezwiązanych assetów.
 
-## Edycja
+## Dostawa z 2026-12-10 — wspólny atlas
 
-1. Otwórz Burger, BurgerRestaurant, Pizza lub Kebab z `Project/Placeholders/Scenes/Restaurant` i uruchom Play. Dotychczasowe sterowanie i przepisy pozostają aktualne.
+Nową dostawę znaleziono w `Assets/Tutaj Wstawic Prosze`, obok dotychczasowego pustego `Assets/Project/Tutaj wstawic prosze`. Pliki przeniesiono przez AssetDatabase do Models/Environment z zachowaniem i sprawdzeniem GUID-ów. Oba foldery dostaw pozostają na miejscu.
+
+| Plik dostawy → obecny plik | Zastępuje | Poziomy |
+|---|---|---|
+| blat.fbx → Counter.fbx | Korpusy i powierzchnie robocze, także pod bułkami, talerzami, matchą i deskami | Burger, BurgerRestaurant, Pizza, Kebab |
+| zlew.fbx → Sink.fbx | Zlewy do mycia naczyń | Wszystkie restauracje |
+| kuchenka.fbx → GasStove.fbx | Kuchenki smażące mięso | Burger, BurgerRestaurant |
+| oven.fbx → PizzaOven.fbx | Piec pizzy oraz ogrzewacz kebaba | Pizza, Kebab |
+| cauldron.fbx → Cauldron.fbx | Magiczny kocioł, bez starego blatu i fioletowego walca | Kebab |
+| crate.fbx → ProduceCrate.fbx | Podstawy źródeł pomidorów i sałatki; składniki nadal widać na skrzynce | Pizza, Kebab |
+
+Atlas.png jest teraz RestaurantAtlas.png. Materiał Models/Environment/Materials/RestaurantAtlas.mat używa URP/Lit i jest przypisany także w importerach sześciu FBX. Drobny atlas ma Point filtering, Clamp i wyłączone mipmapy, aby zachować kolory palety bez przenikania sąsiednich pól. Nie zmieniano pikseli obrazu ani geometrii FBX.
+
+Zachowano identyfikatory prefabów/definicji, receptury, źródła, procesy gotowania i pulę talerzy. Fronty nowych szafek i urządzeń przy zewnętrznych ścianach skierowano do wnętrza kuchni. Blaty mają wysokość zgodną z dotychczasowymi punktami odkładania. Zlew uwzględnia wysokość kranu, piec/ogrzewacz komin. Kocioł stoi samodzielnie, a punkt jedzenia jest w jego misie (Y = 1,45 m). Przepisy pieca i ogrzewacza pozostają różne mimo wspólnego modelu. Dekoracje robocze, podłączone części stojaka i strumień matchy zachowano.
+
+Nie dodano logiki runtime. RestaurantAtlasModelsSetup korzysta z istniejącego dopasowania pivotów/modeli w RestaurantDeliveredModelsSetup; starsza integracja modeli ponownie nakłada atlasową warstwę, aby jej uruchomienie nie usuwało nowych blatów. ApplyBatch odbudowuje i zapisuje cztery sceny; bazowe Counter/Stove/Sink w LevelBuilding także mają dostarczoną grafikę. Dotychczasowy samodzielny worek mąki, toaleta jako źródło czekolady, kosz obrócony o 90° i stoły gości pozostają zachowane.
+
+Po audycie referencji usunięto siedem nieużywanych materiałów placeholderów: DarkWood, SignBoard, KebabChocolateStationSauce, KebabMagicLiquid, PizzaChocolatejug, PizzaChocolatelid i PizzaOvenSteel. Nie usuwano potrzebnych wrapperów z komponentami, kolizji, krzeseł ani modeli składników, dla których nie dostarczono zamienników.
+
+## Łączenie modułów kuchennych
+
+Blaty, kuchenki gazowe i zlewy mają powierzchnię roboczą dokładnie 2 × 2 m, wycentrowaną na polu siatki. Dopasowanie mierzy osobno siatkę powierzchni (`top_blank`, `top_sink`, `top_stove`), ponieważ wystające uchwyty zawyżają obrys całego modelu. Dzięki temu sąsiednie krawędzie stykają się także po obrocie o 90°. Wspólne korpusy mają wyrównaną wysokość; kran i palniki zachowują własną wysokość ponad blatem. Collidery powierzchni obejmują pełną szerokość pola. Nie zmieniono geometrii źródłowych FBX, odstępów siatki ani punktów odkładania.
+
+Przy budowaniu ciągu pozostaw **Cell Size = 2**, **Equipment Offset = (0,0,0)** i skalę siatki **(1,1,1)**. Dopuszczalne są wszystkie cztery orientacje. Worek, toaleta, kocioł, kosz i stół zachowują swój kształt; nie są kwadratowymi modułami kuchennymi. Zmiana Cell Size nie skaluje wyposażenia automatycznie. `RestaurantEquipmentFitValidation.ApplyAndValidateBatch` aktualizuje prefaby i cztery przykłady, a następnie sprawdza wymiary, wysokości i wszystkie obroty zapisanych modułów.
+
+## Edycja po podmianie
+
+KebabCounter używa teraz zwykłego dostarczonego modelu Counter bez wygenerowanej deski Wrapping board. Stare, nieużywane stanowiska Pizza CheeseCounter, TomatoCounter, SauceCounter, ChocolateSupply i ChocolateShakingCounter oraz ich definicje zostały usunięte; zastępują je PreparationCounter, zwykłe powierzchnie robocze i docelowa toaleta ChocolateCounter. Używane modele jedzenia, krzesła i inne potrzebne placeholdery pozostają do czasu dostarczenia zamienników.
+
+1. Przykłady Burger, Pizza i Kebab otwieraj z `Project/Placeholders/Scenes/Restaurant`. Sceny online to `Project/Scenes/Levels/burgerlevels.unity`, `pizzalevels.unity` i `kebablevels.unity`, uruchamiane przez lobby z co najmniej dwoma graczami. Warianty 3/5/7 minut korzystają z tych samych modeli. Dotychczasowe przepisy pozostają aktualne.
 2. Na kafelku wybieraj ten sam Equipment co wcześniej. Podgląd i zapis sceny używają już nowych prefabów.
 3. Prefab stanowiska można otworzyć dwuklikiem i obejrzeć **Delivered Model**. Komponent RestaurantStation nadal przechowuje konfigurację źródła lub powierzchni; materiały są na rendererach wewnątrz modelu.
 4. `RestaurantChocolateSupplySetup.ApplyBatch` konfiguruje aktualne receptury, aktualizuje tutoriale i uruchamia powtarzalną integrację modeli. `RestaurantDeliveredModelsSetup.ValidateBatch` sprawdza ponowne otwarcie czterech scen, kafelki, katalogi i materiały. Nie uruchamiaj migracji w trakcie własnej niezapisanej edycji.

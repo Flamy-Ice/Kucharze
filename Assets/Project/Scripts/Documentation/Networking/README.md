@@ -1,4 +1,4 @@
-# Pierwsza gra online — host i kod Relay
+﻿# Pierwsza gra online — host i kod Relay
 
 PlayerServerFrame przesyła RequestedHorizontalVelocity z PlayerMotorSnapshot, a PlayerPresentationFrame przesyła RequestedVelocity do animacji zdalnych graczy. Dzięki temu wybrany kierunek i normalne tempo animacji nie zmieniają się wskutek blokady ani ślizgania przy kolizji; rzeczywista prędkość i IsMoving nadal opisują fizyczny wynik ruchu. Żądania interakcji restauracji zawierają dodatkowo oczekiwaną tożsamość przedmiotu w rękach, aby odrzucać nieaktualne ponowienia zwrotu/pobrania. Zmienił się format danych: przed wspólnym testem zbuduj aktualną wersję dla wszystkich uczestników. Nie mieszaj wcześniejszych i nowych buildów.
 
@@ -23,7 +23,8 @@ Powyżej opisano ustalone wymagania. Zakres przygotowanego prototypu jest opisan
 Generator `Networking/Editor/Lobby/LobbySceneSetup.cs` korzysta ze wspólnych ścieżek w `Editor/ProjectStructure/ProjectAssetPaths.cs`. Main Menu i Lobby są w `Assets/Project/Scenes/Debug/Kuba/`, a używany w buildzie szablon Kuba w `Assets/Project/Placeholders/Scenes/Development/`. Funkcjonalne prefaby pozostają w `Assets/Project/Lobby/Prefabs/` i `Assets/Project/Gameplay/Prefabs/`; zastępcza oprawa i przykłady testowe są w `Assets/Project/Placeholders/`. Wcześniejsze testy sieciowe są w `Placeholders/Scenes/Networking/`; pełny podział opisuje [mapa folderów](../ProjectStructure.md).
 
 - `Lobby.unity`: cztery umeblowane pokoje wokół wspólnego korytarza i salonu, zielony pokój gotowości, oświetlenie oraz znaczniki. Oprawa znajduje się pod `LobbyPresentation`, a jej materiały w `Placeholders/Lobby/Materials/`.
-- `Kuba.unity`: obecna scena rozgrywki online, utworzona jako kopia OnlineTest bez jego NetworkManagera i z punktami wejścia do rozgrywki. Nie aktualizuje się automatycznie po zmianach sceny prototypowej.
+- `burgerlevels.unity`, `pizzalevels.unity`, `kebablevels.unity` w `Project/Scenes/Levels`: trzy restauracje bez lokalnych postaci i bez NetworkManagerów w scenach. Dziewięć pól wybiera warianty 3/5/7 minut; warianty rodziny współdzielą scenę. Cztery Chef Spawn są przypisane przez LobbyLayout. Zachowane postacie dostają własne punkty po wspólnym ładowaniu, a profil obsługi pochodzi z wybranego indeksu lobby. [Konfiguracja scen i profili](../Restaurant/Levels.md).
+- `Kuba.unity`: wcześniejsza scena testowa, zachowana w Development; nie jest obecnie przypisana do padów lobby.
 - `LobbyPlayer.prefab`: kopia gracza online z zachowanym ruchem i rigem, dopasowaną skalą grafiki, wydzielonymi materiałami stroju i pierścieniem przy stopach. `PlayerNetworkAppearance` otrzymuje od serwera paletę odpowiadającą pokojowi. Barwi właściwy renderer przez MaterialPropertyBlock, bez zmieniania wspólnego materiału innych graczy.
 - `LobbyCamera.prefab`: wspólna definicja projekcji, kadrowania i lokalnego profilu rysowania lobby.
 - `LobbySession.prefab`: ustawienia scen i pięciosekundowego oczekiwania.
@@ -91,12 +92,12 @@ Poniższe kroki pozostają instrukcją konfiguracji od początku. W tym projekci
 Do tego testu użyj jednego edytora i jednego aktualnego buildu (samodzielnego programu gry), z internetem. Kod używa osobnych profili Authentication „editor” oraz „player”. Nie uruchamiaj dwóch kopii tego samego buildu na jednym komputerze jako pierwszego testu — współdzielą profil „player”.
 
 1. Zapisz scenę i poczekaj na zakończenie kompilacji. Otwórz **File > Build Profiles**, wybierz **Windows**, następnie **Open Scene List**. Jeżeli profil ma własną listę, sprawdź jego listę zamiast wspólnej.
-2. Pierwsza włączona scena ma być **Assets/Project/Scenes/Debug/Kuba/Main Menu.unity**. Włączone muszą być też **Assets/Project/Scenes/Debug/Kuba/Lobby.unity** i **Assets/Project/Placeholders/Scenes/Development/Kuba.unity**. Pozostałe wpisy mogą zostać.
+2. Pierwsza włączona scena ma być **Assets/Project/Scenes/Debug/Kuba/Main Menu.unity**. Włączone muszą być też **Assets/Project/Scenes/Debug/Kuba/Lobby.unity** i **Assets/Project/Scenes/Levels/burgerlevels.unity**, **pizzalevels.unity** i **kebablevels.unity**. Pozostałe wpisy mogą zostać.
 3. Wybierz **Build** i nowy folder poza Assets, np. **Builds/MainMenuTest**. W tym teście nie używaj **Build Lobby Test** ani **Build Windows Test** — te narzędzia budują osobne sceny testowe z pominięciem Main Menu.
 4. W edytorze otwórz Main Menu, naciśnij **Play**, następnie w grze **Play > Host Game**. Oczekuj załadowania lobby, jednej postaci i kodu lobby.
 5. Uruchom .exe z nowego folderu buildu. Wybierz **Play**, wpisz kod hosta do **Lobby code** i kliknij **Join Game**. Oczekuj tego samego lobby i dwóch postaci w obu oknach.
 6. Przełączaj aktywne okno i poruszaj graczem. Każde okno ma sterować wyłącznie swoją postacią; pozycje obu postaci powinny być widoczne po obu stronach.
-7. Wejdź obiema postaciami do zielonego pokoju gotowości. Po wspólnych pięciu sekundach powinny przejść do rozgrywki. Sam host nie rozpoczyna gry. Wyjście jednej postaci ze strefy przed upływem czasu ma resetować odliczanie.
+7. Host wybiera pierwszy pad **Burger 3 min**, następnie wejdź obiema postaciami do zielonego pokoju gotowości. Po wspólnych pięciu sekundach powinny przejść do restauracji i różnych punktów startowych w kuchni. Sam host nie rozpoczyna gry. Wyjście jednej postaci ze strefy przed upływem czasu resetuje odliczanie.
 8. Rozłącz klienta, a następnie zakończ hostowanie i sprawdź reakcję pozostałego okna. Kolejne hostowanie tworzy nowy kod.
 
 Do testu z kolegą na drugim komputerze wyślij cały folder tego samego aktualnego buildu, najlepiej ZIP. Jedna osoba wybiera Host Game i podaje kod, druga Join Game. Jeśli host nie dostaje kodu, odczytaj komunikat Connection status i czerwony błąd Console. Sprawdź internet oraz **Edit > Project Settings > Services** — projekt musi być powiązany z właściwym Unity Cloud Project, z przygotowanym Relay/Authentication. Nie przebudowuj istniejącego lobby przez generator tylko po to, aby wykonać ten test.

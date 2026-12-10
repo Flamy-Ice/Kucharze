@@ -30,6 +30,10 @@ namespace ModularMovement
         public event Action Changed;
         public event Action<RestaurantDiningTable> GuestLost;
         public bool CanTakeOrder => isActiveAndEnabled && !Station.ServiceStopped && Phase == RestaurantDiningPhase.AwaitingOrder;
+        internal void ConfigureService(RestaurantServiceDefinition settings)
+        {
+            if (!HasGuest) service = settings;
+        }
         public bool TryTakeOrder(RestaurantCarrier carrier)
         {
             if (!CanTakeOrder || !Station.HasAuthority || carrier == null || !carrier.HasAuthority || !RestaurantInteractionRules.CanReach(carrier, Station)) return false;

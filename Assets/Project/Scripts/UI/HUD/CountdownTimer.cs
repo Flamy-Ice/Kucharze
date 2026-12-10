@@ -91,6 +91,13 @@ namespace ModularMovement
             lastDisplayedSeconds = -1;
             UpdateDisplay();
         }
+        // A restaurant may choose a new duration before starting its shared clock.
+        public void RestartTimer(float seconds)
+        {
+            if (!CanControlTimer || !float.IsFinite(seconds)) return;
+            durationSeconds = Mathf.Max(0, seconds);
+            RestartTimer();
+        }
 
         private void UpdateDisplay()
         {

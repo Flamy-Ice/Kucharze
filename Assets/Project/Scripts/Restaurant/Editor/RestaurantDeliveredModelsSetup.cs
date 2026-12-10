@@ -72,6 +72,7 @@ public static class RestaurantDeliveredModelsSetup
                 data.FindProperty("itemOffset").vector3Value = new Vector3(0, 1.25f, -.2f); data.ApplyModifiedPropertiesWithoutUndo();
             });
         AssetDatabase.SaveAssets();
+        RestaurantAtlasModelsSetup.ApplyIfAvailable();
         foreach (string path in Scenes)
         {
             var scene = EditorSceneManager.OpenScene(path);
@@ -109,18 +110,18 @@ public static class RestaurantDeliveredModelsSetup
         material.EnableKeyword("_METALLICSPECGLOSSMAP"); material.EnableKeyword("_OCCLUSIONMAP"); material.EnableKeyword("_NORMALMAP");
         EditorUtility.SetDirty(material); return material;
     }
-    private static void Edit(string path, Action<GameObject> edit)
+    internal static void Edit(string path, Action<GameObject> edit)
     {
         var root = PrefabUtility.LoadPrefabContents(path);
         try { edit(root); PrefabUtility.SaveAsPrefabAsset(root, path); }
         finally { PrefabUtility.UnloadPrefabContents(root); }
     }
-    private static void Collision(GameObject root, string name, Vector3 center, Vector3 size)
+    internal static void Collision(GameObject root, string name, Vector3 center, Vector3 size)
     {
         var collision = new GameObject(name, typeof(BoxCollider)); collision.transform.SetParent(root.transform, false);
         collision.transform.localPosition = center; collision.GetComponent<BoxCollider>().size = size;
     }
-    private static void Hide(GameObject root, params string[] names)
+    internal static void Hide(GameObject root, params string[] names)
     {
         foreach (string name in names)
         {
@@ -130,10 +131,10 @@ public static class RestaurantDeliveredModelsSetup
             var filter = part.GetComponent<MeshFilter>(); if (filter != null) Object.DestroyImmediate(filter);
         }
     }
-    private static void Model(GameObject root, string source, Material material, Vector3 size, Vector3 center, float yaw)
+    internal static void Model(GameObject root, string source, Material material, Vector3 size, Vector3 center, float yaw, string visualName = VisualName)
     {
-        var old = root.transform.Find(VisualName); if (old != null) Object.DestroyImmediate(old.gameObject);
-        var holder = new GameObject(VisualName); holder.transform.SetParent(root.transform, false);
+        var old = root.transform.Find(visualName); if (old != null) Object.DestroyImmediate(old.gameObject);
+        var holder = new GameObject(visualName); holder.transform.SetParent(root.transform, false);
         var model = (GameObject)PrefabUtility.InstantiatePrefab(Load<GameObject>(Models + "/" + source + ".fbx"), holder.transform);
         model.transform.localRotation = Quaternion.Euler(0, yaw, 0) * model.transform.localRotation;
         foreach (var renderer in model.GetComponentsInChildren<Renderer>(true)) renderer.sharedMaterials = Enumerable.Repeat(material, renderer.sharedMaterials.Length).ToArray();
@@ -142,7 +143,7 @@ public static class RestaurantDeliveredModelsSetup
         holder.transform.localScale = new Vector3(size.x / bounds.size.x, size.y / bounds.size.y, size.z / bounds.size.z);
         bounds = BoundsIn(root.transform, holder); holder.transform.localPosition += center - bounds.center;
     }
-    private static Bounds BoundsIn(Transform root, GameObject model)
+    internal static Bounds BoundsIn(Transform root, GameObject model)
     {
         var result = new Bounds(); bool found = false;
         foreach (var renderer in model.GetComponentsInChildren<Renderer>(true))

@@ -75,7 +75,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ModularMovement.LobbySession
   ShowTopMostFoldoutHeaderGroup: 1
   lobbyScene: Assets/Project/Scenes/Debug/Kuba/Lobby.unity
-  gameScene: Assets/Project/Placeholders/Scenes/Development/Kuba.unity
+  gameScene: Assets/Project/Scenes/Levels/burgerlevels.unity
   readySeconds: 5
 --- !u!114 &800000000017
 MonoBehaviour:
@@ -87,34 +87,44 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: de63e9a06f590714bb814ed2b8453f21, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ModularMovement.LobbyLevelSelection
+  ShowTopMostFoldoutHeaderGroup: 1
   levels:
-  - title: Level 1
-    scenePath: Assets/Project/Placeholders/Scenes/Development/Kuba.unity
+  - title: Burger 3 min
+    scenePath: Assets/Project/Scenes/Levels/burgerlevels.unity
     icon: {fileID: 0}
-  - title: Level 2
-    scenePath: Assets/Project/Placeholders/Scenes/Development/Kuba.unity
+    variant: {fileID: 11400000, guid: 174edee7e9a14f340a84666850344b82, type: 2}
+  - title: Burger 5 min
+    scenePath: Assets/Project/Scenes/Levels/burgerlevels.unity
     icon: {fileID: 0}
-  - title: Level 3
-    scenePath: Assets/Project/Placeholders/Scenes/Development/Kuba.unity
+    variant: {fileID: 11400000, guid: 589bfe45f92b33f49998a1722c43fdd0, type: 2}
+  - title: Burger 7 min
+    scenePath: Assets/Project/Scenes/Levels/burgerlevels.unity
     icon: {fileID: 0}
-  - title: Level 4
-    scenePath: Assets/Project/Placeholders/Scenes/Development/Kuba.unity
+    variant: {fileID: 11400000, guid: 1bcb6345e5b514e41b8b605b137c99d9, type: 2}
+  - title: Pizza 3 min
+    scenePath: Assets/Project/Scenes/Levels/pizzalevels.unity
     icon: {fileID: 0}
-  - title: Level 5
-    scenePath: Assets/Project/Placeholders/Scenes/Development/Kuba.unity
+    variant: {fileID: 11400000, guid: 1936cfc6c93625844b0193df34d6b7d5, type: 2}
+  - title: Pizza 5 min
+    scenePath: Assets/Project/Scenes/Levels/pizzalevels.unity
     icon: {fileID: 0}
-  - title: Level 6
-    scenePath: Assets/Project/Placeholders/Scenes/Development/Kuba.unity
+    variant: {fileID: 11400000, guid: a253cb90eaeb8724bb279affaf397cad, type: 2}
+  - title: Pizza 7 min
+    scenePath: Assets/Project/Scenes/Levels/pizzalevels.unity
     icon: {fileID: 0}
-  - title: Level 7
-    scenePath: Assets/Project/Placeholders/Scenes/Development/Kuba.unity
+    variant: {fileID: 11400000, guid: 53c5c741ad9243c48ac6c8dd74a198a1, type: 2}
+  - title: Kebab 3 min
+    scenePath: Assets/Project/Scenes/Levels/kebablevels.unity
     icon: {fileID: 0}
-  - title: Level 8
-    scenePath: Assets/Project/Placeholders/Scenes/Development/Kuba.unity
+    variant: {fileID: 11400000, guid: 1440e27d1b0812e439f307559d4cfc4b, type: 2}
+  - title: Kebab 5 min
+    scenePath: Assets/Project/Scenes/Levels/kebablevels.unity
     icon: {fileID: 0}
-  - title: Level 9
-    scenePath: Assets/Project/Placeholders/Scenes/Development/Kuba.unity
+    variant: {fileID: 11400000, guid: 21e1e3ac2ef7b9946bd8ec434542a7f7, type: 2}
+  - title: Kebab 7 min
+    scenePath: Assets/Project/Scenes/Levels/kebablevels.unity
     icon: {fileID: 0}
+    variant: {fileID: 11400000, guid: eb9d7d2cf2b780c47b1884e552ccab5f, type: 2}
   selectionHoldSeconds: 0

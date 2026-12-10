@@ -3022,7 +3022,7 @@ MonoBehaviour:
   cell: {x: 0, y: 2}
   floor: {fileID: 11400000, guid: 84135bf2c49d2d346a764ef585dbb548, type: 2}
   equipment: {fileID: 11400000, guid: 0e4838677161ab544922ed15b5c94b97, type: 2}
-  quarterTurns: 2
+  quarterTurns: 0
   equipmentOffset: {x: 0, y: 0, z: 0}
   north: {fileID: 11400000, guid: 7dfa3372d9270274faf500f86b41ea8b, type: 2}
   east: {fileID: 0}
@@ -3498,7 +3498,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5533262106543330942, guid: 18a4607cb95d7a0409b4b8ffea0361a7, type: 3}
       propertyPath: m_LocalRotation.w
-      value: -0.00000004371139
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5533262106543330942, guid: 18a4607cb95d7a0409b4b8ffea0361a7, type: 3}
       propertyPath: m_LocalRotation.x
@@ -3506,7 +3506,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5533262106543330942, guid: 18a4607cb95d7a0409b4b8ffea0361a7, type: 3}
       propertyPath: m_LocalRotation.y
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5533262106543330942, guid: 18a4607cb95d7a0409b4b8ffea0361a7, type: 3}
       propertyPath: m_LocalRotation.z
@@ -4276,7 +4276,7 @@ MonoBehaviour:
   cell: {x: -1, y: 2}
   floor: {fileID: 11400000, guid: de319b1c33d32dd4586c0a07f4043b97, type: 2}
   equipment: {fileID: 11400000, guid: 4a817083edf4e334ea98e4da939be94d, type: 2}
-  quarterTurns: 2
+  quarterTurns: 0
   equipmentOffset: {x: 0, y: 0, z: 0}
   north: {fileID: 11400000, guid: 7dfa3372d9270274faf500f86b41ea8b, type: 2}
   east: {fileID: 0}
@@ -5202,7 +5202,7 @@ MonoBehaviour:
   cell: {x: 1, y: 2}
   floor: {fileID: 11400000, guid: de319b1c33d32dd4586c0a07f4043b97, type: 2}
   equipment: {fileID: 11400000, guid: f7889aabc126596489764be32bfd055b, type: 2}
-  quarterTurns: 2
+  quarterTurns: 0
   equipmentOffset: {x: 0, y: 0, z: 0}
   north: {fileID: 11400000, guid: 7dfa3372d9270274faf500f86b41ea8b, type: 2}
   east: {fileID: 0}
@@ -8207,7 +8207,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7639247753738946313, guid: 99fc9a8a156b6b24f86e2b12c8ac0f75, type: 3}
       propertyPath: m_LocalRotation.w
-      value: -0.00000004371139
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7639247753738946313, guid: 99fc9a8a156b6b24f86e2b12c8ac0f75, type: 3}
       propertyPath: m_LocalRotation.x
@@ -8215,7 +8215,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7639247753738946313, guid: 99fc9a8a156b6b24f86e2b12c8ac0f75, type: 3}
       propertyPath: m_LocalRotation.y
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7639247753738946313, guid: 99fc9a8a156b6b24f86e2b12c8ac0f75, type: 3}
       propertyPath: m_LocalRotation.z
@@ -9260,7 +9260,7 @@ MonoBehaviour:
   cellSize: 2
   framingHeight: 3
   generatedWalls: {fileID: 956622873}
-  bakedSignature: f58cf85a9eb994bbee2ba87ae16318a7
+  bakedSignature: 5fc06db28c8c3e648eb5cb97ccc39bdc
 --- !u!4 &1751489142
 Transform:
   m_ObjectHideFlags: 0
@@ -10050,7 +10050,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1510377684830677434, guid: f5449e440ff213b4cae666aaecb1ff79, type: 3}
       propertyPath: m_LocalRotation.w
-      value: -0.00000004371139
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 1510377684830677434, guid: f5449e440ff213b4cae666aaecb1ff79, type: 3}
       propertyPath: m_LocalRotation.x
@@ -10058,7 +10058,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1510377684830677434, guid: f5449e440ff213b4cae666aaecb1ff79, type: 3}
       propertyPath: m_LocalRotation.y
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1510377684830677434, guid: f5449e440ff213b4cae666aaecb1ff79, type: 3}
       propertyPath: m_LocalRotation.z
@@ -10412,7 +10412,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 991677798941405131, guid: 15b26bac9039e804cb45dac3c5bcb71c, type: 3}
       propertyPath: m_LocalRotation.w
-      value: -0.00000004371139
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 991677798941405131, guid: 15b26bac9039e804cb45dac3c5bcb71c, type: 3}
       propertyPath: m_LocalRotation.x
@@ -10420,7 +10420,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 991677798941405131, guid: 15b26bac9039e804cb45dac3c5bcb71c, type: 3}
       propertyPath: m_LocalRotation.y
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 991677798941405131, guid: 15b26bac9039e804cb45dac3c5bcb71c, type: 3}
       propertyPath: m_LocalRotation.z
@@ -11480,7 +11480,7 @@ MonoBehaviour:
   cell: {x: -2, y: 2}
   floor: {fileID: 11400000, guid: 84135bf2c49d2d346a764ef585dbb548, type: 2}
   equipment: {fileID: 11400000, guid: 78a182958122fdc4b87c7a9ed5cdbcc5, type: 2}
-  quarterTurns: 2
+  quarterTurns: 0
   equipmentOffset: {x: 0, y: 0, z: 0}
   north: {fileID: 11400000, guid: 7dfa3372d9270274faf500f86b41ea8b, type: 2}
   east: {fileID: 0}

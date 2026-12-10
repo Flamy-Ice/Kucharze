@@ -126,7 +126,7 @@ namespace ModularMovement
         private static void Reload()
         {
 #if UNITY_EDITOR
-            UnityEditor.SceneManagement.EditorSceneManager.LoadSceneInPlayMode("Assets/Project/Placeholders/Scenes/Restaurant/BurgerRestaurant.unity", new UnityEngine.SceneManagement.LoadSceneParameters(UnityEngine.SceneManagement.LoadSceneMode.Single));
+            UnityEditor.SceneManagement.EditorSceneManager.LoadSceneInPlayMode("Assets/Project/Scenes/Levels/burgerlevels.unity", new UnityEngine.SceneManagement.LoadSceneParameters(UnityEngine.SceneManagement.LoadSceneMode.Single));
 #endif
         }
         private static void Require(bool condition, string message) { if (!condition) throw new InvalidOperationException(message); }

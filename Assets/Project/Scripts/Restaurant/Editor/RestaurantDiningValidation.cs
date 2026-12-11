@@ -20,7 +20,7 @@ public static class RestaurantDiningValidation
             RestaurantInteractionSetup.SetReference(pool, "cleanPlate", catalog.Find(5)); RestaurantInteractionSetup.SetReference(pool, "dirtyPlate", catalog.Find(14));
             RestaurantStation Station(string name, float x)
             {
-                var instance = (GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>(ProjectAssetPaths.RestaurantPrefabs + "/" + name + ".prefab"), scene);
+                var instance = (GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>(ProjectAssetPaths.PrefabPath(ProjectAssetPaths.RestaurantPrefabs, name)), scene);
                 instance.transform.position = new Vector3(1000 + x, 0, 1000); return instance.GetComponent<RestaurantStation>();
             }
             var rack = Station("PlateStack", 0); var table = Station("DiningTable", 5); var sink = Station("WashingSink", 10); var trash = Station("TrashBin", 15);

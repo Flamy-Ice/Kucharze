@@ -29,6 +29,10 @@ Host wybiera pole. Po pięciu sekundach wspólnej gotowości 2–4 graczy serwer
 
 Generator `RestaurantLevelsSetup.ApplyBatch` zachowuje istniejące profile i istniejące układy scen. Przełącznik `-restaurant-rebuild-kitchens` służy wyłącznie do jawnego odtworzenia początkowego układu nowych kuchni i nadpisuje ich konfigurację kafelków — nie używaj go po własnej edycji poziomu. Kod i ustawienia nie dodają nowych dań, punktacji ani przycisków wyniku.
 
+## Ekran wyniku
+
+Trzy gotowe sceny używają teraz wspólnych ekranów Game Over/Victory. Na porażce wszyscy aktualni gracze muszą wybrać Try Again; powrót do lobby wystarczy wybrać jednej osobie. Ponowienie zachowuje wybrany profil 3/5/7 minut, a nowa instancja sceny resetuje obsługę i talerze. Leave Party korzysta z istniejącego rozłączenia. Victory pokazuje tylko przyrost portfela monet z rundy i ikonę, bez gości/czasu. Nie dodano reguł zarabiania ani nowych nagród: bez przychodu będzie 0. Konfiguracja: ServiceResultActionsSetup.ConfigureBatch; wcześniejszy RestaurantLevelsSetup nie przebudowuje sam wyglądu ekranów.
+
 ## Architektura i sprawdzenia
 
 RestaurantLevelVariant przechowuje czas i profil RestaurantServiceDefinition. LobbyLevelSelection przypisuje profil do pola i replikuje wybrany indeks. RestaurantDiningServiceNetwork stosuje wariant na serwerze i klientach przed startem obsługi; RestaurantServiceShift ustawia profil stolików i uruchamia CountdownTimer z wybranym czasem. Core nie zależy od Netcode, a zegar pozostaje samym zegarem. Trzy sceny współdzielą istniejące przepisy i grafikę, ale mają osobne konfiguracje wyposażenia i zamówień.

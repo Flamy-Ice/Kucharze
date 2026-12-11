@@ -27,11 +27,11 @@ public static class RestaurantCookingSetup
         RestaurantInteractionSetup.SetReference(profile, "raw", catalog.Find(1));
         RestaurantInteractionSetup.SetReference(profile, "cooked", cooked);
         RestaurantInteractionSetup.SetReference(profile, "burnt", burnt);
-        string path = ProjectAssetPaths.RestaurantPrefabs + "/CookingStove.prefab";
+        string path = ProjectAssetPaths.PrefabPath(ProjectAssetPaths.RestaurantPrefabs, "CookingStove");
         GameObject prefab = AssetDatabase.LoadAssetAtPath<GameObject>(path);
         if (prefab == null)
         {
-            var instance = (GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>(ProjectAssetPaths.LevelBuildingPrefabs + "/Stove.prefab"));
+            var instance = (GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>(ProjectAssetPaths.PrefabPath(ProjectAssetPaths.LevelBuildingPrefabs, "Stove")));
             PrefabUtility.UnpackPrefabInstance(instance, PrefabUnpackMode.Completely, InteractionMode.AutomatedAction);
             instance.name = "CookingStove";
             var station = instance.AddComponent<RestaurantStation>();
@@ -60,11 +60,11 @@ public static class RestaurantCookingSetup
     private static RestaurantItemDefinition Ingredient(string name, string label, int id, Color color)
     {
         string root = RestaurantInteractionSetup.Root;
-        string path = ProjectAssetPaths.RestaurantPrefabs + "/" + name + ".prefab";
+        string path = ProjectAssetPaths.PrefabPath(ProjectAssetPaths.RestaurantPrefabs, name);
         var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(path);
         if (prefab == null)
         {
-            var instance = (GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>(ProjectAssetPaths.RestaurantPrefabs + "/RawMeat.prefab"));
+            var instance = (GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>(ProjectAssetPaths.PrefabPath(ProjectAssetPaths.RestaurantPrefabs, "RawMeat")));
             PrefabUtility.UnpackPrefabInstance(instance, PrefabUnpackMode.Completely, InteractionMode.AutomatedAction);
             instance.name = label;
             Material material = RestaurantInteractionSetup.Material(name, color);

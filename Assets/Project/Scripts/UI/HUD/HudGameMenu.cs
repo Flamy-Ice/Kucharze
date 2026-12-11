@@ -81,6 +81,9 @@ namespace ModularMovement
         public void Open()
         {
             if (panel == null || IsOpen) return;
+            var loadingScreen = FindAnyObjectByType<HudLoadingScreen>();
+            if (loadingScreen != null && loadingScreen.IsVisible) return;
+            if (FindAnyObjectByType<HudServiceResultScreen>() != null) return;
 #if KUCHARZE_ONLINE
             NetworkManager manager = NetworkManager.Singleton;
             if (manager != null && manager.LocalClient != null && manager.LocalClient.PlayerObject != null)

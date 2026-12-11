@@ -68,7 +68,7 @@ public static class RestaurantKebabFoodSetup
     }
     private static RestaurantItemDefinition Item(string name, string label, int id, RestaurantItemCatalog catalog)
     {
-        string path = ProjectAssetPaths.KebabPrefabs + "/" + name + ".prefab"; var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(path);
+        string path = ProjectAssetPaths.PrefabPath(ProjectAssetPaths.KebabPrefabs, name); var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(path);
         if (prefab == null)
         {
             var root = new GameObject(label);

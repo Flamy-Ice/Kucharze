@@ -36,7 +36,7 @@ Aby zmienić czas: w Project otwórz **Assets > Project > Gameplay > Restaurant 
 
 ## Osobny przykład online
 
-Przygotowano **Assets/Project/Placeholders/Scenes/Networking/RestaurantInteractionOnline.unity** i osobny prefab **Placeholders/Networking/Restaurant/InteractionPlayer.prefab**. Przykład wykorzystuje istniejące adaptery ruchu/predykcji i RelayConnection. Nie zmienia scen Main Menu/Lobby/Kuba, ich wyboru poziomów ani zwykłej listy buildów.
+Przygotowano **Assets/Project/Placeholders/Scenes/Networking/RestaurantInteractionOnline.unity** i osobny prefab **Gameplay/Prefabs/Networking/Development/InteractionPlayer.prefab**. Przykład wykorzystuje istniejące adaptery ruchu/predykcji i RelayConnection. Nie zmienia scen Main Menu/Lobby/Kuba, ich wyboru poziomów ani zwykłej listy buildów.
 
 1. Zapisz scenę i wyjdź z Play Mode. Wybierz **Tools > Kucharze > Restaurant > Build Interaction Test (Windows)**.
 2. Poczekaj na zakończenie budowania. W **Window > General > Console** pojawi się ścieżka `%TEMP%/KucharzeRestaurantInteraction/RestaurantInteraction.exe`. `%TEMP%` to tymczasowy folder użytkownika Windows; wklej tę ścieżkę w pasku Eksploratora plików, aby odnaleźć plik.

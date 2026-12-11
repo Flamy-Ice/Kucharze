@@ -23,7 +23,7 @@ public static class RestaurantPizzaKitchenSetup
         Equipment("PizzaDiningTable", "DiningTable", catalog);
         foreach (string name in new[] { "DoughSupply", "RollingCounter" })
         {
-            string path = ProjectAssetPaths.PizzaPrefabs + "/" + name + ".prefab";
+            string path = ProjectAssetPaths.PrefabPath(ProjectAssetPaths.PizzaPrefabs, name);
             var contents = PrefabUtility.LoadPrefabContents(path);
             try { Assembly(contents); SpreadAnywhere(contents); PrefabUtility.SaveAsPrefabAsset(contents, path); }
             finally { PrefabUtility.UnloadPrefabContents(contents); }
@@ -31,8 +31,8 @@ public static class RestaurantPizzaKitchenSetup
     }
     private static void Equipment(string name, string source, RestaurantItemCatalog catalog, int supplied = 0, string preparation = null, string label = null)
     {
-        string path = ProjectAssetPaths.PizzaPrefabs + "/" + name + ".prefab";
-        if (AssetDatabase.LoadAssetAtPath<GameObject>(path) == null && !AssetDatabase.CopyAsset(ProjectAssetPaths.RestaurantPrefabs + "/" + source + ".prefab", path))
+        string path = ProjectAssetPaths.PrefabPath(ProjectAssetPaths.PizzaPrefabs, name);
+        if (AssetDatabase.LoadAssetAtPath<GameObject>(path) == null && !AssetDatabase.CopyAsset(ProjectAssetPaths.PrefabPath(ProjectAssetPaths.RestaurantPrefabs, source), path))
             throw new InvalidOperationException("Could not clone pizza equipment: " + name);
         var contents = PrefabUtility.LoadPrefabContents(path);
         try

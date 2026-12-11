@@ -1,5 +1,21 @@
 ﻿# Dostarczone modele restauracji
 
+## Aktualne foldery prefabów — 2026-12-11
+
+Prefaby, których wszystkie widoczne siatki pochodzą z dostarczonych modeli, są poza Placeholders. Niewidoczne bryły kolizji oraz funkcjonalne wskaźniki UI nie są brakującymi modelami.
+
+| Folder pod Assets/Project | Przeniesione prefaby |
+|---|---|
+| Gameplay/LevelBuilding/Prefabs | Counter, Sink, Stove |
+| Gameplay/Restaurant/Shared/Prefabs | BunSupply, CookingStove, InteractionCounter, MeatFridge, WashingSink |
+| Gameplay/Restaurant/Pizza/Prefabs | ChocolateCounter, DoughSupply, PizzaCounter, PizzaOven, PizzaSink |
+| Gameplay/Restaurant/Kebab/Prefabs | KebabChocolateStation, KebabCounter, KebabSink, KebabWarmer, MagicCauldron |
+| Gameplay/Prefabs/Networking/Development | InteractionPlayer, OnlinePlayer — testowe prefaby z modelem postaci zespołu |
+
+W Placeholders pozostają prefaby mieszane: m.in. stoły z tymczasowymi krzesłami, stojaki z zastępczymi talerzami, matcha i stanowiska ze składnikami/rekwizytami bez dostarczonej grafiki. Modele źródłowe, ich materiały i tekstury zachowują dotychczasowe lokalizacje. Sceny testowe pozostają w Placeholders/Scenes.
+
+`ProjectDeliveredPrefabOrganization.ApplyBatch` wykonuje kontrolowaną migrację przez AssetDatabase, zachowując GUID-y i zawartość prefabów. Generatory korzystają z `ProjectAssetPaths.PrefabPath` i przeszukują oba zbiory przez `PrefabFolders`, więc ponowne przygotowanie wyposażenia nie tworzy starych kopii w Placeholders. Starsze opisy dostaw poniżej dokumentują historyczny układ folderów.
+
 Podmiana 2026-12-09 używa źródłowych FBX z `Assets/Project/Models/Environment` i tekstur z `Assets/Project/textures`. Zachowano ich GUID-y oraz lokalizacje; nie zmieniano sceny zespołu Szymon ani geometrii modeli.
 
 | Model | Aktualne zastosowanie | Sceny |

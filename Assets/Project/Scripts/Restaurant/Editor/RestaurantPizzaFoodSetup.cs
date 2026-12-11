@@ -93,7 +93,7 @@ public static class RestaurantPizzaFoodSetup
     }
     private static RestaurantItemDefinition Item(string name, string label, int id, RestaurantItemCatalog catalog)
     {
-        string path = ProjectAssetPaths.PizzaPrefabs + "/" + name + ".prefab"; var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(path);
+        string path = ProjectAssetPaths.PrefabPath(ProjectAssetPaths.PizzaPrefabs, name); var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(path);
         if (prefab == null)
         {
             var root = new GameObject(label);

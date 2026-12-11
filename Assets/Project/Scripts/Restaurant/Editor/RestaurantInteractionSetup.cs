@@ -96,7 +96,7 @@ public static class RestaurantInteractionSetup
     private static RestaurantItemCatalog CreateIngredient()
     {
         Material meat = Material("RawMeat", new Color(0.7f, 0.16f, 0.20f));
-        string path = ProjectAssetPaths.RestaurantPrefabs + "/RawMeat.prefab";
+        string path = ProjectAssetPaths.PrefabPath(ProjectAssetPaths.RestaurantPrefabs, "RawMeat");
         var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(path);
         if (prefab == null)
         {
@@ -122,7 +122,7 @@ public static class RestaurantInteractionSetup
 
     private static RestaurantObjectDefinition CreateStation(string name, RestaurantItemCatalog catalog, bool supply)
     {
-        string path = ProjectAssetPaths.RestaurantPrefabs + "/" + name + ".prefab";
+        string path = ProjectAssetPaths.PrefabPath(ProjectAssetPaths.RestaurantPrefabs, name);
         GameObject prefab = AssetDatabase.LoadAssetAtPath<GameObject>(path);
         if (prefab == null)
         {
@@ -136,7 +136,7 @@ public static class RestaurantInteractionSetup
             }
             else
             {
-                root = (GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>(ProjectAssetPaths.LevelBuildingPrefabs + "/Counter.prefab"));
+                root = (GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>(ProjectAssetPaths.PrefabPath(ProjectAssetPaths.LevelBuildingPrefabs, "Counter")));
                 PrefabUtility.UnpackPrefabInstance(root, PrefabUnpackMode.Completely, InteractionMode.AutomatedAction);
                 root.name = name;
             }
@@ -236,6 +236,7 @@ public static class RestaurantInteractionSetup
 #if KUCHARZE_ONLINE
     private static void CreateOnlineExample(Scene source, RestaurantItemCatalog catalog)
     {
+        ProjectAssetPaths.EnsureFolder(ProjectAssetPaths.DevelopmentPlayerPrefabs);
         GameObject prefab = AssetDatabase.LoadAssetAtPath<GameObject>(TestPlayer);
         if (prefab == null)
         {

@@ -48,7 +48,7 @@ public static class RestaurantCounterWrappingSetup
         ProjectAssetPaths.RestaurantInteractionScene, ProjectAssetPaths.PizzaInteractionScene, ProjectAssetPaths.KebabInteractionScene };
     public static void ApplyBatch()
     {
-        foreach (string guid in AssetDatabase.FindAssets("t:Prefab", new[] { "Assets/Project/Placeholders/Restaurant" }))
+        foreach (string guid in AssetDatabase.FindAssets("t:Prefab", new[] { "Assets/Project/Placeholders/Restaurant", ProjectAssetPaths.RestaurantAssets }))
         {
             string path = AssetDatabase.GUIDToAssetPath(guid);
             var asset = AssetDatabase.LoadAssetAtPath<GameObject>(path);

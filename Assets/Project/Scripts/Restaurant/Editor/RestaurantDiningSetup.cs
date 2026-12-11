@@ -33,7 +33,7 @@ public static class RestaurantDiningSetup
         settings.FindProperty("input").objectReferenceValue = dirty; settings.FindProperty("result").objectReferenceValue = catalog.Find(5);
         settings.FindProperty("actionLabel").stringValue = "Wash plate";
         // A new washing profile starts at three seconds; authored timings are preserved afterwards.
-        if (settings.FindProperty("duration").floatValue == 2 && !AssetDatabase.LoadAssetAtPath<GameObject>(ProjectAssetPaths.RestaurantPrefabs + "/WashingSink.prefab"))
+        if (settings.FindProperty("duration").floatValue == 2 && !AssetDatabase.LoadAssetAtPath<GameObject>(ProjectAssetPaths.PrefabPath(ProjectAssetPaths.RestaurantPrefabs, "WashingSink")))
             settings.FindProperty("duration").floatValue = 3;
         settings.ApplyModifiedPropertiesWithoutUndo();
         Rack(catalog);
@@ -86,7 +86,7 @@ public static class RestaurantDiningSetup
 #endif
     private static RestaurantItemDefinition DirtyPlate(RestaurantItemCatalog catalog)
     {
-        string path = ProjectAssetPaths.RestaurantPrefabs + "/DirtyPlate.prefab";
+        string path = ProjectAssetPaths.PrefabPath(ProjectAssetPaths.RestaurantPrefabs, "DirtyPlate");
         var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(path);
         if (prefab == null)
         {
@@ -109,7 +109,7 @@ public static class RestaurantDiningSetup
     }
     private static void Rack(RestaurantItemCatalog catalog)
     {
-        string path = ProjectAssetPaths.RestaurantPrefabs + "/PlateStack.prefab";
+        string path = ProjectAssetPaths.PrefabPath(ProjectAssetPaths.RestaurantPrefabs, "PlateStack");
         var instance = PrefabUtility.LoadPrefabContents(path);
         try
         {
@@ -136,11 +136,11 @@ public static class RestaurantDiningSetup
     }
     private static void Sink(RestaurantItemCatalog catalog, RestaurantPreparationDefinition washing)
     {
-        string path = ProjectAssetPaths.RestaurantPrefabs + "/WashingSink.prefab";
+        string path = ProjectAssetPaths.PrefabPath(ProjectAssetPaths.RestaurantPrefabs, "WashingSink");
         var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(path);
         if (prefab == null)
         {
-            var instance = (GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>(ProjectAssetPaths.LevelBuildingPrefabs + "/Sink.prefab"));
+            var instance = (GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>(ProjectAssetPaths.PrefabPath(ProjectAssetPaths.LevelBuildingPrefabs, "Sink")));
             try
             {
                 PrefabUtility.UnpackPrefabInstance(instance, PrefabUnpackMode.Completely, InteractionMode.AutomatedAction); instance.name = "Washing Sink";
@@ -173,7 +173,7 @@ public static class RestaurantDiningSetup
     }
     private static void Table(RestaurantItemCatalog catalog, RestaurantDiningDefinition profile)
     {
-        string path = ProjectAssetPaths.RestaurantPrefabs + "/DiningTable.prefab";
+        string path = ProjectAssetPaths.PrefabPath(ProjectAssetPaths.RestaurantPrefabs, "DiningTable");
         var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(path);
         if (prefab == null)
         {

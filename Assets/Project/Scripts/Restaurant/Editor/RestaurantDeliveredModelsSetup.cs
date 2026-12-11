@@ -25,7 +25,7 @@ public static class RestaurantDeliveredModelsSetup
         var fridge = Material("Fridge", "LowPolly fridge_DefaultMaterial");
         var table = Material("DiningTable", "LowPollyTable_Material");
         var toilet = Material("ChocolateToilet", "toilet01_DefaultMaterial");
-        Edit(ProjectAssetPaths.RestaurantPrefabs + "/MeatFridge.prefab", root =>
+        Edit(ProjectAssetPaths.PrefabPath(ProjectAssetPaths.RestaurantPrefabs, "MeatFridge"), root =>
         {
             Hide(root, "Cabinet", "Door", "Handle");
             foreach (string name in new[] { "Door", "Handle" })
@@ -33,13 +33,13 @@ public static class RestaurantDeliveredModelsSetup
             var cabinet = root.transform.Find("Cabinet"); cabinet.localPosition = new Vector3(0, 1.05f, 0); cabinet.localScale = new Vector3(1.55f, 2.1f, 1.35f);
             Model(root, "F_Fridge_01", fridge, new Vector3(1.55f, 2.1f, 1.35f), new Vector3(0, 1.05f, 0), 180);
         });
-        Edit(ProjectAssetPaths.RestaurantPrefabs + "/BunSupply.prefab", root =>
+        Edit(ProjectAssetPaths.PrefabPath(ProjectAssetPaths.RestaurantPrefabs, "BunSupply"), root =>
         {
             foreach (Transform child in root.transform.Cast<Transform>().ToArray())
                 if (child.name != "Cabinet" && child.name != "Worktop") Object.DestroyImmediate(child.gameObject);
             Model(root, "F_BunCasket_01", basket, new Vector3(1.2f, .92f, 1.1f), new Vector3(0, 1.585f, .1f), 90);
         });
-        Edit(ProjectAssetPaths.PizzaPrefabs + "/DoughSupply.prefab", root =>
+        Edit(ProjectAssetPaths.PrefabPath(ProjectAssetPaths.PizzaPrefabs, "DoughSupply"), root =>
         {
             foreach (Transform child in root.transform.Cast<Transform>().ToArray()) Object.DestroyImmediate(child.gameObject);
             Model(root, "F_Flour_01", flour, new Vector3(1.35f, 1.4f, 1.13f), new Vector3(0, .7f, 0), 0);
@@ -47,9 +47,9 @@ public static class RestaurantDeliveredModelsSetup
         });
         foreach (string path in new[]
         {
-            ProjectAssetPaths.RestaurantPrefabs + "/DiningTable.prefab",
-            ProjectAssetPaths.PizzaPrefabs + "/PizzaDiningTable.prefab",
-            ProjectAssetPaths.KebabPrefabs + "/KebabDiningTable.prefab",
+            ProjectAssetPaths.PrefabPath(ProjectAssetPaths.RestaurantPrefabs, "DiningTable"),
+            ProjectAssetPaths.PrefabPath(ProjectAssetPaths.PizzaPrefabs, "PizzaDiningTable"),
+            ProjectAssetPaths.PrefabPath(ProjectAssetPaths.KebabPrefabs, "KebabDiningTable"),
             "Assets/Project/Placeholders/Restaurant/BurgerRestaurant/ServiceDiningTable.prefab"
         })
             Edit(path, root =>
@@ -58,7 +58,7 @@ public static class RestaurantDeliveredModelsSetup
                 root.transform.Find("Table top").localScale = new Vector3(1.75f, .15f, 1.2f);
                 Model(root, "F_Table_01", table, new Vector3(1.75f, 1.125f, 1.2f), new Vector3(0, .5625f, 0), 90);
             });
-        foreach (string path in new[] { ProjectAssetPaths.PizzaPrefabs + "/ChocolateCounter.prefab", ProjectAssetPaths.KebabPrefabs + "/KebabChocolateStation.prefab" })
+        foreach (string path in new[] { ProjectAssetPaths.PrefabPath(ProjectAssetPaths.PizzaPrefabs, "ChocolateCounter"), ProjectAssetPaths.PrefabPath(ProjectAssetPaths.KebabPrefabs, "KebabChocolateStation") })
             Edit(path, root =>
             {
                 foreach (Transform child in root.transform.Cast<Transform>().ToArray()) Object.DestroyImmediate(child.gameObject);

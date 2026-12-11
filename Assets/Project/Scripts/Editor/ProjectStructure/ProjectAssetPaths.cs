@@ -1,5 +1,7 @@
 #if UNITY_EDITOR
 using System;
+using System.Collections.Generic;
+using System.Linq;
 using UnityEditor;
 
 // Keeps editor generators pointed at the same organized asset folders.
@@ -29,7 +31,9 @@ public static class ProjectAssetPaths
     public const string KebabPrefabs = "Assets/Project/Placeholders/Restaurant/Kebab/Prefabs";
     public const string RestaurantMaterials = "Assets/Project/Placeholders/Restaurant/Materials";
     public const string LevelBuildingPrefabs = "Assets/Project/Placeholders/LevelBuilding/Prefabs";
-    public const string RestaurantTestPlayer = "Assets/Project/Placeholders/Networking/Restaurant/InteractionPlayer.prefab";
+    public const string DevelopmentPlayerPrefabs = "Assets/Project/Gameplay/Prefabs/Networking/Development";
+    public const string RestaurantTestPlayer = DevelopmentPlayerPrefabs + "/InteractionPlayer.prefab";
+    public const string LegacyTestPlayer = DevelopmentPlayerPrefabs + "/OnlinePlayer.prefab";
     public const string RestaurantNetworkPrefabs = "Assets/Project/Placeholders/Networking/Restaurant/InteractionNetworkPrefabs.asset";
     public const string HudShaders = "Assets/Project/Shared/UI/Shaders";
     public const string HudMaterials = "Assets/Project/Shared/UI/Materials";
@@ -51,6 +55,39 @@ public static class ProjectAssetPaths
     public const string MenuButtons = "Assets/Project/MainMenu/UI/Buttons";
     public const string MenuAudioClips = "Assets/Project/MainMenu/Audio";
     public const string FontSources = "Assets/Project/Shared/UI/Fonts/Sources";
+
+    public static readonly IReadOnlyDictionary<string, string> DeliveredPrefabMoves = CreateDeliveredPrefabMoves();
+
+    // Both art groups remain searchable, while each named prefab has one canonical creation/load path.
+    public static string PrefabPath(string folder, string name)
+    {
+        string path = folder + "/" + name + ".prefab";
+        return DeliveredPrefabMoves.TryGetValue(path, out string destination) ? destination : path;
+    }
+
+    public static string[] PrefabFolders(string folder)
+        => new[] { folder }.Concat(DeliveredPrefabMoves.Where(pair => pair.Key.StartsWith(folder + "/", StringComparison.Ordinal))
+            .Select(pair => System.IO.Path.GetDirectoryName(pair.Value).Replace('\\', '/'))).Distinct()
+            .Where(AssetDatabase.IsValidFolder).ToArray();
+
+    private static IReadOnlyDictionary<string, string> CreateDeliveredPrefabMoves()
+    {
+        var moves = new Dictionary<string, string>(StringComparer.Ordinal);
+        void Group(string source, string destination, params string[] names)
+        {
+            foreach (string name in names) moves.Add(source + "/" + name + ".prefab", destination + "/" + name + ".prefab");
+        }
+        Group(LevelBuildingPrefabs, LevelBuildingAssets + "/Prefabs", "Counter", "Sink", "Stove");
+        Group(RestaurantPrefabs, RestaurantAssets + "/Shared/Prefabs",
+            "BunSupply", "CookingStove", "InteractionCounter", "MeatFridge", "WashingSink");
+        Group(PizzaPrefabs, RestaurantAssets + "/Pizza/Prefabs",
+            "ChocolateCounter", "DoughSupply", "PizzaCounter", "PizzaOven", "PizzaSink");
+        Group(KebabPrefabs, RestaurantAssets + "/Kebab/Prefabs",
+            "KebabChocolateStation", "KebabCounter", "KebabSink", "KebabWarmer", "MagicCauldron");
+        moves.Add("Assets/Project/Placeholders/Networking/Restaurant/InteractionPlayer.prefab", RestaurantTestPlayer);
+        moves.Add(DevelopmentNetworking + "/OnlinePlayer.prefab", LegacyTestPlayer);
+        return moves;
+    }
 
     public static string MenuImage(string name)
         => (name.StartsWith("MainMenu_Button_", StringComparison.Ordinal) || name == "Main_Menu_Button_Play.png"

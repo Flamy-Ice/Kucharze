@@ -139,7 +139,7 @@ public static class RestaurantExampleSetup
 
     private static GameObject Prefab(string name, Action<Transform> populate)
     {
-        string path = ProjectAssetPaths.LevelBuildingPrefabs + "/" + name + ".prefab";
+        string path = ProjectAssetPaths.PrefabPath(ProjectAssetPaths.LevelBuildingPrefabs, name);
         GameObject existing = AssetDatabase.LoadAssetAtPath<GameObject>(path);
         if (existing != null) return existing;
         var root = new GameObject(name);

@@ -8,13 +8,14 @@ Assets/
     MainMenu/                  # Dostarczona grafika UI i dźwięki menu
     Lobby/Prefabs/             # Działające postacie, kamera, połączenie i sesja
     Gameplay/
-      LevelBuilding/Definitions/
+      LevelBuilding/            # Definitions oraz Prefabs z gotowymi Counter, Sink, Stove
       Restaurant/              # Definicje przedmiotów, przepisów, stacji i animacje
         Levels/                # 9 wariantów 3/5/7 min, profile tempa i definicje stolików obsługi
         BurgerRestaurant/      # Podłogi, ściana i konfiguracja trzyminutowej obsługi
-        Pizza/Definitions/
-        Kebab/Definitions/
-      Prefabs/                 # Wspólny Player i kamera rozgrywki
+        Shared/Prefabs/         # Wyposażenie z kompletem dostarczonych modeli
+        Pizza/                 # Definitions oraz Prefabs z gotowymi modelami
+        Kebab/                 # Definitions oraz Prefabs z gotowymi modelami
+      Prefabs/                 # Wspólny Player, kamera; Networking/Development — testowe postacie z modelem zespołu
       UI/                      # Dostarczone grafiki HUD i menu pauzy
     Models/Environment/        # Dostarczone modele restauracji; Materials/ — materiały URP
     textures/                  # Tekstury dostarczonych modeli, zachowane ścieżki zespołu
@@ -23,22 +24,23 @@ Assets/
       UI/                      # Fonty, Shaders i Materials
       Networking/              # Wspólna lista prefabów Netcode
     Placeholders/
-      LevelBuilding/Prefabs/   # Zastępcze podłogi, ściany, modele wyposażenia
+      LevelBuilding/Prefabs/   # Zastępcze podłogi i ściany
       Restaurant/
         BurgerRestaurant/      # Podłogi, ściana, stolik obsługi i gość kolejki
-        Shared/Prefabs/        # Wspólne modele jedzenia, blatów, zlewu i gości
+        Shared/Prefabs/        # Zastępcze jedzenie/goście oraz wyposażenie z brakującymi rekwizytami
         Pizza/Prefabs/
         Kebab/Prefabs/
         Materials/
       Lobby/                   # Materiały i siatki zastępcze, Prefabs/Architecture
       Networking/
-        Restaurant/            # InteractionPlayer i lista prefabów testowych
-        Legacy/                # Starszy OnlinePlayer i jego lista
+        Restaurant/            # Lista prefabów testowych; postać w Gameplay/Prefabs/Networking/Development
+        Legacy/                # Starsza lista prefabów testowych
       Scenes/
         Restaurant/            # Burger.unity, Pizza.unity, Kebab.unity — przykłady autorskie
         Networking/            # Przykłady online i wcześniejsze testy
-        Development/           # Kuba.unity — wcześniejszy szablon
+        Development/           # Kuba oraz podglądy LoadingScreen, GameOverScreen i VictoryScreen
       ReferenceCaptures/       # Zachowane wcześniejsze zrzuty/referencje
+      UI/Results/              # Prefabs i Materials: oprawa Game Over/Victory używana też przez gotowe poziomy
     Scenes/Levels/             # burgerlevels, pizzalevels, kebablevels — 9 wariantów lobby
     Scenes/Debug/
       Kuba/                    # Main Menu.unity i Lobby.unity

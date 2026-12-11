@@ -16344,6 +16344,9 @@ GameObject:
   - component: {fileID: 1500243450}
   - component: {fileID: 1500243451}
   - component: {fileID: 1500243452}
+  - component: {fileID: 1500243453}
+  - component: {fileID: 1500243455}
+  - component: {fileID: 1500243454}
   m_Layer: 0
   m_Name: Restaurant Dining Services
   m_TagString: Untagged
@@ -16450,6 +16453,46 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ModularMovement.RestaurantDiningServiceNetwork
   ShowTopMostFoldoutHeaderGroup: 1
+--- !u!114 &1500243453
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1500243446}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0e2489eea840f2e4d8b0bc7fd40f6f79, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ModularMovement.RestaurantResultScreenNetwork
+  gameOverPrefab: {fileID: 4353741793757212390, guid: 38b2fbba083f3d34c8511e70f7af4352, type: 3}
+  victoryPrefab: {fileID: 8321765394334203052, guid: 34bfcf7ad8224c343a0e7589493941fc, type: 3}
+--- !u!114 &1500243454
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1500243446}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4d51bc39d5d9275488e51e34de481d64, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ModularMovement.CoinWalletNetwork
+  ShowTopMostFoldoutHeaderGroup: 1
+--- !u!114 &1500243455
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1500243446}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ab15798d9d91b8647bf8ba1161e7003e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ModularMovement.CoinWallet
+  startingCoins: 0
 --- !u!1 &1542533595
 GameObject:
   m_ObjectHideFlags: 0

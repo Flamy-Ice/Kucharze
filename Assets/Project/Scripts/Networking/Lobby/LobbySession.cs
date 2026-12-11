@@ -93,6 +93,7 @@ namespace ModularMovement
             {
                 string scene = pendingScene;
                 pendingScene = null;
+                if (scene != lobbyScene && total.Value < 2) scene = lobbyScene;
                 BeginSceneChange(scene);
                 return;
             }
@@ -171,6 +172,14 @@ namespace ModularMovement
         {
             if (!IsServer || !IsSpawned || inLobby.Value) return;
             pendingScene = lobbyScene;
+        }
+
+        // Result voting may reload the same selected variant through the existing shared scene pipeline.
+        public bool RestartCurrentLevel()
+        {
+            if (!IsServer || !IsSpawned || inLobby.Value || loading.Value || pendingScene != null) return false;
+            pendingScene = SceneManager.GetActiveScene().path;
+            return true;
         }
 
         public override void OnNetworkDespawn()

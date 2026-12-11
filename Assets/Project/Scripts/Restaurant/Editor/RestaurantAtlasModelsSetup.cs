@@ -60,7 +60,7 @@ public static class RestaurantAtlasModelsSetup
         var material = AtlasMaterial();
         Bounds cabinetBody = ReferenceCabinetBody(material);
         foreach (string folder in new[] { ProjectAssetPaths.RestaurantPrefabs, ProjectAssetPaths.PizzaPrefabs, ProjectAssetPaths.KebabPrefabs })
-        foreach (string guid in AssetDatabase.FindAssets("t:Prefab", new[] { folder }))
+        foreach (string guid in AssetDatabase.FindAssets("t:Prefab", ProjectAssetPaths.PrefabFolders(folder)))
         {
             string path = AssetDatabase.GUIDToAssetPath(guid);
             var asset = AssetDatabase.LoadAssetAtPath<GameObject>(path);
@@ -82,7 +82,7 @@ public static class RestaurantAtlasModelsSetup
         }
         foreach (string name in new[] { "Counter", "Stove", "Sink" })
         {
-            string path = ProjectAssetPaths.LevelBuildingPrefabs + "/" + name + ".prefab";
+            string path = ProjectAssetPaths.PrefabPath(ProjectAssetPaths.LevelBuildingPrefabs, name);
             if (AssetDatabase.LoadAssetAtPath<GameObject>(path) != null)
                 RestaurantDeliveredModelsSetup.Edit(path, root =>
                 { if (name == "Counter") Counter(root, material); else Body(root, name == "Sink" ? "Sink" : "GasStove", material, cabinetBody); });

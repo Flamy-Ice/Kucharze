@@ -65,7 +65,7 @@ public static class RestaurantBurgerSetup
     public static void ConfigureCounter(RestaurantAssemblyDefinition recipe)
     {
         foreach (string name in new[] { "InteractionCounter", "CookingStove", "MeatFridge", "BunSupply", "PlateStack", "MatchaStation" })
-            ConfigureStation(ProjectAssetPaths.RestaurantPrefabs + "/" + name + ".prefab", recipe);
+            ConfigureStation(ProjectAssetPaths.PrefabPath(ProjectAssetPaths.RestaurantPrefabs, name), recipe);
     }
     private static void ConfigureStation(string path, RestaurantAssemblyDefinition recipe)
     {
@@ -119,7 +119,7 @@ public static class RestaurantBurgerSetup
     }
     private static RestaurantItemDefinition Item(string name, string label, int id, Action<Transform> build)
     {
-        string path = ProjectAssetPaths.RestaurantPrefabs + "/" + name + ".prefab";
+        string path = ProjectAssetPaths.PrefabPath(ProjectAssetPaths.RestaurantPrefabs, name);
         var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(path);
         if (prefab == null)
         {
@@ -134,11 +134,11 @@ public static class RestaurantBurgerSetup
     }
     private static void Supply(string name, RestaurantItemDefinition ingredient, RestaurantItemCatalog catalog)
     {
-        string path = ProjectAssetPaths.RestaurantPrefabs + "/" + name + ".prefab";
+        string path = ProjectAssetPaths.PrefabPath(ProjectAssetPaths.RestaurantPrefabs, name);
         var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(path);
         if (prefab == null)
         {
-            var instance = (GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>(ProjectAssetPaths.LevelBuildingPrefabs + "/Counter.prefab"));
+            var instance = (GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>(ProjectAssetPaths.PrefabPath(ProjectAssetPaths.LevelBuildingPrefabs, "Counter")));
             try
             {
                 PrefabUtility.UnpackPrefabInstance(instance, PrefabUnpackMode.Completely, InteractionMode.AutomatedAction);

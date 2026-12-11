@@ -18,6 +18,10 @@ Po odliczaniu wszyscy przechodzą do sceny poziomu wybranego przez hosta. Wstęp
 
 Powyżej opisano ustalone wymagania. Zakres przygotowanego prototypu jest opisany poniżej, a rzeczywiście wykonane testy w Validation.md.
 
+## Loading presentation
+
+The persistent LobbySession prefab also carries `LobbyLoadingScreen` and its local `HudLoadingScreen` canvas. NGO Load/LoadComplete/LoadEventCompleted events distinguish local loading from waiting for peers; the existing replicated IsLoading remains the authority for releasing the overlay. No extra scene coordinator or match-clock logic is introduced. The same overlay covers returning to lobby and is destroyed with the session on disconnect. See [HUD configuration](../UI/GameplayHud.md#shared-scene-loading-screen).
+
 ## Prosta scena lobby
 
 Generator `Networking/Editor/Lobby/LobbySceneSetup.cs` korzysta ze wspólnych ścieżek w `Editor/ProjectStructure/ProjectAssetPaths.cs`. Main Menu i Lobby są w `Assets/Project/Scenes/Debug/Kuba/`, a używany w buildzie szablon Kuba w `Assets/Project/Placeholders/Scenes/Development/`. Funkcjonalne prefaby pozostają w `Assets/Project/Lobby/Prefabs/` i `Assets/Project/Gameplay/Prefabs/`; zastępcza oprawa i przykłady testowe są w `Assets/Project/Placeholders/`. Wcześniejsze testy sieciowe są w `Placeholders/Scenes/Networking/`; pełny podział opisuje [mapa folderów](../ProjectStructure.md).
@@ -34,7 +38,7 @@ Generator `Networking/Editor/Lobby/LobbySceneSetup.cs` korzysta ze wspólnych ś
 
 `LobbyRoomAssignments` na serwerze przydziela pierwszy wolny pokój, zachowuje przypisanie podczas przejść między scenami i ustawia pozycje przy wejściu do sceny. `LobbySession` sprawdza wszystkich uczestników i prowadzi wspólne odliczanie. Obecność jednej osoby, brak któregokolwiek uczestnika w strefie albo zmiana składu zeruje odliczanie. Zmiany scen wykonuje NGO, a ruch serwera jest wstrzymany podczas ich ładowania. Po wejściu do sceny gracz zostaje raz umieszczony przy swoim znaczniku; normalny ruch nadal wykonuje tylko PlayerMotor. `LobbyConnectionView` udostępnia lokalnym widokom replikowaną LobbySession i istniejący kod Relay, a także zachowuje przycisk Leave. Nie tworzy karty powitalnej ani panelu Host/Join. `LobbyCodeDisplay` aktualizuje tekst w LobbyHUD/SafeArea/LobbyCode_Background i dopasowuje obszar panelu do Screen.safeArea telefonu. `LobbyReadinessSign` aktualizuje wyłącznie TextMesh na tabliczce READY ROOM w strefie startowej. Oba widoki czytają stan sesji; nie przyznają gotowości i nie prowadzą własnego odliczania.
 
-Przyszły ekran podsumowania powinien wywołać `LobbySession.ReturnToLobby()` na serwerze. Zwykły klient nie może wymusić tego przejścia. Brak podsumowania oznacza, że teraz nie ma automatycznego powrotu po upływie czasu rundy. Powrót po utracie pozostałych graczy działa niezależnie.
+Na wyniku dowolny uczestnik może wybrać **Back to Lobby**: LobbyResultActions waliduje RPC i wywołuje `LobbySession.ReturnToLobby()` na serwerze. **Try Again** po porażce wymaga osobnego głosu każdego aktualnie połączonego gracza i minimum dwóch osób; ten sam wariant ładuje się ponownie przez istniejący mechanizm scen. Powrót do lobby może nadpisać restart, który został zakolejkowany, ale jeszcze nie zaczął ładowania. **Leave Party** rozłącza lokalnego gracza; wyjście hosta kończy sesję wszystkim. Wcześniejszy wymóg powrotu wyłącznie przez hosta zastąpiła ta jawna decyzja użytkownika. Powrót po pozostaniu jednego gracza działa niezależnie. [Wygląd i konfiguracja wyniku](../UI/GameplayHud.md#result-screen-design-previews).
 
 ### Otwórz i dostosuj scenę
 
@@ -59,7 +63,7 @@ Do przygotowania programu z właściwymi scenami wybierz **Tools > Kucharze > On
 ## Konfiguracja przygotowana automatycznie w tym projekcie
 
 Scena testowa: `Assets/Project/Placeholders/Scenes/Networking/OnlineTest.unity`.
-Prefab online: `Assets/Project/Placeholders/Networking/Legacy/OnlinePlayer.prefab`.
+Prefab online: `Assets/Project/Gameplay/Prefabs/Networking/Development/OnlinePlayer.prefab`.
 Lista prefabów sieciowych: `Assets/Project/Placeholders/Networking/Legacy/OnlineNetworkPrefabs.asset`.
 Scena jest kopią sceny Kuba; oryginalna scena i prefab Player pozostają osobnymi assetami. Jeśli oryginalna scena ma niezapisane zmiany, automat pozostawia ją otwartą. Zapisz swoją pracę przed otwarciem sceny OnlineTest dwuklikiem w Project.
 

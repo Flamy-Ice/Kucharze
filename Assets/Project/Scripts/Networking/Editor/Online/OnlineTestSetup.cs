@@ -122,7 +122,8 @@ public static class OnlineTestSetup
             input.InputActionAsset = AssetDatabase.LoadAssetAtPath<UnityEngine.InputSystem.InputActionAsset>(
                 "Assets/Project/Scripts/Player/Movement/Input/PlayerControls.inputactions");
         if (input.InputActionAsset == null) throw new InvalidOperationException("The player needs its PlayerControls asset.");
-        GameObject prefab = PrefabUtility.SaveAsPrefabAsset(player, Root + "/OnlinePlayer.prefab");
+        ProjectAssetPaths.EnsureFolder(ProjectAssetPaths.DevelopmentPlayerPrefabs);
+        GameObject prefab = PrefabUtility.SaveAsPrefabAsset(player, ProjectAssetPaths.LegacyTestPlayer);
         UnityEngine.Object.DestroyImmediate(player);
         foreach (PlayerMovementResolver local in players)
             if (local != null) UnityEngine.Object.DestroyImmediate(local.gameObject);

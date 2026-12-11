@@ -66,7 +66,7 @@ public static class BurgerRestaurantServiceSetup
         var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(path);
         if (prefab == null)
         {
-            AssetDatabase.CopyAsset(ProjectAssetPaths.RestaurantPrefabs + "/DiningTable.prefab", path);
+            AssetDatabase.CopyAsset(ProjectAssetPaths.PrefabPath(ProjectAssetPaths.RestaurantPrefabs, "DiningTable"), path);
             var root = PrefabUtility.LoadPrefabContents(path);
             try { Set(root.GetComponent<RestaurantDiningTable>(), "service", service); PrefabUtility.SaveAsPrefabAsset(root, path); }
             finally { PrefabUtility.UnloadPrefabContents(root); }

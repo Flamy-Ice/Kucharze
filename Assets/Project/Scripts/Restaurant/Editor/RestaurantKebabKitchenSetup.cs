@@ -24,8 +24,8 @@ public static class RestaurantKebabKitchenSetup
     }
     private static void Equipment(string name, string source, RestaurantStationKind kind, RestaurantItemCatalog catalog, int supplied = 0, string profile = null)
     {
-        string path = ProjectAssetPaths.KebabPrefabs + "/" + name + ".prefab";
-        if (AssetDatabase.LoadAssetAtPath<GameObject>(path) == null && !AssetDatabase.CopyAsset(ProjectAssetPaths.RestaurantPrefabs + "/" + source + ".prefab",path)) throw new InvalidOperationException("Could not clone " + name);
+        string path = ProjectAssetPaths.PrefabPath(ProjectAssetPaths.KebabPrefabs, name);
+        if (AssetDatabase.LoadAssetAtPath<GameObject>(path) == null && !AssetDatabase.CopyAsset(ProjectAssetPaths.PrefabPath(ProjectAssetPaths.RestaurantPrefabs, source),path)) throw new InvalidOperationException("Could not clone " + name);
         var root = PrefabUtility.LoadPrefabContents(path);
         try
         {

@@ -78,7 +78,7 @@ public static class RestaurantPizzaSetup
     }
     private static RestaurantItemDefinition Item(string name, string label, int id, Material material, bool rolled)
     {
-        string path = ProjectAssetPaths.PizzaPrefabs + "/" + name + ".prefab";
+        string path = ProjectAssetPaths.PrefabPath(ProjectAssetPaths.PizzaPrefabs, name);
         var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(path);
         if (prefab == null)
         {
@@ -98,11 +98,11 @@ public static class RestaurantPizzaSetup
     }
     private static void Equipment(string name, RestaurantItemCatalog catalog, RestaurantItemDefinition supplied, RestaurantPreparationDefinition recipe)
     {
-        string path = ProjectAssetPaths.PizzaPrefabs + "/" + name + ".prefab";
+        string path = ProjectAssetPaths.PrefabPath(ProjectAssetPaths.PizzaPrefabs, name);
         var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(path);
         if (prefab == null)
         {
-            var instance = (GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>(ProjectAssetPaths.LevelBuildingPrefabs + "/Counter.prefab"));
+            var instance = (GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>(ProjectAssetPaths.PrefabPath(ProjectAssetPaths.LevelBuildingPrefabs, "Counter")));
             try
             {
                 PrefabUtility.UnpackPrefabInstance(instance, PrefabUnpackMode.Completely, InteractionMode.AutomatedAction); instance.name = name;

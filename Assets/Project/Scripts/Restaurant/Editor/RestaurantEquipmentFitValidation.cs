@@ -13,7 +13,8 @@ public static class RestaurantEquipmentFitValidation
         int checkedModules = 0;
         Bounds? referenceBody = null;
         foreach (string guid in AssetDatabase.FindAssets("t:Prefab", new[] { ProjectAssetPaths.LevelBuildingPrefabs,
-            ProjectAssetPaths.RestaurantPrefabs, ProjectAssetPaths.PizzaPrefabs, ProjectAssetPaths.KebabPrefabs }))
+            ProjectAssetPaths.RestaurantPrefabs, ProjectAssetPaths.PizzaPrefabs, ProjectAssetPaths.KebabPrefabs }
+            .SelectMany(ProjectAssetPaths.PrefabFolders).Distinct().ToArray()))
         {
             string path = AssetDatabase.GUIDToAssetPath(guid);
             var root = PrefabUtility.LoadPrefabContents(path);

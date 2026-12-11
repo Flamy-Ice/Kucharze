@@ -39,7 +39,7 @@ public static class RestaurantChocolateSupplySetup
         var shaking = Load<RestaurantPreparationDefinition>(Pizza + "/ChocolateShaking.asset");
         var pizzaPour = Load<RestaurantPreparationDefinition>(Pizza + "/ChocolateSpreading.asset");
         foreach (string folder in new[] { ProjectAssetPaths.PizzaPrefabs, ProjectAssetPaths.KebabPrefabs })
-        foreach (string guid in AssetDatabase.FindAssets("t:Prefab", new[] { folder }))
+        foreach (string guid in AssetDatabase.FindAssets("t:Prefab", ProjectAssetPaths.PrefabFolders(folder)))
         {
             string path = AssetDatabase.GUIDToAssetPath(guid);
             var root = PrefabUtility.LoadPrefabContents(path);

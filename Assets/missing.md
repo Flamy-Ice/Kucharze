@@ -5,18 +5,19 @@ Main Menu
 Lobby
     Kto robi lobby? (Tutorial Level do każdego dania)
         Ikony dań
-    Sprawdzenie z każdym czy jest git
 
 Pause Menu
-    Do zrobienia, chyba?
-    Recipes
-        Ikony
-    Sprawdzenie z każdym czy jest git
-
-Loading screen?
+    Ada
+        Do zrobienia
+        Ikony (Recipes)
 
 Game Over Screen
-    Do zrobienia
+    Ada
+        Do zrobienia
+
+Victory Screen
+    Ada
+        Do zrobienia
 
 Burger Levels
     Ilość talerzy
@@ -35,6 +36,7 @@ Kebab Levels
 Tutorial Level
     Utwórz
 
+Czekaj za modelami
 =====================================================================
 Pieniądze to lokalna waluta
 

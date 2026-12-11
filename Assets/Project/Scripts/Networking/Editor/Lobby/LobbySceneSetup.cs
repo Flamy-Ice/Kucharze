@@ -59,7 +59,7 @@ public static class LobbySceneSetup
     {
         if (EditorApplication.isPlayingOrWillChangePlaymode) throw new InvalidOperationException("Exit Play Mode first.");
         if (File.Exists(LobbyPath) || File.Exists(RoundPath) || File.Exists(ProjectAssetPaths.LobbyPlayer) || File.Exists(Root + "/LobbyConnection.prefab")) throw new InvalidOperationException("Lobby assets already exist; they will not be overwritten.");
-        GameObject source = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Project/Placeholders/Networking/Legacy/OnlinePlayer.prefab");
+        GameObject source = AssetDatabase.LoadAssetAtPath<GameObject>(ProjectAssetPaths.LegacyTestPlayer);
         if (source == null || !File.Exists(OnlineTestSetup.ScenePath))
             throw new InvalidOperationException("Prepare the existing online test scene and player first.");
         Scene previous = SceneManager.GetActiveScene();

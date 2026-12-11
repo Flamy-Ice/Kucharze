@@ -10,13 +10,14 @@ namespace ModularMovement
         [SerializeField] private TMP_Text status;
         [SerializeField] private GameObject resultPanel;
         [SerializeField] private TMP_Text result;
+        public bool ExternalResults { get; set; }
         private void LateUpdate()
         {
             if (shift == null) return;
             status.text = shift.Status == RestaurantServiceStatus.Closing ? "CLOSED — finish serving guests"
                 : "Served " + shift.Completed + "  |  Queue " + shift.QueueCount;
-            resultPanel.SetActive(shift.IsFinished);
-            if (!shift.IsFinished) return;
+            resultPanel.SetActive(shift.IsFinished && !ExternalResults);
+            if (!shift.IsFinished || ExternalResults) return;
             string reason = shift.Failure == RestaurantServiceFailure.Queue ? "A guest waited outside too long."
                 : shift.Failure == RestaurantServiceFailure.TakingOrder ? "A guest waited too long to order."
                 : "A guest waited too long for food.";

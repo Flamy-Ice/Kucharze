@@ -28,7 +28,7 @@ public static class RestaurantUnusedAssetsCleanup
         AssetDatabase.Refresh(); consumers = ProjectPrefabUsageAudit.Consumers();
         foreach (string name in Retired)
         {
-            string path = ProjectAssetPaths.PizzaPrefabs + "/" + name + ".prefab";
+            string path = ProjectAssetPaths.PrefabPath(ProjectAssetPaths.PizzaPrefabs, name);
             if (AssetDatabase.LoadMainAssetAtPath(path) == null) continue;
             Require(!consumers.TryGetValue(path, out var references) || references.Count == 0, "Retired prefab is still used: " + path);
             Delete(path, deleted);

@@ -11,7 +11,7 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Project/Scenes/Debug/Kuba/Lobby.unity
     guid: 67e50559c8cc9974daa97eae87a541d1
-  - enabled: 1
+  - enabled: 0
     path: Assets/Project/Placeholders/Scenes/Development/Kuba.unity
     guid: be84c6ad8c0baf54eb4c7ebc0891e515
   - enabled: 1

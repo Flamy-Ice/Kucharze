@@ -9,18 +9,21 @@ namespace ModularMovement
     {
         [SerializeField] private GameObject guestVisual;
         private RestaurantDiningTable table;
+        private bool movingGuests;
         private TMP_Text label;
         private UnityEngine.UI.Image progress;
         private void OnEnable()
         {
             if (!Application.isPlaying) return;
+            foreach (var root in gameObject.scene.GetRootGameObjects())
+                if (root.GetComponentInChildren<RestaurantGuestEntrance>() != null) { movingGuests = true; break; }
             table = GetComponent<RestaurantDiningTable>(); label = RestaurantWorldLabel.Create(transform, "Guest Order");
             progress = RestaurantProgressBar.Create(label.transform.parent);
         }
         private void LateUpdate()
         {
             if (label == null) return;
-            if (guestVisual != null) guestVisual.SetActive(table.HasGuest);
+            if (guestVisual != null) guestVisual.SetActive(table.HasGuest && !movingGuests);
             label.text = table.Phase == RestaurantDiningPhase.Waiting ? "Guest " + table.GuestNumber + " orders\n" + (table.RequestedDish != null ? table.RequestedDish.DisplayName : "...")
                 : table.Phase == RestaurantDiningPhase.Eating ? "Eating " + Mathf.RoundToInt(table.EatingProgress * 100) + "%"
                 : table.Phase == RestaurantDiningPhase.Thinking ? "Thinking..."
@@ -31,7 +34,8 @@ namespace ModularMovement
             progress.transform.parent.gameObject.SetActive(timed);
             RestaurantProgressBar.Set(progress, table.Phase == RestaurantDiningPhase.Eating ? table.EatingProgress : table.StageProgress,
                 table.Phase == RestaurantDiningPhase.Waiting || table.Phase == RestaurantDiningPhase.AwaitingOrder);
-            label.transform.parent.gameObject.SetActive(table.Phase != RestaurantDiningPhase.Available);
+            label.transform.parent.gameObject.SetActive(table.Phase != RestaurantDiningPhase.Available
+                && table.Phase != RestaurantDiningPhase.Approaching);
             label.color = table.Phase == RestaurantDiningPhase.Dirty ? new Color(1, 0.7f, 0.3f) : Color.white;
             RestaurantWorldLabel.Position(label, table.Station.ItemPosition + Vector3.up * 1.3f);
         }

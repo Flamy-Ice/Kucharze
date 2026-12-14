@@ -1,5 +1,29 @@
 # Wykonane sprawdzenia
 
+## 2026-12-14 — moment uruchomienia i uzupełnienia cierpliwości
+
+W Unity 6000.6.3f1 sprawdzono trzy sceny restauracji w Play Mode bez renderowania. Przy zajętych blatach w trakcie marszu spod daszku pasek pozostawał ukryty, a zapas pełny. Pasek pojawił się po zatrzymaniu pierwszego gościa przed drzwiami. Po zwolnieniu stolika część cierpliwości wróciła w klatce rezerwacji i rozpoczęcia podejścia, kiedy gość był jeszcze przed progiem. Bez testu Relay i Androida.
+
+## 2026-12-14 — ustępowanie w kolejce i cierpliwość przy wejściu
+
+W Unity 6000.6.3f1 sprawdzono w Play Mode wszystkie trzy restauracje bez renderowania. Piąte przyjście pozostało w pamięci przy czterech zajętych polach i pojawiło się po zwolnieniu miejsca przy wyłączonych automatycznych przyjściach. Pierwszy oczekujący przesunął się w bok dla wychodzącego gościa i wrócił na swoje pole. Sprawdzono utworzenie paska, tempo zużycia przy czterech widocznych gościach, brak odnowienia przy samej rezerwacji i częściowe odnowienie po przekroczeniu progu. Osobno zasymulowano pustą kolejkę i sprawdzono pełny reset. Bez sesji Relay i testu Androida.
+
+## 2026-12-14 — nacisk gości, mijanie i szerokość daszku
+
+W Unity 6000.6.3f1 sprawdzono wszystkie trzy restauracje bez renderowania. Daszek przykrywał pola (-5, -4) i (-5, -5) w poprzek wyjścia. Gość odsunął kucharza, który przez PlayerMovementResolver nadal próbował iść w jego stronę. CharacterController pozostał przy podłodze. Czterech klientów stanęło na środkach czterech osobnych kafelków werandy. W próbie z przeciwległymi trasami dwoje gości rozsunęło się, minęło i dotarło do swoich celów. Sprawdzono drzwi ze znacznikiem odwróconym o 180° w Pizzy i Kebabie. Bez sesji Relay i testu Androida.
+
+## 2026-12-14 — weranda z kafelków i nawigacja gości
+
+W Unity 6000.6.3f1 przebudowano i zapisano trzy poziomy. Sprawdzono dziesięć pól werandy z colliderami podłogi, zadaszenie nad dwoma polami i obecność znacznika drzwi. W Play Mode z interwałem testowym 0,65 s w każdej scenie pojawiło się trzech gości, zanim pierwszy dotarł do głowy kolejki. Pierwszy przeszedł przez oznaczone drzwi, ominął dodatkowy collider blokujący prostą drogę do stolika i wyszedł po posiłku. Zbadano promieniami z pozycji kamery, czy bryły zadaszenia zasłaniają obszar głowy gościa w punkcie startowym. Próba działała bez renderowania, sesji Relay i Androida.
+
+## 2026-12-14 — fizyczna kolejka, opuszczanie sali i ekran wyników
+
+W Unity 6000.6.3f1 sprawdzono w Play Mode wszystkie trzy poziomy bez renderowania. Dwie postacie utworzyły kolejkę przy zabrudzonych stolikach. Pierwsza zajęła miejsce, mimo że blat ponownie zablokowano po rezerwacji, przyjęła zamówienie i wyszła po posiłku, a druga dotarła do innego stołu. Sprawdzono losowanie obu wariantów każdej kuchni i uruchomienie prefabu GameOverScreen w lokalnym Play Mode. Rzeczywiste kroki PlayerMotor lekko przesunęły klienta na werandzie. CharacterController pozostał przy podłodze i po właściwej stronie collidera. W burgerowni przebudowa siatki zachowała spawner i znacznik wejścia. Bez oceny obrazu, rzeczywistej sesji Relay i testu Androida.
+
+## 2026-12-14 — wejście i fizyka gości restauracji
+
+W Unity 6000.6.3f1 w trybie Play Mode bez renderowania sprawdzono trzy sceny. Ręczne przyjście tworzy model z animatorem pod daszkiem i prowadzi go do następnego stolika, gdy na najbliższym leży brudny talerz. Gość czeka przed rozpoczęciem Thinking, jeśli blat zajęto podczas podejścia. Po opróżnieniu blatu zajmuje miejsce. Sprawdzono pomijanie kolizji własnego krzesła, działanie etykiety kolejki oraz przesunięcie gościa przez kontroler z zadanym ruchem i powrót po ustaniu kontaktu. Nie sprawdzono renderowanego wyglądu, pełnej animacji jedzenia, sesji Relay ani Androida.
+
 ## 2026-12-14 — podparcie jedzenia i chwyt w burgerowni
 
 W Unity 6000.6.3f1 sprawdzono dolną krawędź wszystkich 12 prefabów jedzenia, styk składników z talerzem oraz wysokość podparcia na 11 stanowiskach burgerowni. W Play Mode po pełnym przejściu do pozy noszenia sprawdzono surowe mięso, burgera bez talerza i burgera matcha na talerzu. Podstawa modeli znajdowała się ok. 1,5 cm nad punktami obu dłoni na szkielecie. Test wykonano na stojącym kucharzu. Bez testu renderowanego obrazu, ruchu z daniem, Relay ani Androida.

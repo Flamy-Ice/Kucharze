@@ -15,7 +15,13 @@ namespace ModularMovement
         [SerializeField] private RestaurantDiningDefinition dining;
         [SerializeField] private RestaurantServiceDefinition service;
         [SerializeField] private RestaurantLevelVariant defaultVariant;
+        [SerializeField] private RestaurantGuestEntrance guestEntrance;
         private RestaurantLevelVariant appliedVariant;
+#if UNITY_EDITOR
+        [SerializeField, Tooltip("Enables scheduled arrivals. Turn off in Play Mode to test only manually requested guests.")]
+        private bool automaticGuestArrivals = true;
+#endif
+        internal RestaurantGuestEntrance Entrance => guestEntrance;
         public RestaurantLevelVariant Variant => appliedVariant != null ? appliedVariant : defaultVariant;
         private RestaurantDiningTable[] tables = Array.Empty<RestaurantDiningTable>();
         private readonly Queue<int> queue = new Queue<int>();
@@ -29,11 +35,13 @@ namespace ModularMovement
         public int Arrived { get; private set; }
         public int Completed { get; private set; }
         public int QueueCount => HasAuthority ? queue.Count : replicaQueue;
+        public bool QueuePatienceActive { get; private set; }
         public float QueueSeconds { get; private set; }
         public float QueueProgress => service != null ? Mathf.Clamp01(QueueSeconds / service.QueuePatienceSeconds) : 0;
         public float RemainingSeconds => timer != null ? timer.RemainingSeconds : 0;
         public bool IsFinished => Status == RestaurantServiceStatus.Completed || Status == RestaurantServiceStatus.Failed;
         public event Action Changed;
+        internal event Action QueuePatienceChanged;
         private void OnEnable()
         {
             foreach (var table in tables) if (table != null) table.GuestLost += Lost;
@@ -66,7 +74,10 @@ namespace ModularMovement
                     stations.Add(station); station.SetServiceStopped(false);
                     if (station.TryGetComponent(out RestaurantDiningTable table)) sceneTables.Add(table);
                 }
-            sceneTables.Sort((a, b) => a.transform.position.z.CompareTo(b.transform.position.z));
+            if (guestEntrance != null) guestEntrance.FindRoute();
+            sceneTables.Sort((a, b) => guestEntrance != null && guestEntrance.IsConfigured
+                ? guestEntrance.DistanceTo(a).CompareTo(guestEntrance.DistanceTo(b))
+                : a.transform.position.z.CompareTo(b.transform.position.z));
             tables = sceneTables.ToArray(); foreach (var table in tables) table.GuestLost += Lost;
             if (Variant != null) timer.RestartTimer(Variant.DurationSeconds); else timer.RestartTimer();
             Changed?.Invoke();
@@ -85,33 +96,67 @@ namespace ModularMovement
         {
             if (!started || !HasAuthority || IsFinished || !isActiveAndEnabled || !float.IsFinite(seconds) || seconds <= 0) return;
             if (Status == RestaurantServiceStatus.Open && timer.RemainingSeconds <= 0) Status = RestaurantServiceStatus.Closing;
-            if (Status == RestaurantServiceStatus.Open)
+            if (Status == RestaurantServiceStatus.Open
+#if UNITY_EDITOR
+                && automaticGuestArrivals
+#endif
+                )
             {
                 untilArrival -= seconds;
-                while (untilArrival <= 0) { queue.Enqueue(++Arrived); untilArrival += service.ArrivalSeconds; }
+                while (untilArrival <= 0) { EnqueueGuest(); untilArrival += service.ArrivalSeconds; }
             }
+            var entrance = guestEntrance;
+            if (entrance != null && entrance.IsConfigured) entrance.UpdateDoorTraffic();
+            int admitted = 0;
+            bool availableTable = false;
             foreach (var table in tables)
             {
                 if (queue.Count == 0) break;
+                if (table == null || !table.CanSeat) continue;
+                availableTable = true;
+                if (entrance != null && (!entrance.IsConfigured || !entrance.HeadIsReady)) break;
                 int guest = queue.Peek();
-                if (table != null && table.TrySeat(dining.Dish(guest - 1), guest))
+                if (table.TrySeat(dining.RandomDish(), guest, entrance))
                 {
                     queue.Dequeue();
-                    QueueSeconds = Mathf.Min(service.QueuePatienceSeconds, QueueSeconds + service.QueueRecoverySeconds);
+                    admitted++;
                 }
             }
+            int outside = entrance != null ? entrance.PhysicalWaitingCount : queue.Count;
+            bool waitingAtDoor = admitted == 0 && outside > 0
+                && (entrance == null || entrance.HeadAtEntrance && (!availableTable || entrance.HeadIsReady));
+            // Keep an established queue visible as the next guest advances into the doorway.
+            bool wasActive = QueuePatienceActive;
+            QueuePatienceActive = outside > 0 && (wasActive || waitingAtDoor);
             if (queue.Count == 0) QueueSeconds = service.QueuePatienceSeconds;
-            else
+            else if (admitted > 0)
+                QueueSeconds = Mathf.Min(service.QueuePatienceSeconds, QueueSeconds + admitted * service.QueueRecoverySeconds);
+            else if (waitingAtDoor)
             {
-                // A shared queue budget keeps pressure visible; seating guests restores a small capped amount.
-                QueueSeconds = Mathf.Max(0, QueueSeconds - seconds * (1 + Mathf.Min(10, queue.Count - 1) * .1f));
+                float drain = seconds * (1f + Mathf.Min(10, outside - 1) * .1f);
+                QueueSeconds = Mathf.Max(0, QueueSeconds - drain);
                 if (QueueSeconds <= 0) { End(RestaurantServiceFailure.Queue); return; }
             }
+
+            if (entrance != null && entrance.IsConfigured) entrance.SpawnWaitingGuest(queue);
+            if (wasActive != QueuePatienceActive || admitted > 0) QueuePatienceChanged?.Invoke();
+
             Completed = 0; bool seated = false;
-            foreach (var table in tables) if (table != null) { Completed += table.MealsFinished; seated |= table.HasGuest; }
-            if (Status == RestaurantServiceStatus.Closing && queue.Count == 0 && !seated) End(RestaurantServiceFailure.None);
+            foreach (var table in tables) if (table != null) { Completed += table.MealsFinished; seated |= table.HasGuest || table.Phase == RestaurantDiningPhase.Approaching; }
+            if (Status == RestaurantServiceStatus.Closing && QueueCount == 0 && !seated && (entrance == null || !entrance.HasDepartures)) End(RestaurantServiceFailure.None);
             Changed?.Invoke();
         }
+        private void EnqueueGuest() => queue.Enqueue(++Arrived);
+
+#if UNITY_EDITOR
+        [ContextMenu("Spawn Test Guest")]
+        private void SpawnTestGuest()
+        {
+            if (Application.isPlaying && started && HasAuthority && isActiveAndEnabled && Status == RestaurantServiceStatus.Open)
+                EnqueueGuest();
+        }
+#endif
+
         private void Lost(RestaurantDiningTable table) => End(table.LastFailurePhase == RestaurantDiningPhase.AwaitingOrder
             ? RestaurantServiceFailure.TakingOrder : RestaurantServiceFailure.Food);
         private void End(RestaurantServiceFailure failure)
@@ -123,10 +168,11 @@ namespace ModularMovement
             foreach (var station in stations) if (station != null) station.SetServiceStopped(true);
             Changed?.Invoke();
         }
-        public void ApplyReplica(RestaurantServiceStatus status, RestaurantServiceFailure failure, int arrived, int completed, int queued, float patience, float remaining)
+        public void ApplyReplica(RestaurantServiceStatus status, RestaurantServiceFailure failure, int arrived, int completed, int queued, float patience, float remaining, bool patienceActive = false)
         {
             if (HasAuthority) return;
             Status = status; Failure = failure; Arrived = arrived; Completed = completed; replicaQueue = queued; QueueSeconds = patience;
+            QueuePatienceActive = patienceActive;
             timer.ApplyReplicatedTime(remaining, status == RestaurantServiceStatus.Open);
             foreach (var station in RestaurantStation.Active)
                 if (station.gameObject.scene == gameObject.scene) station.SetServiceStopped(IsFinished);

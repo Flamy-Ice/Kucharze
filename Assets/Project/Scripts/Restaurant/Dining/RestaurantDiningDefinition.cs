@@ -13,6 +13,7 @@ namespace ModularMovement
         public int CustomerCount => Mathf.Max(1, customerCount);
         public float ArrivalSeconds => float.IsFinite(arrivalSeconds) ? Mathf.Max(0.1f, arrivalSeconds) : 2;
         public float EatingSeconds => float.IsFinite(eatingSeconds) ? Mathf.Max(0.1f, eatingSeconds) : 4;
+        internal RestaurantItemDefinition RandomDish() => dishes != null && dishes.Length > 0 ? dishes[Random.Range(0, dishes.Length)] : null;
         public RestaurantItemDefinition Dish(int index) => dishes != null && dishes.Length > 0 ? dishes[index % dishes.Length] : null;
     }
 }

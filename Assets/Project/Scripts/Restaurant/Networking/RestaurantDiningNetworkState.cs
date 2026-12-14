@@ -17,7 +17,13 @@ namespace ModularMovement
             Stage = table != null ? table.StageSeconds : 0;
         }
         public void NetworkSerialize<T>(BufferSerializer<T> serializer) where T : IReaderWriter
-        { serializer.SerializeValue(ref Phase); serializer.SerializeValue(ref Dish); serializer.SerializeValue(ref Guest); serializer.SerializeValue(ref Seconds); serializer.SerializeValue(ref Stage); }
+        {
+            serializer.SerializeValue(ref Phase);
+            serializer.SerializeValue(ref Dish);
+            serializer.SerializeValue(ref Guest);
+            serializer.SerializeValue(ref Seconds);
+            serializer.SerializeValue(ref Stage);
+        }
         public bool Equals(RestaurantDiningNetworkState other) => Phase == other.Phase && Dish == other.Dish && Guest == other.Guest && Seconds.Equals(other.Seconds) && Stage.Equals(other.Stage);
         public override bool Equals(object obj) => obj is RestaurantDiningNetworkState other && Equals(other);
         public override int GetHashCode() => HashCode.Combine(Phase, Dish, Guest, Seconds);

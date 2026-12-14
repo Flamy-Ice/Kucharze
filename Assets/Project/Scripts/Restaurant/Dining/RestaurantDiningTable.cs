@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace ModularMovement
 {
-    public enum RestaurantDiningPhase { Available, Waiting, Eating, Dirty, Thinking, AwaitingOrder, Lost }
+    public enum RestaurantDiningPhase { Available, Waiting, Eating, Dirty, Thinking, AwaitingOrder, Lost, Approaching }
 
     // Owns one seated guest's order, meal and dirty plate; food still lives in the station slot.
     [DisallowMultipleComponent, RequireComponent(typeof(RestaurantStation))]
@@ -13,6 +13,13 @@ namespace ModularMovement
         [SerializeField] private RestaurantServiceDefinition service;
         private RestaurantStation station;
         private RestaurantPlatePool pool;
+        private RestaurantGuestBody guest;
+        private RestaurantGuestBody departingGuest;
+        private RestaurantGuestEntrance entrance;
+        public RestaurantGuestBody Guest => guest;
+        public bool CanSeat => isActiveAndEnabled && Station.HasAuthority
+            && Phase == RestaurantDiningPhase.Available && Station.Item.IsEmpty
+            && (departingGuest == null || departingGuest.ClearedFirstPoint);
         public RestaurantStation Station => station != null ? station : station = GetComponent<RestaurantStation>();
         public RestaurantDiningPhase Phase { get; private set; }
         public RestaurantItemDefinition RequestedDish { get; private set; }
@@ -32,7 +39,7 @@ namespace ModularMovement
         public bool CanTakeOrder => isActiveAndEnabled && !Station.ServiceStopped && Phase == RestaurantDiningPhase.AwaitingOrder;
         internal void ConfigureService(RestaurantServiceDefinition settings)
         {
-            if (!HasGuest) service = settings;
+            if (!HasGuest && Phase != RestaurantDiningPhase.Approaching) service = settings;
         }
         public bool TryTakeOrder(RestaurantCarrier carrier)
         {
@@ -41,12 +48,21 @@ namespace ModularMovement
             TryBeginEating(); Station.MarkChanged(); Changed?.Invoke(); return true;
         }
         public bool TrySeat(RestaurantItemDefinition dish, int guestNumber)
+            => TrySeat(dish, guestNumber, null);
+
+        internal bool TrySeat(RestaurantItemDefinition dish, int guestNumber, RestaurantGuestEntrance entrance)
         {
-            if (!isActiveAndEnabled || !Station.HasAuthority || Phase != RestaurantDiningPhase.Available
+            if (!CanSeat
                 || dish == null || Station.Catalog == null || Station.Catalog.Find(dish.Identifier) != dish) return false;
+            if (entrance != null && !entrance.TryAssignHead(this)) return false;
             RequestedDish = dish; GuestNumber = guestNumber; StageSeconds = 0;
-            Phase = service != null ? RestaurantDiningPhase.Thinking : RestaurantDiningPhase.Waiting;
-            TryBeginEating();
+            if (entrance != null)
+            {
+                this.entrance = entrance;
+                guest = entrance.Guests[guestNumber];
+                Phase = RestaurantDiningPhase.Approaching;
+            }
+            else Phase = service != null ? RestaurantDiningPhase.Thinking : RestaurantDiningPhase.Waiting;
             Station.MarkChanged(); Changed?.Invoke(); return true;
         }
         internal bool TryInteract(RestaurantCarrier carrier)
@@ -77,6 +93,19 @@ namespace ModularMovement
         {
             if (!isActiveAndEnabled || !Station.HasAuthority || dining == null
                 || !float.IsFinite(deltaTime) || deltaTime <= 0) return;
+            if (guest != null)
+            {
+                guest.SetDiningPose(HasGuest, Phase == RestaurantDiningPhase.Eating);
+                if (Phase == RestaurantDiningPhase.Approaching)
+                {
+                    if (!guest.AtDestination) return;
+                    Phase = service != null ? RestaurantDiningPhase.Thinking : RestaurantDiningPhase.Waiting;
+                    guest.SetDiningPose(true, false);
+                    Station.MarkChanged();
+                    Changed?.Invoke();
+                    return;
+                }
+            }
             if (service != null && (Phase == RestaurantDiningPhase.Thinking || Phase == RestaurantDiningPhase.AwaitingOrder || Phase == RestaurantDiningPhase.Waiting))
             {
                 StageSeconds += deltaTime;
@@ -84,7 +113,7 @@ namespace ModularMovement
                 { Phase = RestaurantDiningPhase.AwaitingOrder; StageSeconds = 0; Station.MarkChanged(); }
                 else if (Phase == RestaurantDiningPhase.AwaitingOrder && StageSeconds >= service.OrderPatienceSeconds
                     || Phase == RestaurantDiningPhase.Waiting && StageSeconds >= service.FoodPatienceSeconds)
-                { LastFailurePhase = Phase; Phase = RestaurantDiningPhase.Lost; Station.MarkChanged(); GuestLost?.Invoke(this); }
+                { LastFailurePhase = Phase; Phase = RestaurantDiningPhase.Lost; RemoveGuest(); Station.MarkChanged(); GuestLost?.Invoke(this); }
                 Changed?.Invoke(); return;
             }
             if (Phase != RestaurantDiningPhase.Eating) return;
@@ -96,10 +125,28 @@ namespace ModularMovement
                 if (pool == null || !pool.Owns(Station.Item)) return;
                 Station.SetItem(new RestaurantItem(Station.Item.Identifier, pool.DirtyPlate));
                 Phase = RestaurantDiningPhase.Dirty; MealsFinished++;
+                if (guest != null && entrance != null)
+                {
+                    departingGuest = guest;
+                    entrance.SendHome(GuestNumber);
+                    guest = null;
+                }
                 Station.NotifyChanged();
             }
             Changed?.Invoke();
         }
+        private void OnDisable()
+        {
+            RemoveGuest();
+            if (Phase == RestaurantDiningPhase.Approaching) Phase = RestaurantDiningPhase.Available;
+        }
+
+        private void RemoveGuest()
+        {
+            if (guest != null && entrance != null) entrance.Remove(GuestNumber);
+            guest = null;
+        }
+
         public void ApplyReplica(RestaurantDiningPhase phase, RestaurantItemDefinition dish, int guestNumber, float seconds, float stageSeconds = 0)
         {
             if (Station.HasAuthority) return;

@@ -37,7 +37,7 @@ namespace ModularMovement
             return true;
         }
 
-        internal bool TryRefreshContactImpulse(Vector3 velocity)
+        public bool TryRefreshContactImpulse(Vector3 velocity)
         {
             Vector3 current = impulseDuration > 0 ? impulseVelocity * (impulseRemaining / impulseDuration) : Vector3.zero;
             // Sustained contact refreshes its speed rather than stacking a new burst every frame.

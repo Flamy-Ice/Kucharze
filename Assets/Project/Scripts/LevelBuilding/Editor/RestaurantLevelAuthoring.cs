@@ -99,12 +99,25 @@ public static class RestaurantLevelAuthoring
         var issues = new List<string>();
         var cells = new HashSet<Vector2Int>();
         var edges = new Dictionary<RestaurantEdge, RestaurantWallDefinition>();
-        foreach (RestaurantTile tile in Tiles(grid))
+        int guestCanopies = 0, guestEntrances = 0;
+        var tiles = Tiles(grid);
+        foreach (RestaurantTile tile in tiles)
         {
             Vector2Int cell = AuthoringCell(grid, tile);
             if (!cells.Add(cell)) issues.Add($"Two tiles occupy cell {cell}. Move or remove the duplicate tile.");
-            if (tile.Floor == null || tile.Floor.Prefab == null) issues.Add($"{tile.name}: assign a floor definition with a prefab.");
-            else ValidateFloor(tile.Floor, issues);
+            var marker = tile.Equipment != null && tile.Equipment.Prefab != null
+                ? tile.Equipment.Prefab.GetComponent<RestaurantGuestRouteTile>() : null;
+            bool canopy = marker != null && marker.ConcealedOrigin;
+            if (canopy)
+            {
+                guestCanopies++;
+                var next = marker.CoveredNeighbor(tile);
+                if (!tiles.Any(other => other.Cell == next && other.Floor != null && other.Equipment == null))
+                    issues.Add($"{tile.name}: Guest Canopy requires an adjacent floor tile without equipment at {next}.");
+            }
+            else if (marker != null) guestEntrances++;
+            if (tile.Floor != null && tile.Floor.Prefab != null) ValidateFloor(tile.Floor, issues);
+            else issues.Add($"{tile.name}: assign a floor definition with a prefab.");
             if (tile.Equipment != null && tile.Equipment.Prefab == null) issues.Add($"{tile.name}: equipment definition has no prefab.");
             foreach (RestaurantSide side in Enum.GetValues(typeof(RestaurantSide)))
             {
@@ -117,6 +130,8 @@ public static class RestaurantLevelAuthoring
                 else edges[edge] = definition;
             }
         }
+        if (guestCanopies + guestEntrances > 0 && (guestCanopies != 1 || guestEntrances != 1))
+            issues.Add("Assign one Guest Canopy and one Guest Entrance to the restaurant grid.");
         if (grid.transform.rotation != Quaternion.identity || grid.transform.lossyScale != Vector3.one)
             issues.Add("Keep the grid world rotation at zero and scale at one for world-XZ authoring.");
         return issues.Distinct().ToList();
@@ -171,7 +186,8 @@ public static class RestaurantLevelAuthoring
                 if (equipment != null)
                 {
                     Place(equipment, tile.EquipmentOffset, Quaternion.Euler(0, tile.QuarterTurns * 90, 0),
-                        tile.Equipment.Prefab.transform.localScale, recordUndo);
+                        tile.Equipment.Prefab.transform.localScale * (equipment.TryGetComponent<RestaurantGuestRouteTile>(out var marker)
+                            && marker.FootprintLength == 2 ? grid.CellSize / 2f : 1f), recordUndo);
                 }
                 if (!unique) continue;
                 foreach (RestaurantSide side in Enum.GetValues(typeof(RestaurantSide)))

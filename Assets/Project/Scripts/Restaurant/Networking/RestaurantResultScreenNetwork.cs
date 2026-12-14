@@ -1,6 +1,7 @@
 #if KUCHARZE_ONLINE
 using Unity.Netcode;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 namespace ModularMovement
 {
@@ -14,20 +15,22 @@ namespace ModularMovement
         private HudServiceResultScreen screen;
         private PlayerInputActions blockedInput;
         private bool previouslyBlocked;
-        private RestaurantServiceHud legacyHud;
+        private const string MainMenu = "Assets/Project/Scenes/Debug/Kuba/Main Menu.unity";
 
         private void Awake() => shift = GetComponent<RestaurantServiceShift>();
         private void Update()
         {
             if (actions == null) actions = FindAnyObjectByType<LobbyResultActions>();
-            if (actions == null || !actions.IsSpawned) return;
-            if (legacyHud == null) legacyHud = FindAnyObjectByType<RestaurantServiceHud>();
-            if (legacyHud != null) legacyHud.ExternalResults = true;
-            var manager = actions.NetworkManager;
-            var session = actions.GetComponent<LobbySession>();
+            if (!shift.IsFinished) { Hide(); return; }
+
+            bool online = actions != null && actions.IsSpawned;
+            var manager = online ? actions.NetworkManager : NetworkManager.Singleton;
+            var session = online ? actions.GetComponent<LobbySession>() : null;
             var loading = FindAnyObjectByType<HudLoadingScreen>();
-            if (!shift.IsFinished || !actions.ResultsAvailable || session.IsLoading || session.IsLobby || loading != null && loading.IsVisible)
+            if (online && (!actions.ResultsAvailable || session.IsLoading || session.IsLobby || loading != null && loading.IsVisible)
+                || !online && (manager != null && manager.IsListening || !shift.HasAuthority))
             { Hide(); return; }
+
             if (screen == null)
             {
                 foreach (var menu in FindObjectsByType<HudGameMenu>()) if (menu.IsOpen) menu.Close();
@@ -38,8 +41,9 @@ namespace ModularMovement
                 screen.RetryRequested += Retry;
                 screen.LeaveRequested += Leave;
                 screen.SceneChangeRequested += Hide;
-                var player = manager.LocalClient?.PlayerObject;
-                if (player != null) blockedInput = player.GetComponent<PlayerInputActions>();
+                var player = online ? manager.LocalClient?.PlayerObject : null;
+                blockedInput = online ? (player != null ? player.GetComponent<PlayerInputActions>() : null)
+                    : FindAnyObjectByType<PlayerInputActions>();
                 if (blockedInput != null)
                 { previouslyBlocked = blockedInput.ControlsBlocked; blockedInput.SetControlsBlocked(true); }
             }
@@ -48,14 +52,30 @@ namespace ModularMovement
             string reason = shift.Status == RestaurantServiceStatus.Completed ? "ALL GUESTS SERVED"
                 : shift.Failure == RestaurantServiceFailure.Queue ? "THE QUEUE LOST ITS PATIENCE"
                 : shift.Failure == RestaurantServiceFailure.TakingOrder ? "A GUEST WAS WAITING TO ORDER" : "A GUEST WAITED TOO LONG FOR FOOD";
-            screen.Present(actions.EarnedCoins, shift.Completed, (seconds / 60).ToString("00") + ":" + (seconds % 60).ToString("00"),
-                reason, actions.RetryCount, session.PlayerCount, actions.HasVoted(manager.LocalClientId));
+            screen.Present(online ? actions.EarnedCoins : 0, shift.Completed, (seconds / 60).ToString("00") + ":" + (seconds % 60).ToString("00"),
+                reason, online ? actions.RetryCount : 0, online ? session.PlayerCount : 0, online && actions.HasVoted(manager.LocalClientId));
         }
 
-        private void Back() => actions.BackToLobbyRpc();
-        private void Retry() => actions.RetryRpc();
+        private void Back()
+        {
+            if (actions != null && actions.IsSpawned) actions.BackToLobbyRpc();
+            else LoadLocal(MainMenu);
+        }
+
+        private void Retry()
+        {
+            if (actions != null && actions.IsSpawned) actions.RetryRpc();
+            else LoadLocal(gameObject.scene.path);
+        }
+
+        private void LoadLocal(string path)
+        {
+            Hide();
+            SceneManager.LoadScene(path);
+        }
         private void Leave()
         {
+            if (actions == null || !actions.IsSpawned) { LoadLocal(MainMenu); return; }
             var manager = actions.NetworkManager;
             Hide();
             if (manager.TryGetComponent(out RelayConnection connection)) connection.Disconnect();
@@ -73,11 +93,7 @@ namespace ModularMovement
             if (blockedInput != null) blockedInput.SetControlsBlocked(previouslyBlocked);
             blockedInput = null;
         }
-        private void OnDisable()
-        {
-            Hide();
-            if (legacyHud != null) legacyHud.ExternalResults = false;
-        }
+        private void OnDisable() => Hide();
     }
 }
 #endif

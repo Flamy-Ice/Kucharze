@@ -44,6 +44,13 @@ Nie dodawaj własnych elementów do **Generated Tile Scenery** ani **Generated S
 
 Na pustym polu powstaje kopia kafelka. Na zajętym polu zastępowane są jego podłoga, wyposażenie, obrót, offset i cztery ustawienia ścian; adres, własne komponenty i ręcznie dodane dekoracje docelowego kafelka pozostają zachowane. **Ctrl+Z** przywraca poprzednią konfigurację, **Ctrl+Y** ponawia kopiowanie. Kopiowanie na pole źródłowe nic nie zmienia. Nie powstają nakładające się podłogi ani collidery. Ręczne **Ctrl+D** nadal można wykorzystać do duplikowania i przesuwania; istniejące błędne duplikaty tego samego adresu trzeba najpierw rozsunąć lub usunąć.
 
+## Wejście i zadaszenie dla gości
+
+1. Na polu tuż za otwartą krawędzią drzwi, po stronie wnętrza, wybierz **Restaurant Tile > Equipment > Guest Entrance**. W trzech restauracjach użyj **Tile_-1_-3** z **Quarter Turns = 0**. Lokalny kierunek +Z standardowo wskazuje wnętrze. Przy obrocie znacznika o 180° klienci rozpoznają stronę zewnętrzną po położeniu daszku. Krawędź między tym polem a werandą zostaw bez ściany.
+2. Na lewym końcu werandy ustaw **Guest Canopy** jako **Equipment** na **Tile_-5_-4**, z **Quarter Turns = 1** i **Equipment Offset = (0, 0, 0)**. Daszek zajmuje to pole oraz sąsiednie pole po prawej stronie względem kierunku wyjścia. W tej orientacji sąsiadem jest **Tile_-5_-5**. Przypisz mu podłogę i zostaw **Equipment = None**.
+3. Weranda to dwa rzędy zwykłych kafelków o adresach X od −5 do −1, Z od −5 do −4. Mają podłogę **FloorA**, a na lewym, prawym i przednim brzegu ściany **LowWall**. Wybierz poszczególne kafelki, żeby zmienić podłogę lub obrys werandy.
+4. W Play Mode klienci ustawiają się po jednym na środku kolejnych kafelków werandy, zaczynając od pola przed drzwiami. Po zwolnieniu czystego stolika pokonują oznaczone drzwi, a następnie szukają przejścia po podłogach z uwzględnieniem ścian i colliderów wyposażenia. Inspector zgłasza brak wolnego pola pod drugą częścią zadaszenia.
+
 ## Ściany wspólne
 
 Wschodnia krawędź pola (0,0) i zachodnia krawędź pola (1,0) mają jeden wspólny adres. Wystarczy skonfigurować ścianę z jednej strony. Wybranie tej samej definicji po obu stronach nadal tworzy tylko jeden prefab. Dwie różne definicje na tej samej krawędzi dają ostrzeżenie; rozstrzygnięcie jest stałe: pierwszeństwo ma pierwszy kafelek w Hierarchy. Usuń sprzeczne ustawienie albo ustaw ten sam typ po obu stronach.

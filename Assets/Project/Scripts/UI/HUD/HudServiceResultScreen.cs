@@ -38,7 +38,11 @@ namespace ModularMovement
             if (timeWorked != null) timeWorked.text = elapsed;
             if (detail != null) detail.text = reason;
             if (retryCaption != null) retryCaption.text = voted ? "READY!" : "TRY AGAIN";
-            if (voteStatus != null) voteStatus.text = "RETRY: " + votes + " / " + players + " READY";
+            if (voteStatus != null)
+            {
+                voteStatus.gameObject.SetActive(players > 0);
+                voteStatus.text = "RETRY: " + votes + " / " + players + " READY";
+            }
             if (retryButton != null) retryButton.interactable = !voted;
         }
 

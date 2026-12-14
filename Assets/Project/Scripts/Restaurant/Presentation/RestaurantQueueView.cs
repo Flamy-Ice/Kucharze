@@ -15,9 +15,9 @@ namespace ModularMovement
         private Image progress;
         private void OnEnable()
         {
-            if (!Application.isPlaying || shift == null || guestPrefab == null) return;
-            guests = new GameObject[places.Length];
-            for (int i = 0; i < places.Length; i++)
+            if (!Application.isPlaying || shift == null) return;
+            guests = new GameObject[guestPrefab != null ? places.Length : 0];
+            for (int i = 0; i < guests.Length; i++)
             {
                 guests[i] = Instantiate(guestPrefab, places[i], false); guests[i].transform.localPosition = Vector3.zero;
                 guests[i].SetActive(false);

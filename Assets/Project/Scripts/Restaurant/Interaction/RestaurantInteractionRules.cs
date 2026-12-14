@@ -28,7 +28,9 @@ namespace ModularMovement
             for (int index = 0; index < count; index++)
             {
                 RaycastHit hit = hits[index];
-                if (hit.collider.GetComponentInParent<RestaurantCarrier>() != null || hit.transform.IsChildOf(station.transform)) continue;
+                if (hit.collider.GetComponentInParent<RestaurantCarrier>() != null
+                    || hit.collider.TryGetComponent<RestaurantGuestBody>(out _)
+                    || hit.transform.IsChildOf(station.transform)) continue;
                 return false;
             }
             return true;

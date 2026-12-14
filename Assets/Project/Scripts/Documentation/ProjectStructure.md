@@ -10,6 +10,8 @@ Stan po porządkach 2026-12-13. Projekt zawiera pięć scen produkcyjnych, wspó
 | 4 | `Project/Scenes/Levels/pizzalevels.unity` | Restauracja z pizzą |
 | 5 | `Project/Scenes/Levels/kebablevels.unity` | Restauracja z kebabem |
 
+W każdej restauracji kafelki z wyposażeniem **Guest Canopy** i **Guest Entrance** wyznaczają na wykafelkowanej werandzie początek kolejki i drzwi. Zadaszenie przykrywa pole z wyposażeniem i sąsiednie pole w poprzek kierunku otwarcia. Definicje są w `Project/Gameplay/LevelBuilding/Definitions`, a model zadaszenia w `Project/Placeholders/Restaurant`. Wspólny model gościa znajduje się w `Project/Gameplay/Restaurant/GuestModel.prefab`.
+
 Każda restauracja obsługuje profile 3/4/5 minut z `Project/Gameplay/Restaurant/Levels`. Nie ma scen testowych ani lokalnych graczy zapisanych w poziomach. Graczy tworzy online prefab `Project/Lobby/Prefabs/Characters/LobbyPlayer.prefab`; domyślna lista Netcode ma tylko LobbyPlayer i LobbySession. Host może czekać sam w lobby; poziom wymaga 2–4 graczy.
 
 ## Zasoby

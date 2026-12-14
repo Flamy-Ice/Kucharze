@@ -19,10 +19,17 @@ namespace ModularMovement
 
         private static void OnPlayModeChanged(PlayModeStateChange state)
         {
-            if (state != PlayModeStateChange.EnteredPlayMode || NetworkManager.Singleton != null)
-                return;
+            if (state == PlayModeStateChange.ExitingPlayMode) SceneManager.sceneLoaded -= OnSceneLoaded;
+            if (state != PlayModeStateChange.EnteredPlayMode) return;
+            SceneManager.sceneLoaded += OnSceneLoaded;
+            AddLocalChef(SceneManager.GetActiveScene());
+        }
 
-            var scene = SceneManager.GetActiveScene();
+        private static void OnSceneLoaded(Scene scene, LoadSceneMode mode) => AddLocalChef(scene);
+
+        private static void AddLocalChef(Scene scene)
+        {
+            if (NetworkManager.Singleton != null) return;
             if (scene.path != Levels + "burgerlevels.unity" &&
                 scene.path != Levels + "pizzalevels.unity" &&
                 scene.path != Levels + "kebablevels.unity")

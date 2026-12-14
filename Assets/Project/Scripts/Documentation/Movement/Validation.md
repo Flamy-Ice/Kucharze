@@ -1,5 +1,15 @@
 # Wykonane sprawdzenia
 
+## 2026-12-14 — proporcje blatów stolików
+
+W trzech prefabach stolików sprawdzono zmianę skali modelu i kolizji blatu w tej samej proporcji na osi X. Bez oględzin w Unity i testu Play Mode.
+
+
+## 2026-12-14 — jedno krzesło przy stoliku
+
+W plikach trzech scen potwierdzono po trzy instancje odpowiednich prefabów. W każdym prefabie pozostało jedno krzesło z siedziskiem na lokalnym X = 1,2, zgodnym z punktem docelowym gościa. Sprawdzono odwołania do usuniętych części i wynik git diff --check. Bez testu Play Mode.
+
+
 ## 2026-12-14 — moment uruchomienia i uzupełnienia cierpliwości
 
 W Unity 6000.6.3f1 sprawdzono trzy sceny restauracji w Play Mode bez renderowania. Przy zajętych blatach w trakcie marszu spod daszku pasek pozostawał ukryty, a zapas pełny. Pasek pojawił się po zatrzymaniu pierwszego gościa przed drzwiami. Po zwolnieniu stolika część cierpliwości wróciła w klatce rezerwacji i rozpoczęcia podejścia, kiedy gość był jeszcze przed progiem. Bez testu Relay i Androida.

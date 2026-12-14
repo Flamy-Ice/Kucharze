@@ -31,10 +31,8 @@ Kebab Levels
 Tutorial Level
     Utwórz
 =====================================================================
-Dwóch gości (Jak jeden zamawia, to zamówienie nad stolikiem, jak dwóch to nad nimi, losowe ile się zjawi)
-
 Tutorial Levels
 
-Metadane + Ikona
+Metadane + Ikona + Settings
 
 Uporządkuj projekt i usuń zbędne rzeczy

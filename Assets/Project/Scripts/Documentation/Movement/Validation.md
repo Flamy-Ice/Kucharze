@@ -1,5 +1,17 @@
 # Wykonane sprawdzenia
 
+## 2026-12-14 — postprocessing lobby i restauracji
+
+W Unity 6000.6.3f1 sprawdzono globalne Volume, maski kamer i cztery aktywne efekty w lobby, Burgerze, Pizzy i Kebabie. Rendery przed i po wykonane pełną ścieżką renderowania URP w każdej z czterech scen potwierdziły zmianę obrazu. Obejrzano render każdej sceny po zmianie. Pierwsza próba uproszczonym żądaniem pojedynczej kamery nie odświeżała stosu Volume przy zmianie scen. Bez testu Play Mode, buildu i pomiarów Androida. Usunięto tymczasowy skrypt, rendery i logi.
+
+## 2026-12-14 — ustawienia Windows i Android
+
+Build wydaniowy Windows w Unity 6000.6.3f1 zakończył się pomyślnie po zmianach w Player, Quality i assetach URP. Statycznie potwierdzono ustawienia obu orientacji poziomych Androida, ARM64 i zachowanie istniejących rendererów oraz profili buildu. Wydajność, wygląd cieni i działanie na urządzeniu Android pozostają do sprawdzenia. Usunięto tymczasowy build i log.
+
+## 2026-12-14 — porządki przed wydaniem
+
+Unity 6000.6.3f1 zakończyło końcowy build wydaniowy Windows z kodem 0, bez błędów ani ostrzeżeń kompilatora C#. Sprawdzono ścieżki, GUID i kolejność pięciu scen oraz współdzielenie listy przez profile Windows i Android. `git diff --check` przeszedł, a `Placeholders` są zgodne z HEAD. Unity Services zgłosiło ostrzeżenie o powiązaniu projektu w sesji batch mimo zapisanego Cloud Project ID. Nie uruchamiano buildu, Play Mode, sesji Relay ani buildu Android. Usunięto tymczasowy build i logi.
+
 ## 2026-12-14 — proporcje blatów stolików
 
 W trzech prefabach stolików sprawdzono zmianę skali modelu i kolizji blatu w tej samej proporcji na osi X. Bez oględzin w Unity i testu Play Mode.

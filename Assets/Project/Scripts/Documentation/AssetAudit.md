@@ -96,3 +96,10 @@ Pozostawione placeholdery są używane m.in. przez dania, salę gości, kafelki,
 Archiwum poza Assets: `F:/Unity/Kucharze-removed-development-2026-12-13.verified.zip`. Zawiera 188 usuniętych assetów i 188 odpowiadających plików .meta oraz manifest. Zgodność wszystkich kopii sprawdzono przez SHA-256 przed usuwaniem. Odtworzenie par plik/.meta przywraca ich tożsamość Unity. Archiwum jest materiałem odzyskiwania, nie zależnością projektu ani częścią buildu.
 
 Pierwotne zbiorcze usuwanie zostało odrzucone przez automatyczną kontrolę ze względu na szeroki zakres i narzędzia edytora. Operację wykonano dopiero po utworzeniu i zweryfikowaniu pełnego archiwum oraz rozdzieleniu potrzebnych Inspectorów od dawnych generatorów. Rzeczywiste sprawdzenia opisuje [Validation.md](Movement/Validation.md).
+
+## Sprawdzenie przed buildem — 2026-12-14
+
+- Scena podglądowa `Project/Scenes/Debug/Szymon/Szymon.unity` wróciła po poprzednich porządkach. Usunięto ją ponownie po sprawdzeniu listy buildu i odwołań do jej nowego GUID. W projekcie pozostało pięć scen produkcyjnych.
+- Usunięto tekstury `LowPollyBunCasket_DefaultMaterial_MaskMap.png` i `LowPollyBunCasket_DefaultMaterial_Normal.png` z folderu tekstur burgera. Materiały i importery FBX nie odwoływały się do tych plików. Zachowano mapę koloru koszyka, materiały przypisywane przez importery, osobny model polewy matcha i cały katalog `Placeholders`.
+- Usunięto wpis globalnych akcji Input System wskazujący nieistniejący asset. Sceny i prefab gracza korzystają z odrębnych przypisań. Profile Windows i Android nadal współdzielą kolejność pięciu scen.
+- Dwa RPC ekranu wyników przeszły na aktualny zapis `RpcInvokePermission.Everyone`. Serwer nadal sprawdza nadawcę i stan rundy przed przyjęciem żądania.

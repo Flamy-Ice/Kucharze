@@ -86,7 +86,9 @@ Polecenie **Tools > Kucharze > Level Building > Create Burger Example** jest prz
 
 ## Kamera
 
-Wygląd bazuje na `LobbyCamera.prefab`: perspektywa, FOV 25°, nachylenie 45°, ten sam kolor tła, ustawienia URP i komponent LobbyCameraRendering. Kopia w Burger ma CinemachineBrain zamiast LobbyCameraFraming, aby tylko jeden system sterował pozycją. Oryginalna kamera lobby nie jest zmieniona.
+Wygląd bazuje na `LobbyCamera.prefab`: perspektywa, FOV 25°, nachylenie 45°, ten sam kolor tła, ustawienia URP i komponent LobbyCameraRendering. Kopia w Burger ma CinemachineBrain zamiast LobbyCameraFraming, aby tylko jeden system sterował pozycją.
+
+W lobby i trzech restauracjach kamera wyjściowa ma włączone **Rendering > Post Processing**. Obiekt **Restaurant Post Processing** w każdej z tych scen używa wspólnego profilu `Assets/Project/Settings/RestaurantLook.asset`. Wybierz profil w oknie **Project**, aby dostroić ekspozycję, kontrast, nasycenie, balans bieli, winietę lub Bloom dla wszystkich czterech scen. Bloom działa w ćwierćrozdzielczości z maksymalnie trzema iteracjami. W oknie **Game** oczekuj cieplejszych kolorów, łagodnej poświaty jasnych powierzchni i subtelnie ciemniejszych brzegów kadru.
 
 Zaznacz **Restaurant Cinemachine Camera > Restaurant Camera Rig**:
 

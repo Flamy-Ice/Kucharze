@@ -66,7 +66,7 @@ namespace ModularMovement
             PersonalCoinSave.Credit(round.ToString(), amount);
         }
 
-        [Rpc(SendTo.Server, RequireOwnership = false)]
+        [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Everyone)]
         public void RetryRpc(RpcParams rpc = default)
         {
             ulong sender = rpc.Receive.SenderClientId;
@@ -74,7 +74,7 @@ namespace ModularMovement
             if (!retryVotes.Contains(sender)) retryVotes.Add(sender);
         }
 
-        [Rpc(SendTo.Server, RequireOwnership = false)]
+        [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Everyone)]
         public void BackToLobbyRpc(RpcParams rpc = default)
         {
             if (!CanChoose(rpc.Receive.SenderClientId) || lobbyQueued) return;

@@ -27,12 +27,3 @@ Pizza Levels
 
 Kebab Levels
     Mati
-
-Tutorial Level
-    Utwórz
-=====================================================================
-Tutorial Levels
-
-Metadane + Ikona + Settings
-
-Uporządkuj projekt i usuń zbędne rzeczy

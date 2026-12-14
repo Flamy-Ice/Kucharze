@@ -9,7 +9,7 @@ RestaurantCarrier przechowuje jeden przedmiot, zasięg interakcji i opcjonalny *
 3. RestaurantCarrier na głównym obiekcie gracza ma pole **Carry Point** wskazujące ten Transform. Możesz przypisać własny punkt, o ile należy do tej samej postaci.
 4. Zapisz scenę lub zastosuj zmianę do odpowiedniego prefabu. Kolejne przygotowanie przykładu nie przestawia istniejącego punktu i nie tworzy drugiego.
 
-Domyślnie punkt leży 0,12 m powyżej środka CharacterControllera oraz 0,85 m przed nim, centralnie na osi postaci. Jest pod modelem obracanym przez PlayerRotation, więc podąża za wybranym kierunkiem także przy zablokowanym ruchu. Nie jest przyczepiony do głowy ani kości, dzięki czemu animacja nie unosi dania. Skala punktu nie zmienia skali modelu przedmiotu.
+W produkcyjnym prefabie LobbyPlayer punkt noszenia znajduje się 0,95 m nad punktem głównym postaci i 0,65 m przed nim, centralnie między dłońmi. W Inspectorze ustaw **CarryPoint > Local Position** na około **(0, 1, 0.58036)**. Skala obiektu nadrzędnego zamienia te wartości na podane odległości w świecie. Punkt jest pod modelem obracanym przez PlayerRotation i podąża za wybranym kierunkiem także przy zablokowanym ruchu. Skala punktu nie zmienia skali modelu przedmiotu.
 
 Gdy Carry Point nie jest przypisany, **Carry Offset** używa tych samych współrzędnych względem środka gracza i jego kierunku. Nie zmieniamy historycznej nazwy pola serializowanego, więc istniejące konfiguracje pozostają czytelne. Generator przenosi poprzednie domyślne punkty i offsety (Y = -0,22 lub -0,04) do Y = +0,12 m; jawnie dopasowane pozycje zachowuje. Zmiana obejmuje obu graczy Burger/Pizza i wspólny prefab InteractionPlayer, również na replikach. Transform innej postaci jest odrzucany i działa ustawienie zastępcze.
 

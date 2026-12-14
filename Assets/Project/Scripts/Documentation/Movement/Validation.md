@@ -1,5 +1,17 @@
 # Wykonane sprawdzenia
 
+## 2026-12-14 — podparcie jedzenia i chwyt w burgerowni
+
+W Unity 6000.6.3f1 sprawdzono dolną krawędź wszystkich 12 prefabów jedzenia, styk składników z talerzem oraz wysokość podparcia na 11 stanowiskach burgerowni. W Play Mode po pełnym przejściu do pozy noszenia sprawdzono surowe mięso, burgera bez talerza i burgera matcha na talerzu. Podstawa modeli znajdowała się ok. 1,5 cm nad punktami obu dłoni na szkielecie. Test wykonano na stojącym kucharzu. Bez testu renderowanego obrazu, ruchu z daniem, Relay ani Androida.
+
+## 2026-12-14 — testowy kucharz i porządki modeli burgera
+
+W Unity 6000.6.3f1 uruchomiono bezpośrednio w Play Mode wszystkie trzy kuchnie. W każdej działał lokalny kucharz z włączonym wejściem, symulacją ruchu i dostępem do interakcji. Sprawdzono start zegara, sześć dostępnych talerzy i przyjście gościa. Osobna próba Main Menu potwierdziła brak testowego kucharza. Po usunięciu zastępczych brył i przeniesieniu dostawy Unity odczytało dwanaście prefabów jedzenia przez ich definicje. Sprawdzono też zgodność GUID-ów wszystkich 23 przeniesionych plików grafiki. Bez odgrywania pełnych przepisów, testu wizualnego, sesji Relay ani testu Androida.
+
+## 2026-12-14 — modele jedzenia w burgerowni
+
+Unity 6000.6.3f1 w trybie wsadowym zaimportowało modele oraz odczytało dwanaście prefabów przez ich definicje jedzenia. Sprawdzono komplet siatek, materiały URP, zieloną polewę, położenie względem talerza i zależności sześciu modeli w scenie `burgerlevels`. Dla czterech prefabów przywrócono wszystkie oryginalne identyfikatory obiektów po zapisie Unity. Bez testu obrazu w Play Mode, sesji Relay i testu na Androidzie.
+
 ## 2026-12-14 — usunięcie podglądów restauracji
 
 Usunięto kucharza tworzonego w Play Mode, podglądy Game Over i Victory, ich skróty, metadane oraz powiązany kod edytorowy. Sprawdzono pięć scen na liście builda i referencje obu produkcyjnych prefabów wyniku we wszystkich trzech kuchniach. Build Windows zakończył się pomyślnie. Tymczasowy build i log usunięto. Nie uruchamiano meczu online ani builda Android.

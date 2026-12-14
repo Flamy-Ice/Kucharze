@@ -2,6 +2,14 @@
 
 Gra używa trzech scen w `Assets/Project/Scenes/Levels`: **burgerlevels**, **pizzalevels**, **kebablevels**. Każda ma osobną kuchnię, wydawkę, trzy stoliki, poczekalnię, jeden zlew i cztery spawny dla graczy online. Kamera pokazuje planszę z góry. Kolorowe postacie i lista graczy pomagają rozpoznać członków drużyny, a HUD pokazuje czas otwarcia. Pasek nad gościem lub kolejką pokazuje cierpliwość.
 
+## Test kuchni w edytorze
+
+1. W oknie **Project** otwórz dwuklikiem `Assets/Project/Scenes/Levels/burgerlevels`, `pizzalevels` albo `kebablevels`.
+2. Naciśnij **Play**. W hierarchii pojawi się **Test Chef** na **Chef Spawn 1**. Test używa domyślnego profilu sceny, uruchamia zegar i gości oraz udostępnia sześć czystych talerzy.
+3. Poruszaj się **WASD**, podnoś i odkładaj **E**, przytrzymaj **F**, aby pracować przy stanowisku, i naciśnij **Q**, aby użyć dasha. Po wyjściu z Play Mode kucharz znika.
+
+Kod testu działa po bezpośrednim uruchomieniu kuchni w Unity. Sesje z lobby nadal tworzą postacie przez Netcode i wymagają 2–4 graczy.
+
 ## Wybór w lobby
 
 | Pole i nazwa w lobby | Otwarcie | Klient przychodzi co | Czas na zebranie zamówienia | Czas na podanie | Cierpliwość kolejki |

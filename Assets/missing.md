@@ -33,6 +33,7 @@ Tutorial Level
 =====================================================================
 Klienci
     Animacja chodzenia i jedzenia?
+    Nie pozwalaj siadać gdy coś jest na stole
 
 Dwóch gości (Jak jeden zamawia, to zamówienie nad stolikiem, jak dwóch to nad nimi)
 

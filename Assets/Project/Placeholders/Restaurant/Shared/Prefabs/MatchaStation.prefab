@@ -285,7 +285,7 @@ MonoBehaviour:
   kind: 4
   catalog: {fileID: 11400000, guid: 1c5355648e745c94aadd19a4c52f3dc7, type: 2}
   suppliedIngredient: {fileID: 0}
-  itemOffset: {x: -0.3, y: 1.25, z: -0.15}
+  itemOffset: {x: -0.3, y: 1.15, z: -0.15}
 --- !u!114 &5355014845962468072
 MonoBehaviour:
   m_ObjectHideFlags: 0

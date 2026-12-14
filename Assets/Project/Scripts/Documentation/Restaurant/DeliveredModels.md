@@ -1,5 +1,23 @@
 # Dostarczone modele restauracji
 
+## Jedzenie w burgerowni — 2026-12-14
+
+Definicje jedzenia w `burgerlevels` korzystają z nowych FBX w wariantach z talerzem i bez talerza.
+
+| Model źródłowy | Zastosowanie |
+|---|---|
+| F_Bun_01 | Bułka |
+| F_RawMeat_01, F_GoodMeat_01, F_burntMeat_01 | Surowe, usmażone i spalone mięso |
+| F_RegularBurger_01 | Gotowy burger |
+| F_MatchaBurger_01 | Gotowy burger matcha ze zintegrowaną siatką polewy |
+| F_MatchaTopping_01 | Osobny model tej samej polewy, dostępny jako asset |
+
+W prefabach jedzenia obiekt **Delivered Model** skaluje i centruje FBX względem dotychczasowego punktu odkładania. Trzy zestawy z samym mięsem na talerzu używają tych samych prefabów mięsa co wersje bez talerza. Polewa korzysta z istniejącego zielonego materiału Matcha. Tekstury normalnych dla trzech rodzajów mięsa importują się jako Normal Map. Usunięto zastąpione bryły jedzenia. Talerze i dzbanek matchy zachowują dotychczasowe modele, a definicje i przepisy dotychczasowe odwołania. Sześć prefabów bez talerzy znajduje się w `Project/Gameplay/Restaurant/Shared/Prefabs`. Prefaby z talerzami są w `Project/Placeholders/Restaurant/Shared/Prefabs`. FBX, materiały i tekstury z dostawy są w `Project/Models/Food/Burger`.
+
+Po sprawdzeniu odwołań usunięto cztery materiały zastępcze z `Placeholders/Restaurant/Materials`: Bread, RawMeat, CookedMeat i BurntMeat.
+
+Luźna bułka, mięso i burgery mają dolną krawędź 0,025 m pod punktem odkładania, tak jak spody talerzy. Jedzenie na talerzu styka się z jego środkiem na wysokości +0,04 m względem tego punktu. W burgerowni `Item Offset Y` wynosi 1,15 m dla blatu i matchy, 1,2354 m dla palników oraz 1,1438 m dla stolika gości. Punkt noszenia na wspólnym prefabie kucharza jest dopasowany do pozy dłoni. [Konfiguracja punktu noszenia](Carrying.md).
+
 ## Aktualne foldery prefabów — 2026-12-11
 
 Prefaby, których wszystkie widoczne siatki pochodzą z dostarczonych modeli, są poza Placeholders. Niewidoczne bryły kolizji oraz funkcjonalne wskaźniki UI nie są brakującymi modelami.

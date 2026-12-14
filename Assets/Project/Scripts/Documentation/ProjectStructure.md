@@ -18,7 +18,7 @@ Każda restauracja obsługuje profile 3/4/5 minut z `Project/Gameplay/Restaurant
 - `Project/Gameplay/LevelBuilding`: używane definicje kafelków, podłóg, ścian i wyposażenia.
 - `Project/Gameplay/Restaurant`: przepisy, składniki, stacje, animacje interakcji i profile obsługi; dostarczone modele mają tu funkcjonalne prefaby.
 - `Project/Gameplay/UI`, `Project/MainMenu`: dostarczone grafiki HUD/menu oraz dźwięki.
-- `Project/Models/Environment`, `Project/textures`, `Project/Shared/Characters`: używane modele, tekstury, materiały i animacje zespołu.
+- `Project/Models/Environment`, `Project/Models/Food/Burger`, `Project/textures`, `Project/Shared/Characters`: używane modele, tekstury, materiały i animacje zespołu.
 - `Project/Shared/UI`: fonty, materiały i shadery, w tym źródło rozmycia menu.
 - `Project/Shared/Networking/DefaultNetworkPrefabs.asset`: produkcyjna lista prefabów wykrywana również przez ustawienia Netcode.
 - `Project/Placeholders`: nadal używane tymczasowe jedzenie, krzesła, podłogi, ściany, elementy lobby i oprawa UI. `UI/Results/Prefabs` zawiera GameOverScreen i VictoryScreen; usunięto ich osobne sceny podglądu, ale nie prefaby używane przez grę.
@@ -38,6 +38,6 @@ Kafelki nadal mają live preview, przyciąganie, kopiowanie w wybrane miejsce, o
 2. Zmieniaj długość i tempo przez odpowiedni profil w `Gameplay/Restaurant/Levels`.
 3. UI edytuj w zapisanych scenach i używanych prefabach. Dawne polecenia Tools do odtwarzania przykładów/podglądów nie istnieją.
 4. Zapisz scenę. W **File > Build Profiles > Open Scene List** sprawdź pięć pozycji z tabeli, z Main Menu jako pierwszą.
-5. Uruchom przez Main Menu i lobby na dwóch instancjach. Bezpośrednie Play restauracji nie tworzy lokalnego gracza.
+5. Naciśnij **Play** w otwartej scenie restauracji, aby sprawdzić kuchnię jednym testowym kucharzem. Rozgrywkę online uruchamiaj przez Main Menu i lobby na dwóch instancjach.
 
 Dokumentacja komponentów opisuje ich kontrakty. Dawne polecenia generatorów/testów we wcześniejszych opisach są historyczne; bieżący sposób pracy określa ta mapa. Wyniki wykonanych sprawdzeń i ograniczenia są w [Movement/Validation.md](Movement/Validation.md).

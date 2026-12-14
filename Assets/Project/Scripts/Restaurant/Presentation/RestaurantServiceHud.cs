@@ -14,8 +14,9 @@ namespace ModularMovement
         private void LateUpdate()
         {
             if (shift == null) return;
-            status.text = shift.Status == RestaurantServiceStatus.Closing ? "CLOSED — finish serving guests"
-                : "Served " + shift.Completed + "  |  Queue " + shift.QueueCount;
+            if (status != null && status.isActiveAndEnabled)
+                status.text = shift.Status == RestaurantServiceStatus.Closing ? "CLOSED — finish serving guests"
+                    : "Served " + shift.Completed + "  |  Queue " + shift.QueueCount;
             resultPanel.SetActive(shift.IsFinished && !ExternalResults);
             if (!shift.IsFinished || ExternalResults) return;
             string reason = shift.Failure == RestaurantServiceFailure.Queue ? "A guest waited outside too long."

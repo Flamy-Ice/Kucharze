@@ -24812,6 +24812,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ModularMovement.CoinDisplay
   wallet: {fileID: 1176093811}
   coinText: {fileID: 1610575969}
+  personalBalance: 1
 --- !u!114 &1610575969
 MonoBehaviour:
   m_ObjectHideFlags: 0

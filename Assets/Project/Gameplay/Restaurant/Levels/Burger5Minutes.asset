@@ -13,4 +13,5 @@ MonoBehaviour:
   m_Name: Burger5Minutes
   m_EditorClassIdentifier: Assembly-CSharp::ModularMovement.RestaurantLevelVariant
   durationSeconds: 300
-  service: {fileID: 11400000, guid: 9acc0d89ea1c9204ebd5f85189a83581, type: 2}
+  service: {fileID: 11400000, guid: 77678b55a7572d64893daf92ffa39023, type: 2}
+  victoryCoins: 10

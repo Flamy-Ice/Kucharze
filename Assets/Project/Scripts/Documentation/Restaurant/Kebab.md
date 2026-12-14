@@ -1,10 +1,10 @@
 # Kebab — oba przepisy
 
-Scena `Assets/Project/Placeholders/Scenes/Restaurant/Kebab.unity` pozostaje osobnym przykładem ostrych i magicznych kebabów z lokalną postacią. Grywalna restauracja online jest w `Assets/Project/Scenes/Levels/kebablevels.unity`: sala, kuchnia, wydawka, kolejka, zlew, 10 talerzy i cztery spawny. Pola 7–9 lobby wybierają warianty 3/5/7 minut tej samej sceny. Parametry i instrukcja edycji: [Levels.md](Levels.md). Nagród nie dodano.
+Grywalna restauracja online jest w `Assets/Project/Scenes/Levels/kebablevels.unity`. Ma salę, kuchnię, wydawkę, kolejkę, zlew, sześć talerzy i cztery spawny. Pola 7–9 lobby wybierają Easy, Normal i Hard w tej samej scenie. [Parametry i konfiguracja poziomów](Levels.md).
 
 ## Jak grać
 
-PC: WASD, E podnoszenie, F praca, Spacja dash. Na padzie: A/Cross podnoszenie, przytrzymaj X/Square do pracy, B/Circle dash. Praca zaczyna się od razu i nie odkłada przedmiotów. Szczegóły: [Controls.md](Controls.md). Wynik pracy zostaje na stanowisku i wymaga odebrania, z wyjątkiem rusztu — mięso trafia automatycznie do rąk lub trzymanej tortilli. Przerwanie pracy resetuje jej licznik.
+PC: WASD, E podnoszenie, F praca, Q dash. Na padzie: A/Cross podnoszenie, przytrzymaj X/Square do pracy, B/Circle dash. Praca zaczyna się od razu i nie odkłada przedmiotów. Szczegóły: [Controls.md](Controls.md). Wynik pracy zostaje na stanowisku i wymaga odebrania, z wyjątkiem rusztu — mięso trafia automatycznie do rąk lub trzymanej tortilli. Przerwanie pracy resetuje jej licznik.
 
 1. Pobierz płaską tortillę z tylnego stanowiska TortillaSupply. Możesz ją trzymać lub odłożyć na blat.
 2. Przy sąsiednim MeatSpit przytrzymaj interakcję przez 1 s pracy. Mięso jest już upieczone; czynność zbiera porcję z rusztu. Po zakończeniu trafia od razu do pustych rąk albo łączy się z trzymaną tortillą, także z sałatką. Nie trzeba klikać drugi raz. Tortilla zachowuje tożsamość; niepasujący przedmiot i tortilla mająca już mięso nie pozwalają zacząć zbierania. Ruszt odnawia następną porcję. Jedna osoba zbiera naraz.
@@ -13,7 +13,7 @@ PC: WASD, E podnoszenie, F praca, Spacja dash. Na padzie: A/Cross podnoszenie, p
 5. Zwiń doprawioną tortillę przez 1 s na dowolnym interaktywnym blacie, także wydawce lub stanowisku przygotowania. Nie ma specjalnej deski ani innego modelu blatu kebabowego. Po polaniu czekoladą na blacie dalsze trzymanie przycisku może płynnie rozpocząć zwijanie. Niepełnej tortilli nie można zawinąć. Źródła składników, toaleta, kuchenki/ogrzewacze, zlew i stoły gości zachowują swoje role.
 6. Ostry kebab włóż do KebabWarmer po lewej: 3 s do gotowości, kolejne 2 s do spalenia. Czekoladowy włóż do fioletowego MagicCauldron po prawej: 4 s do gotowości, kolejna 1 s do przekombinowania (OVERENCHANTED). Niewłaściwe urządzenie tylko przechowuje danie. Oba przechowują także inne przedmioty bez grzania. Zdjęcie zeruje licznik, zachowując aktualny stan.
 7. Gotowy kebab połącz z czystym talerzem i podaj przy stoliku zgodnie z zamówieniem. Pusty talerz można przynieść do dania albo dodać ze stojaka. Przypalone/przekombinowane można położyć na talerzu, ale gość ich nie zje. Surowe, niezwinięte i niepełne dania nie pasują do zamówienia.
-8. Gość je przez 4 s i zostawia ten sam brudny talerz. Zabierz, umyj przez 3 s w KebabSink, odbierz i zwróć do KebabPlateRack. Wspólna pula wynosi 10 sztuk. Śmietnik usuwa jedzenie; wyrzucenie dania na prawdziwym talerzu pozostawia brudny talerz do umycia.
+8. Gość je przez 8 s i zostawia ten sam brudny talerz. Zabierz, umyj przez 3 s w KebabSink, odbierz i zwróć do KebabPlateRack lub użyj ponownie. Wspólna pula wynosi sześć sztuk. Wyrzucenie dania na talerzu pozostawia brudny talerz do umycia.
 
 Przykład obsługuje łącznie 4 gości, naprzemiennie oba kebaby. To liczba całkowita, nie liczba jednocześnie siedzących klientów. Zegar zmiany nie jest jeszcze podłączony. Stół i zlew przyjmują dowolny przedmiot; tylko właściwe danie jest zjadane i tylko brudny talerz jest myty.
 

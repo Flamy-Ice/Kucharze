@@ -12,11 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ef2d71715a12e5140bc30692c5b45fdd, type: 3}
   m_Name: Kebab5MinutesTiming
   m_EditorClassIdentifier: Assembly-CSharp::ModularMovement.RestaurantServiceDefinition
-  arrivalSeconds: 20
-  firstArrivalSeconds: 2
+  arrivalSeconds: 21
+  firstArrivalSeconds: 5
   thinkingSeconds: 3
-  orderPatienceSeconds: 35
-  foodPatienceSeconds: 75
+  orderPatienceSeconds: 28
+  foodPatienceSeconds: 80
   eatingSeconds: 8
-  queuePatienceSeconds: 60
+  queuePatienceSeconds: 68
   queueRecoverySeconds: 5

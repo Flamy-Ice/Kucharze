@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace ModularMovement
@@ -20,14 +21,18 @@ namespace ModularMovement
             Mathf.RoundToInt(position.x / CellSize), Mathf.RoundToInt(position.z / CellSize));
         public Vector3 CellToLocal(Vector2Int cell) => new Vector3(cell.x * CellSize, 0, cell.y * CellSize);
 
-        public Bounds GetWorldBounds()
+        public Bounds GetWorldBounds() => GetWorldBounds(null);
+
+        public Bounds GetWorldBounds(List<Bounds> framingParts)
         {
+            framingParts?.Clear();
             var bounds = new Bounds(transform.position, Vector3.zero);
             bool found = false;
             foreach (RestaurantTile tile in GetComponentsInChildren<RestaurantTile>())
             {
                 if (tile.Grid != this) continue;
                 Vector3 center = CellToLocal(tile.Cell);
+                var part = new Bounds();
                 for (int corner = 0; corner < 8; corner++)
                 {
                     Vector3 point = transform.TransformPoint(center + new Vector3(
@@ -36,10 +41,18 @@ namespace ModularMovement
                         (corner & 4) == 0 ? -CellSize / 2 : CellSize / 2));
                     if (!found) { bounds = new Bounds(point, Vector3.zero); found = true; }
                     else bounds.Encapsulate(point);
+                    if (corner == 0) part = new Bounds(point, Vector3.zero);
+                    else part.Encapsulate(point);
                 }
+                framingParts?.Add(part);
             }
             // Include decorative overhangs and walls as well as the playable floor.
-            foreach (Renderer item in GetComponentsInChildren<Renderer>()) bounds.Encapsulate(item.bounds);
+            foreach (Renderer item in GetComponentsInChildren<Renderer>())
+            {
+                Bounds part = item.bounds;
+                bounds.Encapsulate(part);
+                framingParts?.Add(part);
+            }
             return bounds;
         }
     }

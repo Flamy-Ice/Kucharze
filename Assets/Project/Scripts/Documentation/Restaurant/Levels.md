@@ -1,40 +1,63 @@
 # Poziomy restauracji i warianty lobby
 
-Gra używa trzech scen w `Assets/Project/Scenes/Levels`: **burgerlevels**, **pizzalevels**, **kebablevels**. Pierwsza zachowuje GUID dawnego burger1. Pizza i kebab mają osobne kuchnie z istniejącymi przepisami i wyposażeniem, salę z trzema stolikami, wydawkę, jedno przejście, kolejkę, zlew, wspólne 10 talerzy i cztery spawny. Sceny nie zawierają lokalnych postaci ani dodatkowych NetworkManagerów. Przykłady Burger/Pizza/Kebab w Placeholders pozostają osobne.
+Gra używa trzech scen w `Assets/Project/Scenes/Levels`: **burgerlevels**, **pizzalevels**, **kebablevels**. Każda ma osobną kuchnię, wydawkę, trzy stoliki, poczekalnię, jeden zlew i cztery spawny dla graczy online. Kamera pokazuje planszę z góry. Kolorowe postacie i lista graczy pomagają rozpoznać członków drużyny, a HUD pokazuje czas otwarcia. Pasek nad gościem lub kolejką pokazuje cierpliwość.
 
 ## Wybór w lobby
 
-| Pole | Scena | Czas | Klient co | Cierpliwość na jedzenie |
-|---|---|---|---|---|
-| 1 — Burger 3 min | burgerlevels | 180 s | 10 s | 50 s |
-| 2 — Burger 5 min | burgerlevels | 300 s | 10 s | 50 s |
-| 3 — Burger 7 min | burgerlevels | 420 s | 10 s | 50 s |
-| 4 — Pizza 3 min | pizzalevels | 180 s | 24 s | 90 s |
-| 5 — Pizza 5 min | pizzalevels | 300 s | 22 s | 85 s |
-| 6 — Pizza 7 min | pizzalevels | 420 s | 20 s | 80 s |
-| 7 — Kebab 3 min | kebablevels | 180 s | 22 s | 80 s |
-| 8 — Kebab 5 min | kebablevels | 300 s | 20 s | 75 s |
-| 9 — Kebab 7 min | kebablevels | 420 s | 18 s | 70 s |
+| Pole i nazwa w lobby | Otwarcie | Klient przychodzi co | Czas na zebranie zamówienia | Czas na podanie | Cierpliwość kolejki |
+|---|---:|---:|---:|---:|---:|
+| 1 — Burger Easy | 3 min | 22 s | 44 s | 72 s | 72 s |
+| 2 — Burger Normal | 4 min | 19 s | 36 s | 60 s | 59 s |
+| 3 — Burger Hard | 5 min | 16 s | 28 s | 49 s | 47 s |
+| 4 — Pizza Easy | 3 min | 26 s | 44 s | 105 s | 90 s |
+| 5 — Pizza Normal | 4 min | 23 s | 36 s | 90 s | 77 s |
+| 6 — Pizza Hard | 5 min | 20 s | 28 s | 76 s | 64 s |
+| 7 — Kebab Easy | 3 min | 28 s | 44 s | 108 s | 94 s |
+| 8 — Kebab Normal | 4 min | 24 s | 36 s | 94 s | 80 s |
+| 9 — Kebab Hard | 5 min | 21 s | 28 s | 80 s | 68 s |
 
-Pierwszy klient przychodzi po 2 s, namysł trwa 3 s, zebranie zamówienia ma 35 s cierpliwości, jedzenie 8 s. Kolejka ma 45 s dla burgerów i 60 s dla pizzy/kebabów. To początkowy balans do własnej edycji, zgodnie ze zgodą użytkownika na dobranie tempa; dawne limity 6/12/16, 5/9/13 i 4/7/10 nie ograniczają tych zmian. Liczba przyjść wynika z czasu otwarcia i odstępu. Po zamknięciu obsługujemy obecnych gości; utrata cierpliwości kończy grę porażką.
+Pierwszy klient przychodzi po 5 s na każdym poziomie. Kolejni przychodzą w odstępie z tabeli, dopóki kuchnia jest otwarta. Łączna liczba przyjść wynika z odstępu i czasu otwarcia. Namysł trwa 3 s, jedzenie 8 s, a wpuszczenie gościa odzyskuje 8/6/5 s cierpliwości kolejki na Easy/Normal/Hard. Zamówienia korzystają naprzemiennie z dwóch przepisów danej kuchni. Każda dodatkowa osoba w kolejce przyspiesza ubytek jej cierpliwości.
 
-Host wybiera pole. Po pięciu sekundach wspólnej gotowości 2–4 graczy serwer ładuje odpowiednią scenę. Wariant wynika z wybranego indeksu lobby, więc wybory 3/5/7 minut mogą wskazywać tę samą scenę. Zmiana zaczyna się po zakończeniu ładowania; nowa instancja sceny zeruje poprzednie zamówienia i przywraca 10 talerzy.
+Host wybiera pole. Po pięciu sekundach wspólnej gotowości 2–4 graczy serwer ładuje odpowiednią scenę. Wariant wynika z wybranego indeksu lobby. Zmiana zaczyna się po zakończeniu ładowania. Przy stoliku trzeba zebrać zamówienie, podać pasujące danie na talerzu, a po jedzeniu zabrać naczynie, żeby zwolnić miejsce. Po zamknięciu kuchnia obsługuje gości przy stolikach i w kolejce. Wyczerpanie któregokolwiek limitu cierpliwości daje porażkę.
+
+## Balans dań i naczyń
+
+- **Burger** ma najkrótszy proces. Mięso smaży się 2 s, po kolejnych 3 s się przypala. Bułkę, mięso i talerz można łączyć w różnej kolejności. Heisenburger wymaga dodatkowego polewania matchą przez 2 s. Więcej przyjść sprawdza tempo zbierania i wydawania.
+- **Pizza** wymaga kolejno pracy z ciastem, pomidorem, sosem i serem przed pieczeniem. Pomidor i ser korzystają ze wspólnej deski, a odpowiedni moment wyjęcia pizzy ma okno 1,5 s. Drugi przepis dodaje drogę po czekoladę i dwie czynności po pieczeniu, dlatego poziomy mają dłuższy odstęp między gośćmi i więcej czasu na podanie.
+- **Kebab** wymaga rusztu, sałatki, właściwego sosu, zwijania i jednego z dwóch urządzeń. Magiczny wariant dodaje pobranie i przygotowanie czekolady, a okno wyjęcia z kotła to 1 s. Najrzadsze przyjścia i dłuższy czas na podanie zostawiają miejsce na organizację przepływu.
+- **6 wspólnych talerzy na poziom** to trzy miejsca przy stolikach, dwa talerze na kolejne dania w przygotowaniu i jeden w obiegu zlewu. Domyślna pula jest identyczna dla 2–4 graczy oraz każdego wariantu. Mycie trwa 3 s. Drużyna musi myć podczas dłuższych zmian, a każdy ponowny start przywraca sześć czystych naczyń.
+
+Parametry są punktem wyjścia opartym na kolejności operacji, wspólnych stanowiskach i liczbie miejsc. Tempo dla dwóch początkujących graczy oraz czterech doświadczonych wymaga porównania w pełnych rundach.
 
 ## Zmiana parametrów w Unity
 
-1. W **Project > Assets > Project > Gameplay > Restaurant > Levels** zaznacz np. **Pizza5Minutes**. W Inspectorze ustaw **Duration Seconds**, np. `300`. **Service** wskazuje osobny profil obsługi.
-2. Otwórz **Pizza5MinutesTiming**. Zmieniaj **Arrival Seconds**, **First Arrival Seconds**, **Thinking Seconds**, **Order Patience Seconds**, **Food Patience Seconds**, **Eating Seconds**, **Queue Patience Seconds** i **Queue Recovery Seconds**. Wartości są w sekundach. Krótszy Arrival Seconds oznacza więcej klientów. Nie zmieniaj czasów przepisów, jeśli chcesz tylko zmienić tempo poziomu.
+1. W **Project > Assets > Project > Gameplay > Restaurant > Levels** zaznacz **Pizza4Minutes**, żeby wyświetlić wariant Normal. W Inspectorze **Duration Seconds** ma wartość `240`, a **Service** wskazuje profil obsługi.
+2. Otwórz **Pizza4MinutesTiming**. **Arrival Seconds** ma wartość `23` i ustala odstęp kolejnych przyjść. **First Arrival Seconds** ma wartość `5` i ustala pierwsze przyjście. Pozostałe wartości w sekundach dotyczą namysłu, jedzenia i cierpliwości.
 3. Prefab **Project/Lobby/Prefabs/Networking/LobbySession** ma **Lobby Level Selection**. Każde pole zawiera **Gameplay Scene**, **Shift Variant**, **Title** i opcjonalną ikonę. Dla trzech wariantów rodziny przypisz tę samą scenę i trzy różne profile.
-4. Buduj aktualną wersję dla wszystkich uczestników. W **File > Build Profiles > Open Scene List** włącz Main Menu, Lobby i trzy sceny Levels. Windows/Android korzystają ze wspólnej listy. Uruchom przez Main Menu i lobby; bezpośredni Play sceny Levels nie tworzy lokalnego gracza.
-
-Generator `RestaurantLevelsSetup.ApplyBatch` zachowuje istniejące profile i istniejące układy scen. Przełącznik `-restaurant-rebuild-kitchens` służy wyłącznie do jawnego odtworzenia początkowego układu nowych kuchni i nadpisuje ich konfigurację kafelków — nie używaj go po własnej edycji poziomu. Kod i ustawienia nie dodają nowych dań, punktacji ani przycisków wyniku.
+4. Buduj aktualną wersję dla wszystkich uczestników. W **File > Build Profiles > Open Scene List** włącz Main Menu, Lobby i trzy sceny Levels. Windows i Android korzystają ze wspólnej listy. Mecze online uruchamiaj przez Main Menu i lobby.
 
 ## Ekran wyniku
 
-Trzy gotowe sceny używają teraz wspólnych ekranów Game Over/Victory. Na porażce wszyscy aktualni gracze muszą wybrać Try Again; powrót do lobby wystarczy wybrać jednej osobie. Ponowienie zachowuje wybrany profil 3/5/7 minut, a nowa instancja sceny resetuje obsługę i talerze. Leave Party korzysta z istniejącego rozłączenia. Victory pokazuje tylko przyrost portfela monet z rundy i ikonę, bez gości/czasu. Nie dodano reguł zarabiania ani nowych nagród: bez przychodu będzie 0. Konfiguracja: ServiceResultActionsSetup.ConfigureBatch; wcześniejszy RestaurantLevelsSetup nie przebudowuje sam wyglądu ekranów.
+Trzy sceny używają wspólnych ekranów Game Over i Victory. Na porażce wszyscy aktualni gracze muszą wybrać Try Again. Powrót do lobby wystarczy wybrać jednej osobie. Ponowienie zachowuje wybrany profil i resetuje obsługę oraz talerze.
+
+W prawym górnym rogu poziomu jest lokalne saldo i lista graczy w stylu lobby. W meczu online nicki nad głowami mają rozjaśnione kolory strojów kucharzy i ciemną obwódkę. Zegar przy dolnej krawędzi ma większe cyfry i mniejszą ramkę w stylu kodu pokoju. Stojak wyświetla modele dostępnych czystych talerzy.
+
+## Nagrody i zapis monet
+
+| Kuchnia | Easy | Normal | Hard |
+|---|---:|---:|---:|
+| Burger | 4 | 7 | 10 |
+| Pizza | 5 | 8 | 12 |
+| Kebab | 6 | 9 | 14 |
+
+Po zwycięstwie host przyznaje pełną kwotę każdemu podłączonemu graczowi. Porażka daje 0 monet. Victory pokazuje kwotę z tabeli.
+
+Saldo zapisuje się w pliku `coins.json` w katalogu `Application.persistentDataPath`. Na Windows projektu Kucharze jest to `%USERPROFILE%\AppData\LocalLow\DefaultCompany\Kucharze\coins.json`. Na Androidzie plik jest w katalogu danych aplikacji. Każda instalacja w danym profilu systemowym ma własne saldo. Zmiana nicku zachowuje saldo, a zapis jest lokalny dla urządzenia.
+
+Kwotę za zwycięstwo można zmienić w polu **Victory Coins** odpowiedniego profilu w **Assets > Project > Gameplay > Restaurant > Levels**.
 
 ## Architektura i sprawdzenia
 
 RestaurantLevelVariant przechowuje czas i profil RestaurantServiceDefinition. LobbyLevelSelection przypisuje profil do pola i replikuje wybrany indeks. RestaurantDiningServiceNetwork stosuje wariant na serwerze i klientach przed startem obsługi; RestaurantServiceShift ustawia profil stolików i uruchamia CountdownTimer z wybranym czasem. Core nie zależy od Netcode, a zegar pozostaje samym zegarem. Trzy sceny współdzielą istniejące przepisy i grafikę, ale mają osobne konfiguracje wyposażenia i zamówień.
 
-`RestaurantLevelsSetup.ValidateBatch` sprawdza zapisane sceny i dziewięć przypisań. Jawny `-restaurant-variants-probe` sprawdza rzeczywiste procesy host/klient, przejścia i profile; jego gotowe posiłki są celowo podstawiane przez serwer po prawdziwym pobraniu talerza, aby odizolować test obsługi od oddzielnych testów przepisów. Faktycznie wykonane testy i ograniczenia są w [Validation.md](../Movement/Validation.md).
+Graczy do poziomów tworzy sesja online po wejściu przez lobby. Aktualna lista zasobów jest w [AssetAudit.md](../AssetAudit.md), a wyniki sprawdzeń w [Validation.md](../Movement/Validation.md).

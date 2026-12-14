@@ -1,13 +1,13 @@
-﻿# Sterowanie restauracją
+# Sterowanie restauracją
 
-Każda postać ma trzy oddzielne akcje. Obowiązują w Burger, Pizza i Kebab oraz ich osobnych przykładach online.
+Każda postać ma wspólne sterowanie w Burgerze, Pizzy i Kebabie.
 
 | Akcja | PC | Xbox / PlayStation | Android |
 |---|---|---|---|
 | Ruch | WASD | Lewy analog | Joystick po lewej |
 | Podnieś / odłóż | E | A / Cross | Ikona podnoszenia |
 | Praca | Przytrzymaj F | Przytrzymaj X / Square | Przytrzymaj ikonę pracy |
-| Dash | Spacja | B / Circle | DASH, wyszarzony podczas niedostępności |
+| Dash | Q | B / Circle | DASH, wyszarzony podczas niedostępności |
 
 Bieg zachowuje dotychczasowe przypisania: lewy Shift / prawy trigger. Ruch pozostaje względem świata XZ. Nie dodano nowych zdolności.
 
@@ -18,12 +18,6 @@ Przycisk podnoszenia jest dostępny wyłącznie wtedy, gdy bieżący stan rąk i
 **Praca** zaczyna się od razu po przytrzymaniu osobnego przycisku; nie ma opóźnienia rozpoznawania 0,18 s. Służy do krojenia, wałkowania, ugniatania, rozsmarowywania, polewania, zwijania, zbierania z rusztu i mycia. Najpierw odłóż składnik przyciskiem podnoszenia. Przycisk pracy sam niczego nie odkłada ani nie podnosi. Wyjątkiem wynikającym z przepisu pozostaje ruszt: po zakończeniu zbierania mięso trafia do rąk lub trzymanej pasującej tortilli. Zakończenie zwykłej pracy zostawia danie na stanowisku; odbierasz je osobnym przyciskiem.
 
 Puszczenie pracy, utrata zaznaczonego celu/zasięgu, utrata fokusu i blokada wejścia przerywają pracę. Sam ruch oraz przepychanie nie resetują postępu, dopóki ten sam obiekt pozostaje zaznaczony. Otwarcie menu nie pauzuje świata. Przytrzymany podczas blokady przycisk trzeba puścić i nacisnąć ponownie. Podnoszenie podczas własnej pracy najpierw ją przerywa; nie pozwala zabrać przedmiotu zajętego przez inną osobę.
-
-## Jeden lokalny Player
-
-Burger, Pizza i Kebab mają jedną postać autorską o nazwie Player. Ta sama postać obsługuje WASD/E/F/Spację, standardowy pad oraz joystick i przyciski dotykowe. Nie ma podziału klawiatury, osobnych strzałek/Enter/prawego Alt ani przełącznika drugiej postaci. Kolejni gracze dołączają przez istniejący system sieciowy. Lokalne sceny autorskie są narzędziem testowym, nie nowym trybem gry jednoosobowej.
-
-Tymczasowy partner do testów interakcji i kontaktów powstaje wyłącznie w jawnym automatycznym probe; nie jest zapisany w scenie i nie pojawia się przy zwykłym Play. Podpowiedź używa ostatniego urządzenia danej postaci i rozpoznaje nazwy przycisków Xbox/PlayStation.
 
 ## Mobile i lobby
 

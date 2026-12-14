@@ -14,6 +14,8 @@ namespace ModularMovement
 
         [SerializeField, Tooltip("Text that shows the coins. If empty, uses TMP text on this object.")]
         private TMP_Text coinText;
+        [SerializeField, Tooltip("Show this device's saved player balance.")]
+        private bool personalBalance;
 
         private CoinWallet subscribedWallet;
 
@@ -29,6 +31,12 @@ namespace ModularMovement
         {
             if (coinText == null)
                 coinText = GetComponent<TMP_Text>();
+            if (personalBalance)
+            {
+                PersonalCoinSave.Changed += UpdateDisplay;
+                UpdateDisplay(PersonalCoinSave.Coins);
+                return;
+            }
             if (wallet == null)
                 wallet = GetComponentInParent<CoinWallet>();
 
@@ -44,6 +52,7 @@ namespace ModularMovement
         // Stop receiving changes while this display is disabled or being removed.
         private void OnDisable()
         {
+            PersonalCoinSave.Changed -= UpdateDisplay;
             if (subscribedWallet != null)
                 subscribedWallet.CoinsChanged -= UpdateDisplay;
             subscribedWallet = null;

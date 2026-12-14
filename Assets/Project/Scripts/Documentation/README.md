@@ -1,5 +1,7 @@
 # Dokumentacja projektu
 
+Aktualny projekt ma pięć scen produkcyjnych; dawne przykłady, podglądy i testy usunięto. Bieżące ścieżki opisuje [mapa projektu](ProjectStructure.md), a zakres porządków [audyt assetów](AssetAudit.md). Historyczne wyniki testów pozostają w Validation.md.
+
 ## Zasady pracy
 
 Krótkie zasady wspólne i wybór obowiązkowej lektury są w [AGENTS.md](../../../AGENTS.md). Szczegóły czytamy zależnie od zadania:

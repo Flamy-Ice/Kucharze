@@ -1,5 +1,6 @@
 #if KUCHARZE_ONLINE
 using System.Collections.Generic;
+using Unity.Collections;
 using Unity.Netcode;
 using UnityEngine;
 
@@ -14,8 +15,6 @@ namespace ModularMovement
         private readonly NetworkVariable<int> earned = new NetworkVariable<int>();
         private LobbySession session;
         private RestaurantServiceShift shift;
-        private CoinWallet wallet;
-        private int initialCoins;
         private bool retryQueued, lobbyQueued;
         public bool ResultsAvailable => IsSpawned && available.Value;
         public int EarnedCoins => earned.Value;
@@ -37,20 +36,20 @@ namespace ModularMovement
                 if (retryVotes.Count != 0) retryVotes.Clear();
                 earned.Value = 0;
                 shift = null;
-                wallet = null;
                 retryQueued = lobbyQueued = false;
                 return;
             }
             if (shift == null)
             {
                 shift = FindAnyObjectByType<RestaurantServiceShift>();
-                wallet = FindAnyObjectByType<CoinWallet>();
-                initialCoins = wallet != null ? wallet.Coins : 0;
             }
             if (shift == null || !shift.IsFinished) return;
             if (!available.Value)
             {
-                earned.Value = wallet != null ? Mathf.Max(0, wallet.Coins - initialCoins) : 0;
+                earned.Value = shift.Status == RestaurantServiceStatus.Completed && shift.Variant != null
+                    ? shift.Variant.VictoryCoins : 0;
+                if (earned.Value > 0)
+                    CreditVictoryRpc(new FixedString64Bytes(System.Guid.NewGuid().ToString("N")), earned.Value);
                 available.Value = true;
             }
             // Votes belong to current peers only; disconnecting never leaves a stale required vote.
@@ -59,6 +58,12 @@ namespace ModularMovement
             if (!retryQueued && !lobbyQueued && shift.Status == RestaurantServiceStatus.Failed
                 && NetworkManager.ConnectedClients.Count >= 2 && retryVotes.Count == NetworkManager.ConnectedClients.Count)
                 retryQueued = session.RestartCurrentLevel();
+        }
+
+        [Rpc(SendTo.ClientsAndHost, InvokePermission = RpcInvokePermission.Server)]
+        private void CreditVictoryRpc(FixedString64Bytes round, int amount)
+        {
+            PersonalCoinSave.Credit(round.ToString(), amount);
         }
 
         [Rpc(SendTo.Server, RequireOwnership = false)]

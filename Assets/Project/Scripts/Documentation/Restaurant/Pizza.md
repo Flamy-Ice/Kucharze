@@ -1,10 +1,10 @@
 # Pizza — kompletna pętla dań
 
-`Assets/Project/Placeholders/Scenes/Restaurant/Pizza.unity` pozostaje przykładem autorskim obu dań. Grywalna restauracja online jest w `Assets/Project/Scenes/Levels/pizzalevels.unity`: sala, kuchnia, wydawka, kolejka i obieg 10 talerzy. Pola 4–6 lobby wybierają warianty 3/5/7 minut tej samej sceny. Parametry i instrukcja edycji: [Levels.md](Levels.md). Punktacji nie dodano.
+Grywalna restauracja online jest w `Assets/Project/Scenes/Levels/pizzalevels.unity`. Ma salę, kuchnię, wydawkę, kolejkę i obieg sześciu talerzy. Pola 4–6 lobby wybierają Easy, Normal i Hard w tej samej scenie. [Parametry i konfiguracja poziomów](Levels.md).
 
 ## Jak grać
 
-Otwórz Pizza i uruchom Play. E podnosi/odkłada, przytrzymanie F pracuje od razu; Spacja wykonuje dash. Na padzie: A/Cross, X/Square i B/Circle. Najpierw odłóż składnik, potem użyj pracy. Wynik zostaje na blacie i wymaga odebrania przyciskiem podnoszenia. Puszczenie pracy lub utrata zaznaczenia stanowiska resetuje niedokończoną pracę; chodzenie i przepychanie przy zachowanym celu jej nie przerywa. Pełny opis: [Controls.md](Controls.md).
+Wejdź do kuchni przez lobby z co najmniej dwiema osobami. Na PC podnoś i odkładaj przez E, pracuj przytrzymując F, a dash wykonuj Spacją. Na padzie odpowiadają im A/Cross, X/Square i B/Circle. Najpierw odłóż składnik, potem użyj pracy. Wynik zostaje na blacie i wymaga odebrania przyciskiem podnoszenia. Puszczenie pracy lub utrata zaznaczenia stanowiska resetują niedokończoną pracę. Chodzenie i przepychanie przy zachowanym celu jej nie przerywają. [Pełne mapowanie](Controls.md).
 
 1. Pobierz kulkę ciasta z samodzielnego worka mąki na podłodze i wałkuj przez 1 s na sąsiednim blacie.
 2. Pobierz pomidor i ugniataj przez 1 s na jednym blacie z deską i nożem (PreparationCounter). Na tym samym blacie pokrój ser przez 1,5 s. Krojenie i ugniatanie nadal wymagają deski. Rozsmarowywanie sosu działa na wszystkich powierzchniach odkładania: zwykłym blacie, desce, blacie z wałkiem, stacji czekolady, piecu, zlewie i stole.
@@ -12,7 +12,7 @@ Otwórz Pizza i uruchom Play. E podnosi/odkłada, przytrzymanie F pracuje od raz
 4. Włóż kompletną surową pizzę do PizzaOven przy lewej ścianie. Po 4 s jest gotowa, kolejne 1,5 s ją przypala. Zabierz i dodaj talerz ze stojaka albo przynieś talerz do pizzy na blacie/piecu. Talerz zatrzymuje grzanie. Piec przechowuje dowolny przedmiot, ale grzeje tylko surową/gotową pizzę bez talerza. Zdjęcie resetuje licznik, zachowując stan.
 5. Dla czekoladowego zamówienia podejdź pustymi rękami do toalety i pobierz czekoladę przyciskiem podnoszenia. Postaw ją na dowolnej dostępnej powierzchni roboczej i przygotuj przez 0,5 s. Połącz przygotowaną porcję z upieczoną pizzą (z talerzem lub bez), następnie polewaj na powierzchni przez 0,5 s. Surowa czekolada, surowa pizza i spalona pizza nie tworzą tego połączenia. Toaleta jest źródłem składnika, nie blatem do odkładania dań.
 6. Sprawdź zamówienie nad stolikiem. Gość je wyłącznie pasującą gotową pizzę na prawdziwym talerzu. Na stole i w zlewie można przechować inne jedzenie; gość go nie zje.
-7. Po jedzeniu zabierz brudny talerz, umyj w PizzaSink przez 3 s, odbierz i zwróć na PizzaPlateRack. Pula to 10 sztuk wspólnych dla graczy. Brudnych nie można oddać jako czyste. Wyrzucenie dania na talerzu pozostawia brudny talerz w rękach.
+7. Po jedzeniu zabierz brudny talerz, umyj w PizzaSink przez 3 s, odbierz i zwróć na PizzaPlateRack lub użyj ponownie. Pula to sześć sztuk wspólnych dla graczy. Wyrzucenie dania na talerzu pozostawia brudny talerz w rękach.
 
 Przykład zamawia naprzemiennie obie pizze, łącznie 5 gości, z przerwą 2 s i jedzeniem 4 s. To demonstracja mechanik, jeszcze bez zegara zmiany i nagród.
 

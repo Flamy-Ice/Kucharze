@@ -1,12 +1,8 @@
-﻿# Restauracja — burgery, pizze i kebaby
+# Restauracja — burgery, pizze i kebaby
 
-[burgerlevels](BurgerRestaurant.md) (dawniej burger1/BurgerRestaurant), pizzalevels i kebablevels to trzy restauracje online w `Project/Scenes/Levels`. Dziewięć pól lobby wybiera [warianty 3/5/7 minut](Levels.md), bez kopiowania scen dla każdej długości. Każda restauracja ma własną kuchnię, wydawkę, salę z trzema stolikami, obieg naczyń oraz kolejkę i cierpliwość. Nie zawierają lokalnych graczy; oryginalne przykłady Burger/Pizza/Kebab pozostają do pracy nad mechanikami.
+[burgerlevels](BurgerRestaurant.md), [pizzalevels](Pizza.md) i [kebablevels](Kebab.md) to trzy restauracje online w `Project/Scenes/Levels`. Dziewięć pól lobby wybiera [poziomy Easy, Normal i Hard dla każdej kuchni](Levels.md). Każda restauracja ma własną kuchnię, wydawkę, salę z trzema stolikami, kolejkę i wspólną pulę sześciu talerzy. Graczy tworzy sesja online dla 2–4 osób.
 
-Rozwijamy grę po jednym zatwierdzonym etapie. Obecny zakres to wyjęcie surowego mięsa z lodówki, noszenie jednego przedmiotu, odłożenie na pusty blat, smażenie na kuchence oraz składanie burgera na czystym talerzu i 2-sekundowe polewanie go matchą na osobnym stanowisku. Wskazanie stanowiska oraz serwerowe rozstrzyganie współdzielonych przedmiotów należą do tego etapu. Zamówienia, siedzący goście-placeholder, jedzenie, 10 talerzy, brudne naczynia, zlew i zwrot na stojak są wdrożone w przykładach. Nagrody i chodzenie gości pozostają przyszłym zakresem. Integracja z lobby obejmuje wszystkie trzy restauracje i dziewięć wariantów. Cierpliwość, kolejka i zakończenie trzyminutowej zmiany są wdrożone osobno w BurgerRestaurant; starsze przykłady zachowują dawny tryb. Instrukcja i konfiguracja: [Dining.md](Dining.md). Instrukcja burgera, konfiguracja źródeł i reguły przepisu: [Assembly.md](Assembly.md).
-
-Osobna scena **Pizza** zawiera oba przepisy: ciasto, pomidor, ser, pieczenie/przypalanie, czekoladę, gości i obieg 10 talerzy. Dawne Gameplay to teraz Burger z zachowanym GUID. [Instrukcja pizzy](Pizza.md).
-
-Scena **Kebab** zawiera ruszt, oba sosy, zwijanie, ogrzewacz, magiczny kocioł i ten sam obieg gości oraz naczyń. [Instrukcja kebabów](Kebab.md).
+Gracze zbierają zamówienia, przenoszą po jednym przedmiocie, przygotowują dania, podają je na talerzach i myją naczynia. Serwer rozstrzyga dostęp do współdzielonych przedmiotów i prowadzi kolejkę, cierpliwość oraz wynik zmiany. W każdej kuchni dostępne są dwa przepisy. [Obsługa gości](ServiceLoop.md) · [Sterowanie](Controls.md)
 
 ## Sprawdzenie w Burger
 
@@ -16,7 +12,7 @@ Scena **Kebab** zawiera ruszt, oba sosy, zwijanie, ogrzewacz, magiczny kocioł i
 4. Pojawi się czerwony model surowego mięsa niesiony przed postacią. Ręce mieszczą jeden przedmiot. Ponowne naciśnięcie przy tej samej lodówce odkłada surowe mięso z powrotem do jej zapasu i zwalnia ręce. Kolejne naciśnięcie pobiera nową porcję.
 5. Podejdź do blatu na wyspie albo pozostałych interaktywnych blatów w tylnym rzędzie. Naciśnij **E / A**, aby odłożyć mięso. Puste ręce i zajęty blat oznaczają, że następne naciśnięcie podniesie ten sam przedmiot.
 6. Zajęty blat przyjmuje tylko pasujący kolejny składnik przepisu; inne przedmioty są odrzucane. Dwie osoby nie mogą zabrać tego samego mięsa. Nie ma zamiany dwóch pełnych miejsc ani odkładania na podłogę. Lodówka jest niewyczerpanym źródłem i przyjmuje tylko taki sam składnik, jaki wydaje. Zwrot włącza porcję z powrotem do zapasu; następne pobranie otrzymuje nową tożsamość.
-7. Sterowanie: WASD, E podnoszenie, F praca, Spacja dash; pad: A/Cross podnoszenie, X/Square praca, B/Circle dash. [Pełne mapowanie](Controls.md).
+7. Sterowanie: WASD, E podnoszenie, F praca, Q dash; pad: A/Cross podnoszenie, X/Square praca, B/Circle dash. [Pełne mapowanie](Controls.md).
 
 Jedna lokalna postać Player przyjmuje klawiaturę, pad i sterowanie dotykowe. Kolejni gracze dołączają online. Nie ma lokalnego podziału klawiatury ani wyboru drugiej postaci.
 
@@ -85,17 +81,9 @@ Na podstawie przekazanego opisu:
 
 Zaimplementowano oba burgery, obie pizze i oba kebaby, wraz z etapami przygotowania składników, gotowością/przypaleniem i talerzami. Pizze mają własne stanowiska i zamówienia w osobnej scenie. Instrukcja: [Pizza.md](Pizza.md). Oba kebaby mają własną scenę Kebab, ruszt, sosy, zwijanie, ogrzewacz i magiczny kocioł. Instrukcja: [Kebab.md](Kebab.md).
 
-## Plan poziomów — przyszły zakres
+## Poziomy
 
-Ustalona kolejność: najpierw kończymy mechaniki wszystkich dań Burger/Pizza/Kebab, po jednym zatwierdzonym kroku. Dopiero potem podłączamy obieg restauracji do lobby, przygotowujemy warianty 3/5/7 minut, punktację/nagrody i końcową walidację pełnych meczów przez Relay oraz na Androidzie. Bieżące testy lokalne i sieciowe nowych mechanik nadal wykonujemy na każdym etapie. To kolejność pracy, nie zgoda na jednoczesne wdrożenie wszystkich pozostałych przepisów.
-
-| Rodzaj | 3 min | 5 min | 7 min |
-|---|---:|---:|---:|
-| Burger | do 6 klientów | 12 | 16 |
-| Pizza | 5 | 9 | 13 |
-| Kebab | 4 | 7 | 10 |
-
-Liczby oznaczają łączną liczbę klientów podczas zmiany, nie równoczesną liczbę osób. Pierwszym docelowym wariantem jest Burger — 3 minuty. Przykład ma teraz wspólny limit 6 gości zamawiających burgery, wydawanie przy stoliku i mycie naczyń. Nie jest jeszcze podłączony do normalnego lobby i 3-minutowego zegara; pozostałe warianty i nagrody wymagają osobnego etapu.
+Easy, Normal i Hard odpowiadają otwarciu przez 3, 4 i 5 minut. Odstęp między przyjściami i cierpliwość gości zależą od dania i poziomu. Po zamknięciu trzeba dokończyć obsługę gości przy stołach i w kolejce. [Aktualny balans dziewięciu poziomów](Levels.md).
 
 ## Walidacja
 

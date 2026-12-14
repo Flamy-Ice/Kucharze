@@ -8,7 +8,9 @@ namespace ModularMovement
     {
         [SerializeField, Min(1)] private float durationSeconds = 180;
         [SerializeField] private RestaurantServiceDefinition service;
+        [SerializeField, Range(0, 99)] private int victoryCoins;
         public float DurationSeconds => float.IsFinite(durationSeconds) ? Mathf.Max(1, durationSeconds) : 180;
         public RestaurantServiceDefinition Service => service;
+        public int VictoryCoins => Mathf.Clamp(victoryCoins, 0, 99);
     }
 }

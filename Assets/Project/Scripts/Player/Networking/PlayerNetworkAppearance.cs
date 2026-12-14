@@ -18,7 +18,7 @@ namespace ModularMovement
         public override void OnNetworkSpawn()
         {
             palette.OnValueChanged += OnPaletteChanged;
-            Apply();
+            Apply(palette.Value);
         }
 
         public void SetPalette(int index)
@@ -26,9 +26,9 @@ namespace ModularMovement
             if (IsServer && IsSpawned && index >= 0 && index < LobbyPlayerColors.Count) palette.Value = (byte)index;
         }
 
-        private void OnPaletteChanged(byte previous, byte current) => Apply();
+        private void OnPaletteChanged(byte previous, byte current) => Apply(current);
 
-        private void Apply()
+        private void Apply(int paletteIndex)
         {
             if (tintRenderers == null) return;
             if (properties == null) properties = new MaterialPropertyBlock();
@@ -41,7 +41,7 @@ namespace ModularMovement
                     if (materials[index] == null || !materials[index].HasProperty(BaseColor)) continue;
                     renderer.GetPropertyBlock(properties, index);
                     bool teamSlot = index == 0 || (index == 1 && renderer is SkinnedMeshRenderer);
-                    Color color = teamSlot ? LobbyPlayerColors.Get(palette.Value) : materials[index].GetColor(BaseColor);
+                    Color color = teamSlot ? LobbyPlayerColors.Get(paletteIndex) : materials[index].GetColor(BaseColor);
                     if (index == 0 && renderer is MeshRenderer) color = Color.Lerp(color, Color.white, 0.35f);
                     properties.SetColor(BaseColor, color);
                     if (teamSlot && renderer is SkinnedMeshRenderer && materials[index].HasProperty("_EmissionColor"))

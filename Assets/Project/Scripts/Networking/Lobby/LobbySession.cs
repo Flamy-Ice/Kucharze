@@ -31,6 +31,7 @@ namespace ModularMovement
         private LobbyLevelSelection levelSelection;
         private string pendingScene;
         private bool sceneFinished;
+        private bool resultPaused;
 
         public bool AcceptingPlayers => IsSpawned && inLobby.Value && !loading.Value;
         public bool IsLobby => inLobby.Value;
@@ -100,7 +101,7 @@ namespace ModularMovement
             if (loading.Value) return;
             if (layout == null) FindLayout();
             rooms.PlacePlayers(NetworkManager, layout);
-            RestoreMovement();
+            if (!resultPaused) RestoreMovement();
             if (!inLobby.Value)
             {
                 if (total.Value < 2) ReturnToLobby();
@@ -145,6 +146,11 @@ namespace ModularMovement
             inLobby.Value = destinationLobby;
             loading.Value = true;
             error.Value = default;
+            PauseMovement();
+        }
+
+        private void PauseMovement()
+        {
             foreach (NetworkClient client in NetworkManager.ConnectedClientsList)
             {
                 PlayerMovementResolver resolver = client.PlayerObject != null
@@ -153,6 +159,15 @@ namespace ModularMovement
                 pausedMovement.Add(resolver);
                 resolver.SimulationEnabled = false;
             }
+        }
+
+        // Result pause and loading share one ownership list, so loading never accidentally resumes frozen Players.
+        public void SetResultPaused(bool paused)
+        {
+            if (!IsServer || !IsSpawned) return;
+            resultPaused = paused;
+            if (paused) PauseMovement();
+            else if (!loading.Value) RestoreMovement();
         }
 
         private void RestoreMovement()

@@ -1,55 +1,26 @@
-# Audyt wykorzystania assetów
+# Audyt użycia i porządki — 2026-12-13
 
-Raport z AssetDatabase, wszystkich scen Project i aktywnej listy buildu. Brak referencji nie oznacza zgody na usunięcie: narzędzia mogą tworzyć ścieżki z nazw, a biblioteka kafelków służy przyszłym poziomom. Kod, testy, dokumentacja i sceny autorskie są zachowane. Prywatne pliki są wykluczone.
+Porządki wykonano na wyraźne polecenie usunięcia nieużywanych scen, testów i pozostałości. Używane placeholdery, dokumentacja, osobiste pliki w Assets, katalog dostaw i narzędzia bieżącej edycji zostały zachowane.
 
-| Zakres | Liczba |
+| Zakres usunięcia | Liczba |
 |---|---:|
-| Wszystkie zasoby Project objęte audytem | 708 |
-| Zależności aktywnych scen, ustawień renderowania i Resources w Project | 153 |
-| Zasoby używane przez którąkolwiek scenę Project | 462 |
-| Kandydaci bez wykrytego konsumenta | 19 |
+| Sceny poza produkcyjną listą | 18 |
+| Skrypty testów, przykładów i jednorazowych generatorów | 135 |
+| Inne osierocone assety | 35 |
+| Razem assety, bez odpowiadających .meta | 188 |
 
-## Zasoby oficjalne i zewnętrzne
+## Co zostało i dlaczego
 
-Kontrola obejmuje też konsumentów w Unity i ThirdParty. Poniższe liczby dotyczą plików, bez folderów. Brak użycia przez sceny nie oznacza zbędności: Resources i biblioteki pakietów mają własne sposoby ładowania. Zasobów dostawców nie przenoszono ani nie usuwano.
+Zachowano pięć scen z listy buildu, dziewięć wariantów, zasoby osiągalne przez ich zależności, ustawienia platform/rendererów, Resources i StreamingAssets, funkcjonalny kod runtime oraz potrzebne Inspectory i ich zależności. Osobno sprawdzono dynamiczną domyślną listę Netcode, include HLSL i style USS. Lista Netcode została odchudzona z dwóch graczy testowych do produkcyjnych LobbyPlayer i LobbySession. Tymczasowy lokalny gracz z burgerlevels został usunięty. Nie usuwano bibliotek Unity/ThirdParty na podstawie niepełnych założeń o ich wewnętrznych zależnościach.
 
-| Folder | Pliki | Zależności bieżących scen Project | Zależności aktywnego buildu/renderowania |
-|---|---:|---:|---:|
-| `Assets/Unity/` | 44 | 5 | 7 |
-| `Assets/ThirdParty/` | 0 | 0 | 0 |
+Pozostawione placeholdery są używane m.in. przez dania, salę gości, kafelki, ściany, lobby i ekrany wyników. Zachowane narzędzia edycji zapewniają live preview, kopiowanie kafelków, Undo/Redo i konfigurację adapterów online po przebudowie scenerii. To nie są testy.
 
-## Aktywne sceny buildu
+## Usunięte sceny
 
-- `Assets/Project/Scenes/Debug/Kuba/Main Menu.unity`
-- `Assets/Project/Scenes/Debug/Kuba/Lobby.unity`
+- `Assets/Project/Placeholders/Scenes/Development/GameOverScreen.unity`
 - `Assets/Project/Placeholders/Scenes/Development/Kuba.unity`
-
-## Kandydaci do ręcznego przeglądu
-
-Poniższych plików nie usunięto. Ustawienia platformy, importowane źródła, fonty, materiały i wzorce generatorów mogą być potrzebne mimo braku bezpośredniego konsumenta.
-
-- `Assets/Project/Gameplay/LevelBuilding/Definitions/Counter.asset`
-- `Assets/Project/Gameplay/LevelBuilding/Definitions/Sink.asset`
-- `Assets/Project/Gameplay/LevelBuilding/Definitions/Stove.asset`
-- `Assets/Project/Gameplay/Restaurant/Pizza/Definitions/CheeseCounter.asset`
-- `Assets/Project/Gameplay/Restaurant/Pizza/Definitions/ChocolateShakingCounter.asset`
-- `Assets/Project/Gameplay/Restaurant/Pizza/Definitions/ChocolateSpreading.asset`
-- `Assets/Project/Gameplay/Restaurant/Pizza/Definitions/ChocolateSupply.asset`
-- `Assets/Project/Gameplay/Restaurant/Pizza/Definitions/SauceCounter.asset`
-- `Assets/Project/Gameplay/Restaurant/Pizza/Definitions/TomatoCounter.asset`
-- `Assets/Project/Placeholders/Lobby/Materials/Architecture/PlankA.mat`
-- `Assets/Project/Placeholders/Lobby/Materials/Architecture/PlankB.mat`
-- `Assets/Project/Placeholders/Lobby/Materials/Architecture/PlankC.mat`
-- `Assets/Project/Placeholders/Lobby/Materials/Furnishings/Clay.mat`
-- `Assets/Project/Placeholders/Lobby/Materials/Furnishings/Leaves.mat`
-- `Assets/Project/Settings/BuildProfiles/Android.asset`
-- `Assets/Project/Settings/BuildProfiles/Windows.asset`
-- `Assets/Project/Shared/Characters/Animations/Clips/rig_idle.anim`
-- `Assets/Project/Shared/Characters/Animations/Clips/rig_run .anim`
-- `Assets/Project/Shared/Characters/Animations/Clips/rig_t pose.anim`
-
-## Sceny autorskie i testowe
-
+- `Assets/Project/Placeholders/Scenes/Development/LoadingScreen.unity`
+- `Assets/Project/Placeholders/Scenes/Development/VictoryScreen.unity`
 - `Assets/Project/Placeholders/Scenes/Networking/KebabInteractionOnline.unity`
 - `Assets/Project/Placeholders/Scenes/Networking/Kuba.unity`
 - `Assets/Project/Placeholders/Scenes/Networking/OnlineTest.unity`
@@ -65,22 +36,63 @@ Poniższych plików nie usunięto. Ustawienia platformy, importowane źródła, 
 - `Assets/Project/Scenes/Debug/Mati/Mati.unity`
 - `Assets/Project/Scenes/Debug/Szymon/Szymon.unity`
 
-## Biblioteka poza bieżącymi scenami
+## Usunięte zasoby poza kodem i scenami
 
-Zasoby mające konsumenta w assetach lub jawną ścieżkę narzędzia, lecz niewykorzystane przez bieżące sceny; zachowane do edycji, testów i zgodności.
+- `Assets/Project/Gameplay/LevelBuilding/Definitions/Counter.asset`
+- `Assets/Project/Gameplay/LevelBuilding/Definitions/Sink.asset`
+- `Assets/Project/Gameplay/LevelBuilding/Definitions/Stove.asset`
+- `Assets/Project/Gameplay/LevelBuilding/Prefabs/Counter.prefab`
+- `Assets/Project/Gameplay/LevelBuilding/Prefabs/Sink.prefab`
+- `Assets/Project/Gameplay/LevelBuilding/Prefabs/Stove.prefab`
+- `Assets/Project/Gameplay/Prefabs/Cameras/Camera.prefab`
+- `Assets/Project/Gameplay/Prefabs/Characters/Player.prefab`
+- `Assets/Project/Gameplay/Prefabs/Networking/Development/InteractionPlayer.prefab`
+- `Assets/Project/Gameplay/Prefabs/Networking/Development/OnlinePlayer.prefab`
+- `Assets/Project/Gameplay/Restaurant/Definitions/DiningTable.asset`
+- `Assets/Project/Gameplay/Restaurant/Kebab/Definitions/KebabDiningTable.asset`
+- `Assets/Project/Gameplay/Restaurant/Pizza/Definitions/ChocolateFinishing.asset`
+- `Assets/Project/Gameplay/Restaurant/Pizza/Definitions/PizzaDiningTable.asset`
+- `Assets/Project/Gameplay/UI/HUD/Panels/Player2_Background.png`
+- `Assets/Project/Gameplay/UI/HUD/Panels/Player3_Background.png`
+- `Assets/Project/Gameplay/UI/PauseMenu/Buttons/end-session-button.png`
+- `Assets/Project/Gameplay/UI/PauseMenu/Buttons/options-button.png`
+- `Assets/Project/Gameplay/UI/PauseMenu/Buttons/recipes-button.png`
+- `Assets/Project/Placeholders/Lobby/Materials/Furnishings/Clay.mat`
+- `Assets/Project/Placeholders/Lobby/Materials/Furnishings/Leaves.mat`
+- `Assets/Project/Placeholders/Networking/Legacy/OnlineNetworkPrefabs.asset`
+- `Assets/Project/Placeholders/Networking/Restaurant/InteractionNetworkPrefabs.asset`
+- `Assets/Project/Placeholders/ReferenceCaptures/NicknameSetup.result`
+- `Assets/Project/Placeholders/ReferenceCaptures/NicknameSetup.result.png`
+- `Assets/Project/Placeholders/Restaurant/Kebab/Prefabs/KebabDiningTable.prefab`
+- `Assets/Project/Placeholders/Restaurant/Pizza/Prefabs/PizzaDiningTable.prefab`
+- `Assets/Project/Placeholders/Restaurant/Shared/Prefabs/DiningTable.prefab`
+- `Assets/Project/Scripts/Player/Tests/EditMode/PlayerMovementSystem3D.Tests.EditMode.asmdef`
+- `Assets/Project/Shared/Characters/Animations/Clips/rig_idle.anim`
+- `Assets/Project/Shared/Characters/Animations/Clips/rig_interact.anim`
+- `Assets/Project/Shared/Characters/Animations/Clips/rig_run .anim`
+- `Assets/Project/Shared/Characters/Animations/Clips/rig_t pose.anim`
+- `Assets/Project/Shared/Characters/Animations/Clips/rig_throw.anim`
+- `Assets/Project/Shared/Characters/Models/Player.fbx`
 
-- `Assets/Project/Gameplay/Restaurant/Pizza/Definitions/ChocolateShaking.asset` — konsument: `Assets/Project/Placeholders/Restaurant/Pizza/Prefabs/ChocolateShakingCounter.prefab`
-- `Assets/Project/Placeholders/LevelBuilding/Prefabs/Counter.prefab` — konsument: `Assets/Project/Gameplay/LevelBuilding/Definitions/Counter.asset`
-- `Assets/Project/Placeholders/LevelBuilding/Prefabs/Sink.prefab` — konsument: `Assets/Project/Gameplay/LevelBuilding/Definitions/Sink.asset`
-- `Assets/Project/Placeholders/LevelBuilding/Prefabs/Stove.prefab` — konsument: `Assets/Project/Gameplay/LevelBuilding/Definitions/Stove.asset`
-- `Assets/Project/Placeholders/ReferenceCaptures/NicknameSetup.result` — jawna ścieżka w narzędziu
-- `Assets/Project/Placeholders/ReferenceCaptures/NicknameSetup.result.png` — jawna ścieżka w narzędziu
-- `Assets/Project/Placeholders/Restaurant/Pizza/Prefabs/CheeseCounter.prefab` — konsument: `Assets/Project/Gameplay/Restaurant/Pizza/Definitions/CheeseCounter.asset`
-- `Assets/Project/Placeholders/Restaurant/Pizza/Prefabs/ChocolateShakingCounter.prefab` — konsument: `Assets/Project/Gameplay/Restaurant/Pizza/Definitions/ChocolateShakingCounter.asset`
-- `Assets/Project/Placeholders/Restaurant/Pizza/Prefabs/ChocolateSupply.prefab` — konsument: `Assets/Project/Gameplay/Restaurant/Pizza/Definitions/ChocolateSupply.asset`
-- `Assets/Project/Placeholders/Restaurant/Pizza/Prefabs/SauceCounter.prefab` — konsument: `Assets/Project/Gameplay/Restaurant/Pizza/Definitions/SauceCounter.asset`
-- `Assets/Project/Placeholders/Restaurant/Pizza/Prefabs/TomatoCounter.prefab` — konsument: `Assets/Project/Gameplay/Restaurant/Pizza/Definitions/TomatoCounter.asset`
-- `Assets/Project/Shared/Characters/Animations/Clips/rig_interact.anim` — jawna ścieżka w narzędziu
-- `Assets/Project/Shared/Characters/Animations/Clips/rig_throw.anim` — jawna ścieżka w narzędziu
-- `Assets/Project/Shared/Networking/DefaultNetworkPrefabs.asset` — jawna ścieżka w narzędziu
-- `Assets/Project/Shared/UI/Materials/MenuGaussianBlur.mat` — konsument: `Assets/Unity/Settings/PC_Renderer.asset`
+## Kod testowy i generatory
+
+- `Assets/Project/Scripts/Editor/ProjectStructure`: 8 skryptów.
+- `Assets/Project/Scripts/LevelBuilding/Development`: 3 skryptów.
+- `Assets/Project/Scripts/LevelBuilding/Editor`: 2 skryptów.
+- `Assets/Project/Scripts/Networking/Editor/Lobby`: 8 skryptów.
+- `Assets/Project/Scripts/Networking/Editor/Online`: 5 skryptów.
+- `Assets/Project/Scripts/Networking/Tests`: 4 skryptów.
+- `Assets/Project/Scripts/Player/Tests/EditMode`: 5 skryptów.
+- `Assets/Project/Scripts/Restaurant/Development`: 1 skryptów.
+- `Assets/Project/Scripts/Restaurant/Editor`: 38 skryptów.
+- `Assets/Project/Scripts/Restaurant/Tests`: 34 skryptów.
+- `Assets/Project/Scripts/UI/HUD/Editor`: 12 skryptów.
+- `Assets/Project/Scripts/UI/HUD/Tests`: 2 skryptów.
+- `Assets/Project/Scripts/UI/MainMenu/Editor`: 10 skryptów.
+- `Assets/Project/Scripts/UI/MainMenu/Tests`: 3 skryptów.
+
+## Odzyskiwanie
+
+Archiwum poza Assets: `F:/Unity/Kucharze-removed-development-2026-12-13.verified.zip`. Zawiera 188 usuniętych assetów i 188 odpowiadających plików .meta oraz manifest. Zgodność wszystkich kopii sprawdzono przez SHA-256 przed usuwaniem. Odtworzenie par plik/.meta przywraca ich tożsamość Unity. Archiwum jest materiałem odzyskiwania, nie zależnością projektu ani częścią buildu.
+
+Pierwotne zbiorcze usuwanie zostało odrzucone przez automatyczną kontrolę ze względu na szeroki zakres i narzędzia edytora. Operację wykonano dopiero po utworzeniu i zweryfikowaniu pełnego archiwum oraz rozdzieleniu potrzebnych Inspectorów od dawnych generatorów. Rzeczywiste sprawdzenia opisuje [Validation.md](Movement/Validation.md).

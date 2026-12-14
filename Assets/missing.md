@@ -20,30 +20,24 @@ Victory Screen
         Do zrobienia
 
 Burger Levels
-    Ilość talerzy
-    Klienci?
-    Komp
-    Tel
-    Pad
-    Utwórz
+    Mati
 
 Pizza Levels
-    Utwórz
+    Mati
 
 Kebab Levels
-    Utwórz
+    Mati
 
 Tutorial Level
     Utwórz
-
-Czekaj za modelami
 =====================================================================
-Pieniądze to lokalna waluta
+Klienci
+    Animacja chodzenia i jedzenia?
 
-Logika punktów, monet oraz przychodzenia gości i czasu
-Przykładowe poziomy dla Matiego
-Placeholdery rozpiska i danie ich w jeden folder
-Uporządkuj projekt
-RECIPES w Pause Menu
+Dwóch gości (Jak jeden zamawia, to zamówienie nad stolikiem, jak dwóch to nad nimi)
 
-Tutoriale
+Tutorial Levels
+
+Metadane + Ikona
+
+Uporządkuj projekt i usuń zbędne rzeczy

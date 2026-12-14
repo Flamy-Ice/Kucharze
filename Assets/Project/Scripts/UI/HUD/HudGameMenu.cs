@@ -88,7 +88,16 @@ namespace ModularMovement
             NetworkManager manager = NetworkManager.Singleton;
             if (manager != null && manager.LocalClient != null && manager.LocalClient.PlayerObject != null)
                 blockedInput = manager.LocalClient.PlayerObject.GetComponent<PlayerInputActions>();
+            if (manager == null || !manager.IsListening)
 #endif
+            {
+                PlayerInputActions candidate = null;
+                int count = 0;
+                foreach (var context in FindObjectsByType<PlayerContext>())
+                    if (context.gameObject.scene == gameObject.scene)
+                    { candidate = context.GetComponent<PlayerInputActions>(); count++; }
+                if (count == 1) blockedInput = candidate;
+            }
             if (blockedInput != null)
             {
                 controlsWereBlocked = blockedInput.ControlsBlocked;

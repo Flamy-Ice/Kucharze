@@ -13,4 +13,5 @@ MonoBehaviour:
   m_Name: Pizza5Minutes
   m_EditorClassIdentifier: Assembly-CSharp::ModularMovement.RestaurantLevelVariant
   durationSeconds: 300
-  service: {fileID: 11400000, guid: a1a49e7dbd71fef4ba96babb4cfbbf8d, type: 2}
+  service: {fileID: 11400000, guid: 92bc6cd2f1a982149bd3edfad50c398c, type: 2}
+  victoryCoins: 12

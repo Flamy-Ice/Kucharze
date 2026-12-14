@@ -1,4 +1,6 @@
-# Goście, zamówienia i dziesięć talerzy
+# Goście, zamówienia i obieg talerzy
+
+We wszystkich produkcyjnych poziomach kuchnia zaczyna z sześcioma wspólnymi talerzami. Poniższe informacje o dawnych przykładach opisują poprzednią konfigurację. [Aktualne poziomy i balans](Levels.md).
 
 Burger oraz osobny prototyp RestaurantInteractionOnline mają stół z dwoma krzesłami, siedzącego gościa-placeholder, skończony zapas talerzy i działający zlew. Aktualny przykład przyjmuje łącznie 6 gości, naprzemiennie zamawiających zwykły burger i Heisenburger. Jedna osoba zajmuje stolik naraz; kolejne stoliki można dodać jako wyposażenie kafelków, a wspólna liczba gości nadal wynosi 6. Nie ma jeszcze chodzenia gości, limitu cierpliwości, nagród ani połączenia tego prototypu z wyborem poziomów lobby i zegarem meczu.
 
@@ -20,9 +22,9 @@ Najpierw odłóż naczynie przyciskiem podnoszenia, następnie przytrzymaj osobn
 
 W runtime `RestaurantPlatePool.FindForScene` korzysta z rejestru aktywnych pul, filtrowanego po scenie. Wyłączenie puli usuwa ją z rejestru, ponowne włączenie ją przywraca; testy Edit Mode zachowują wyszukiwanie przez API edytora. Nie zmienia to autorytetu serwera ani tożsamości talerzy.
 
-Każdy z 10 talerzy otrzymuje jedną tożsamość przy starcie poziomu. Identyfikator przechodzi przez pusty talerz, zestaw, danie, brudny talerz i ponownie czysty talerz. Żaden etap nie tworzy nowego naczynia. Zwrot tej samej tożsamości dwa razy jest odrzucany.
+Każdy z sześciu talerzy otrzymuje jedną tożsamość przy starcie poziomu. Identyfikator przechodzi przez pusty talerz, zestaw, danie, brudny talerz i ponownie czysty talerz. Żaden etap nie tworzy nowego naczynia. Zwrot tej samej tożsamości dwa razy jest odrzucany.
 
-Serwer inicjalizuje zapas od razu przy nadaniu autorytetu puli. Inicjalizacja jest jednorazowa dla danej instancji poziomu: kolejne wywołania, włączenie komponentu lub dołączenie gracza nie uzupełniają zużytych naczyń. Klient czeka na potwierdzony stan zapasu; domyślna niezainicjalizowana migawka sieciowa nie jest traktowana jak zero talerzy. Stojak pokazuje tylko **dostępne/pojemność**, np. **10/10**, bez instrukcji i dopisków. W burger1 stoi przy spawnach, na polu (2, 1). Zmiana sieciowej migawki wymaga aktualnego, zgodnego buildu u wszystkich uczestników.
+Serwer inicjalizuje zapas od razu przy nadaniu autorytetu puli. Inicjalizacja jest jednorazowa dla danej instancji poziomu: kolejne wywołania, włączenie komponentu lub dołączenie gracza nie uzupełniają zużytych naczyń. Klient czeka na potwierdzony stan zapasu; domyślna niezainicjalizowana migawka sieciowa nie jest traktowana jak zero talerzy. Stojak pokazuje dostępne czyste talerze jako modele naczyń. W burger1 stoi przy spawnach, na polu (2, 1). Zmiana sieciowej migawki wymaga aktualnego, zgodnego buildu u wszystkich uczestników.
 
 Zmienia to wcześniejszą zasadę śmietnika: wyrzucenie jedzenia z talerza zostawia brudny talerz w rękach. Pustego czystego ani brudnego talerza nie można zniszczyć śmietnikiem. Jedzenie bez talerza nadal znika w całości. Dzięki temu drużyna nie traci całej puli.
 

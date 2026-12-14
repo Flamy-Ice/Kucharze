@@ -89,7 +89,7 @@ namespace ModularMovement
             {
                 var held = localController.GetComponent<RestaurantCarrier>().Item;
                 prompt.text = handsEmpty ? rack.Pool.RecoveryCount > 0 ? button + ": Collect dirty return"
-                        : rack.Pool.AvailableCount > 0 ? button + ": Take plate (" + rack.Pool.AvailableCount + " left)" : "No clean plates — wash used plates"
+                        : rack.Pool.AvailableCount > 0 ? button + ": Take plate" : "No clean plates — wash used plates"
                     : held.Definition == rack.Pool.CleanPlate ? button + ": Return clean plate"
                     : held.Definition == rack.Pool.DirtyPlate ? "Wash this plate at the sink first"
                     : rack.Pool.AvailableCount > 0 && rack.Pool.RecoveryCount == 0 && target.TryGetComponent(out RestaurantAssemblyCounter plateAssembly)

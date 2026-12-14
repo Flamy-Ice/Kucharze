@@ -1,5 +1,97 @@
 # Wykonane sprawdzenia
 
+## 2026-12-14 — usunięcie podglądów restauracji
+
+Usunięto kucharza tworzonego w Play Mode, podglądy Game Over i Victory, ich skróty, metadane oraz powiązany kod edytorowy. Sprawdzono pięć scen na liście builda i referencje obu produkcyjnych prefabów wyniku we wszystkich trzech kuchniach. Build Windows zakończył się pomyślnie. Tymczasowy build i log usunięto. Nie uruchamiano meczu online ani builda Android.
+
+## 2026-12-14 — ciaśniejszy kadr restauracji
+
+Test w Unity Edit Mode sprawdził granice kafelków i rendererów przy skrajnych przesunięciach podążania za graczami. Wszystkie trzy sceny zmieściły się w obszarze kadru przy 4:3, 16:9 i 20:9. Dla 16:9 i 20:9 obliczona odległość kamery zmalała z 57,0 do 45,8 m, a dla 4:3 do 49,1 m. Test objął geometrię projekcji. Nie wykonano zrzutu z Play Mode ani testu na telefonie. Usunięto tymczasowy skrypt i log.
+
+## 2026-12-14 — większy nick nad kucharzem
+
+Po ocenie zrzutu z rozgrywki zwiększono maksymalny rozmiar napisu z 3,5 do 4,25 i poszerzono jego pole. Kolor nicku ma 25% domieszki bieli. Unity zakończyło import i kompilację. Efektu po korekcie nie sprawdzano wizualnie.
+
+## 2026-12-14 — kontrast nicków nad postaciami
+
+Zwiększono ciemną obwódkę materiału NicknameLabel z 0,18 do 0,34 i włączono dodatkowy margines tekstu w prefabie kucharza. Sprawdzono przypisanie materiału i import w Unity 6000.6.3f1 w trybie wsadowym. Wyglądu po zmianie nie sprawdzano podczas gry.
+
+## 2026-12-14 — kolorowe nicki kucharzy
+
+Unity Play Mode w burgerlevels potwierdziło aktywny napis Test Chef, niebieski kolor z palety i położenie nad postacią. Podgląd korzysta ze wspólnego prefabu gracza także w Pizzy i Kebabie. W meczu widok odczytuje replikowany indeks palety. Pełnego meczu Relay ani wyglądu na urządzeniu nie sprawdzano. Tymczasowy skrypt i log usunięto.
+
+## 2026-12-14 — czytelność timera, nicki i osobiste nagrody
+
+Unity 6000.6.3f1 zakończyło import i kompilację. Kontrola w Edit Mode sprawdziła dziewięć nagród, zegar z czcionką 106 i ramką o szerokości 340 oraz ustawienie osobistego salda we wszystkich trzech scenach. Każdy zapisany stojak miał początkowo wyłączone modele. Po zainicjalizowaniu puli w teście wyświetlał sześć modeli, po pobraniu sześciu nie wyświetlał żadnego, a po zwróceniu jednego wyświetlał jeden. Tymczasowe pliki sprawdzenia usunięto.
+
+Nie rozegrano meczu Relay, nie zapisano nagrody na rzeczywistym profilu gracza w ramach testu i nie sprawdzono renderowanego wyglądu zegara ani nicków.
+
+## 2026-12-14 — HUD restauracji i podgląd ekranów wyników
+
+Play Mode w Burgerze, Pizzy i Kebabie potwierdził obecność zegara, portfela, listy graczy, brak aktywnego pola Served/Queue i sześć widocznych modeli czystych talerzy przy starcie zmiany. Próby po pierwszych klatkach potwierdziły wynik również w Kebabie. Polecenia podglądu użyły obu prefabów przypisanych w scenie i zatrzymały czas. Sprawdzono zapisane powiązania dasha z klawiszem Q i przyciskiem wschodnim pada. Skróty F8/F9, pełne mecze Relay, urządzenia fizyczne i renderowany podgląd wyglądu pozostają poza tym sprawdzeniem. Usunięto tymczasowy skrypt i logi.
+
+## 2026-12-14 — lokalny kucharz w Play Mode
+
+Unity 6000.6.3f1 uruchomiło każdą z trzech scen bezpośrednio w Play Mode dla Easy, Normal i Hard. We wszystkich dziewięciu próbach powstał jeden lokalny kucharz, ruch z symulowanych zdarzeń klawiatury przesunął postać, zegar rozpoczął wybraną zmianę 3/4/5 minut, pojawił się pierwszy gość i pobranie czystego talerza zmniejszyło zapas z sześciu do pięciu. Osobna próba Main Menu potwierdziła brak testowego kucharza. Wczesne próby wsadowe wymagały ustawień testowych kierujących syntetyczne zdarzenia do Game View.
+
+Podgląd korzysta z istniejących scen, profili i prefabu kucharza. Kod znajduje się w katalogu Editor. Test nie obejmował pełnych przepisów, fizycznych urządzeń, buildów ani rozgrywki Relay. Tymczasowy skrypt weryfikacyjny wraz z metadanymi i logami usunięto.
+
+## 2026-12-13 — sterowanie w trzech restauracjach
+
+Sprawdzono wszystkie trzy sceny i dziewięć wariantów lobby. Produkcyjny prefab gracza ma wspólne akcje ruchu, podnoszenia, pracy i dasha dla klawiatury oraz pada. Adaptery Netcode dopuszczają lokalne wejście właściciela. W każdej scenie zweryfikowano powiązania joysticka, podnoszenia, pracy, dasha i menu, konfigurację wielodotyku w EventSystem oraz ich położenie pod komponentami HudSafeArea. Wszystkie trzy sceny mają takie same kotwice i rozmiary sterowania. Obliczenie obszarów dotyku dla 16:9, 20:9 z przykładowym wycięciem oraz 4:3 nie wykazało nakładania. Ustawienia projektu dopuszczają obie orientacje poziome na Androidzie. Windows i Android korzystają ze wspólnej listy scen.
+
+Unity 6000.6.3f1 zbudowało grę z obu zapisanych profili produkcyjnych. APK zawierało bibliotekę Unity dla ARM64. Build Windows przeszedł próbę startu bez renderowania. ADB nie wykrył telefonu ani emulatora, a XInput nie wykrył pada. Nie rozegrano meczu i nie sprawdzano reakcji na fizyczne urządzenia w rozgrywce. Usunięto tymczasowe buildy i logi.
+
+## 2026-12-13 — zmiany 3/4/5 minut i szybsze przyjścia
+
+Sprawdzono czasy otwarcia 180/240/300 s, pierwsze przyjście po 5 s i odstępy 22/19/16 s dla Burgera, 26/23/20 s dla Pizzy oraz 28/24/21 s dla Kebaba. Wszystkie dziewięć pól lobby nadal wskazuje właściwą scenę, wariant i profil obsługi. Porównanie dwunastu przemianowanych plików metadanych potwierdziło zachowanie GUID-ów. Pula każdej sceny nadal ma pojemność sześciu talerzy. Unity 6000.6.3f1 zakończyło import w trybie wsadowym z kodem 0.
+
+W uproszczonym modelu z trzema stolikami, kolejką i obiegiem naczyń bazowe założenia produkcji pozwoliły ukończyć wszystkie warianty. Przy wydłużeniu przygotowania o 35% wszystkie Easy osiągnęły wynik końcowy, a wszystkie Hard wyczerpały cierpliwość kolejki lub oczekującego gościa. Czasy produkcji w modelu są założeniami. Tej korekty nie zweryfikowano w pełnych rundach ani przez Relay.
+
+## 2026-12-13 — balans dziewięciu poziomów restauracji
+
+Zweryfikowano dziewięć powiązań pole lobby → scena → wariant → profil obsługi oraz planowaną liczbę klientów: Burger 6/12/20, Pizza 5/10/17 i Kebab 4/9/14. Sprawdzono po jednym komponencie puli z pojemnością 6 oraz po trzy stoliki w każdej scenie. Kontrola identyfikatorów GUID w trzech scenach i prefabie wyboru poziomu nie wykazała brakujących odwołań. Sprawdzono konfigurację klawiatury, pada i HUD-u Androida w burgerlevels, w tym prefab gracza online, powiązania przycisków podnoszenia i pracy, joystick, dash, safe area oraz tryby poziome w ustawieniach projektu.
+
+Unity 6000.6.3f1 zakończyło import i kompilację oraz zbudowało grę na Windows. Grę uruchomiono bez renderowania na potrzeby sprawdzenia startu. Uproszczony model obsługi sprawdził marginesy czasowe na założonych tempach przygotowania. Brak podłączonego urządzenia w ADB oraz kontrolera XInput. Pełne rundy, Relay, fizyczne sterowanie oraz wygląd podczas rozgrywki pozostają do sprawdzenia. Tymczasowy build i logi usunięto.
+
+## 2026-12-13 — production-only assets and retired development content
+
+At the user's explicit request, removed 188 unused Project assets plus their metadata: 18 scenes, 135 scripts and 35 other assets. Retired standalone dish examples, preview/network scenes (including unused teammate scenes), test assemblies/probes, one-off generators and their orphaned definitions/prefabs/materials/art. Removed the TEMP Local Test Player from burgerlevels, two development players from the default Netcode list and the unused offline-preview leave callback. The shared build list now contains only Main Menu, Lobby, burgerlevels, pizzalevels and kebablevels; all nine profiles remain. Preserved used placeholders, functional code, current custom Inspectors, live tile authoring/Undo/network authoring hooks, source GUIDs, documentation, personal Assets files, intake folder and external/official libraries. Removed empty directories nonrecursively, preserving nonempty/protected locations. Updated AGENTS' retired-example rule, contracts and current structure/audit/HUD/level documentation.
+
+The first broad deletion was blocked by automatic review for risk to active editor functionality. A safer operation was approved only after the retained code/Inspector dependency closure was reviewed and all 188 candidates plus 188 metadata files were archived outside Assets, with SHA-256 verification before each deletion. The recovery deliverable is F:/Unity/Kucharze-removed-development-2026-12-13.verified.zip; AssetAudit.md records the exact asset groups and retired scenes. Dynamic Netcode registry, shader include files, editor USS, Resources, platform settings and renderer dependencies were explicitly preserved rather than relying solely on scene references.
+
+Unity 6000.6.3f1 recompiled after deletion. All five saved scenes reopened; no missing scripts or unresolved GUID references were found in retained Project scene/prefab/data/material/controller assets. Verified nine scene/profile mappings, no scene-authored chefs in ready levels and exactly two production default network prefabs. Retained asset GUIDs were checked unchanged. Windows Development and final non-Development builds succeeded; the final build contained no temporary smoke-test script.
+
+Two local Unity Transport processes started from Main Menu, loaded Lobby and each of the three production restaurants, and verified two online chefs, ten plates, correct family profiles, Pause/Options/Recipes, local input lock/release, continuing time and shared lobby returns. The first temporary harness advanced through an asynchronous load too early; its wait handling was fixed before the successful run. These checks selected the base 3-minute profile for each family; all nine mappings were checked as saved data, not replayed as full rounds. No Internet Relay, four-peer, physical input, Android-device or visual GPU-blur test was performed during cleanup. Final temporary harnesses/tools, builds, reports and logs were removed; the recovery archive and concise audit remain as deliverables.
+
+## 2026-12-13 — ready-level pause menus, menu-only navigation and blur recovery
+
+Installed the existing Lobby pause menu with Options/Recipes in burgerlevels, pizzalevels and kebablevels, preserving one EventSystem and existing gameplay controls. Separate mobile control children are hidden while open; the safe-area Menu icon remains available. Added local input blocking/restoration for the explicitly requested offline burger fixture and offline End Session handling. Online input remains owner-local and local menus do not stop the shared clock. Added GameplayMenuNavigation.asset with the existing Value arbitration and arrows/gamepad bindings, removing only WASD UI navigation; gameplay controls and Main Menu are unchanged. Result preview regeneration preserves this assignment. HudMenuBackdrop now recovers from late/replaced cameras and re-registers captures; ready menus/results use quarter-resolution Gaussian blur with sharp overlay controls. Updated GameplayHud; reviewed AGENTS and left it unchanged.
+
+Unity 6000.6.3f1 compilation, saved-scene reopen/setup and Windows Development build passed. Actual local Play Mode verified Pause/Options/Recipes, control lock/release, continuing world time, synthetic WASD ignored with arrows/D-pad retained, both result screens, retry and time restoration. GPU pixel checks confirmed nonblank Gaussian capture and reduced edge energy (about 0.0166 to 0.000284); inspected rendered pause/Victory overlays. Initial synthetic-keyboard checks required the same explicit editor focus routing used by existing UI probes; test-only settings are restored. Final Play Mode run passed after all code changes.
+
+Two local Unity Transport processes passed all nine variants with nine pause-menu checks per peer: local input isolation from the remote Player, Options/Recipes and restored input/time. Existing result-action checks also passed unanimous retry, client lobby return and client Leave Party while results froze the world. The editor-only Player was stripped from the build. No Internet Relay, four-player, physical controller or Android/Device Simulator test was performed. Removed only this task's temporary build, logs, report markers and rendered images; reusable setup/probe code remains. No Computer Use.
+
+## 2026-12-13 — temporary local Player in burgerlevels
+
+At the user's explicit request, copied the existing offline Burger example Player to burgerlevels at chef spawn 1 as TEMP Local Test Player. Its EditorOnly root is stripped from builds and the temporary BurgerLocalPlayerPreview disables itself before simulation when an online manager is listening. Standalone Editor Play disables the unspawned scene network adapters, restores existing core station/player/service authority and ten plates, and uses the same result prefabs. F8 previews Game Over, F9 Victory with sample +25; local Try Again reloads the scene and Back to Lobby/Leave Party stop Play Mode. This is an isolated development fixture, not a multiplayer-rule or singleplayer-mode change. Level validation permits only this explicitly tagged fixture while continuing to reject ordinary local Players/connections. Other ready scenes and the offline source example were not changed.
+
+Unity 6000.6.3f1 compilation and saved-scene reopen passed. The explicit -burger-local-preview-check runtime Play Mode probe verified one active Player, service authority, ten plates, both result views with initialized blur/frozen time, local retry/reinitialization and restored time on stopping. An initial Editor-update-driven harness did not progress reliably in batch mode and was replaced by the project's runtime-probe pattern; the stalled task-owned editor was stopped after scene saving. Removed only this task's temporary logs. Physical input, online Editor loading and a new standalone build were not retested; EditorOnly stripping and online exclusion were checked by saved tag/code inspection. Updated Levels instructions; AGENTS reviewed and left unchanged because this is an explicitly requested temporary exception.
+
+## 2026-12-13 — shared result pause and live world blur
+
+Added LobbyResultPause to the persistent session: replicated result availability freezes Time.timeScale on every peer and restores the previous scale for loading, lobby, disconnect or disabling. Server movement reuses LobbySession's existing paused-resolver ownership list; result/loading pauses do not overwrite each other's restore state. No Player locomotion code or timer/scene-flow responsibility changed. Local Pause/Recipes remain nonpausing; UI entrance/feedback and networking use unscaled time. Updated the linked system contract to distinguish shared finished-round pause from local menus; AGENTS reviewed and unchanged.
+
+Replaced each result prefab's solid purple fullscreen fill with the existing HudMenuBackdrop/HudMenuCaptureFeature Gaussian blur and a 45% black dimmer. Kept the cream card/sidebar styling, button bindings and GUIDs. HudMenuBackdrop now preserves/restores RawImage.enabled and enables the live image only after a capture exists, avoiding a blank white surface in edit mode. Raised the coin eight canvas units. Added a noninteractive Backdrop Preview group assembled from existing floor/counter/sink/stove visual prefabs to the two isolated preview scenes, with a tagged camera and light; no Players/networking or new model assets. Card creation and editor preview rendering reuse the same blur; the editor captures world first, unregisters that temporary target, then draws sharp UI so the card cannot blur itself.
+
+Unity 6000.6.3f1 runtime/editor compilation, saved-scene setup and Windows Development build passed. Two local Unity Transport processes passed all nine variants with actual result button callbacks. Each result checked zero time scale on both peers, unchanged scaled time over an unscaled wait, and disabled server simulation for both Players. Unanimous same-variant retry, one-client lobby return and client Leave Party all worked while frozen; time scale returned to one for retry/lobby/disconnect, and prior plate/vote/input-lock reset checks passed. Rendered and visually inspected both updated cards with real Gaussian room blur at 1280x720; wide 2340x1080 renders also completed. A transient editor ILPP pipe error on the first render launch cleared after restarting that batch editor without deleting Library. No Internet Relay, four peers, physical controls or Android-device test for this increment. Shared pause disabling cleanup was reviewed, not exercised as a separate live test. Updated HUD instructions and retained reusable setup/probe tools. Removed only this increment's temporary build, logs, result markers and renders.
+
+## 2026-12-13 — result-card polish and compact Victory amount
+
+Changed Leave Party to a dedicated red danger style on both result cards. Victory now centers a compact coin/+amount group and has Back to Lobby plus Leave Party using the existing view events/network adapter. Display accepts +0 through +99 with at most two integer digits; the wallet and authoritative earnings are unchanged. Game Over retains its other layout and actions. Its live ready denominator was already supplied by LobbySession.PlayerCount with server-owned deduplicated votes; confirmed this is current connected membership rather than capacity four. Updated the standalone preview example to 1 / 3 ready and Victory +25.
+
+Separated card-only setup from full online scene installation so this visual increment did not resave gameplay scenes or reconfigure session rules. Both saved prefab GUIDs are retained and preview scenes inherit their changes. Unity 6000.6.3f1 compilation and saved-scene reopen checks passed. Rendered desktop 1280x720 and wide landscape 2340x1080 previews; visually inspected the updated layout, red buttons and amount/icon spacing. Direct calls to the existing result view also checked ready text for supplied party sizes 2/3/4 and compact amount boundary examples; the temporary assertions were removed afterward. Final compilation/reopen check passed. Existing online voting, RPC and leave flow were inspected, not rerun with peers in this UI-only increment; physical devices, cutouts and Play Mode input/animation were not exercised. Updated HUD documentation; AGENTS reviewed and unchanged. Removed only the increment's temporary logs and rendered images.
+
 ## 2026-12-11 — online result actions and Victory earnings
 
 Updated Game Over with Try Again, Back to Lobby, Leave Party and a replicated ready count. Added HudServiceResultScreen as a Netcode-independent view, RestaurantResultScreenNetwork as the local UI/input adapter and LobbyResultActions on the persistent session as the authoritative RPC/vote/earnings coordinator. Retry accepts one vote per connected peer, requires at least two peers and reloads the same selected variant through LobbySession. Any connected peer can return everyone from either result; a lobby choice overrides a retry still in the pending queue. Roster pruning removes disconnected votes. Leave Party reuses RelayConnection.Disconnect/Shutdown; host departure keeps the existing no-migration policy. The pending scene check also prevents starting a retry after the roster drops below two.

@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using Unity.Cinemachine;
 using UnityEngine;
 
@@ -27,6 +28,7 @@ namespace ModularMovement
         private Vector3 offset;
         private Vector3 velocity;
         private Bounds roomBounds;
+        private readonly List<Bounds> framingParts = new List<Bounds>();
         private bool hasBounds;
         private RestaurantGrid cachedRoom;
         private float nextBoundsRefresh;
@@ -40,7 +42,7 @@ namespace ModularMovement
         public void RefreshRoomBounds()
         {
             hasBounds = room != null;
-            if (hasBounds) roomBounds = room.GetWorldBounds();
+            if (hasBounds) roomBounds = room.GetWorldBounds(framingParts);
             cachedRoom = room;
             nextBoundsRefresh = Time.unscaledTime + Mathf.Max(0.05f, boundsRefreshInterval);
         }
@@ -69,16 +71,18 @@ namespace ModularMovement
                 Mathf.Max(0.01f, smoothTime), Mathf.Infinity, Time.deltaTime) : Vector3.zero;
             Quaternion rotation = Quaternion.Euler(pitch, 0, 0);
             // Reserve the entire allowed movement envelope so following never causes zoom pumping.
-            Bounds safeBounds = bounds;
-            safeBounds.Expand(new Vector3(Mathf.Abs(maximumOffset.x) * 2, 0, Mathf.Abs(maximumOffset.y) * 2));
-            float distance = Mathf.Max(Mathf.Max(1, minimumDistance), RestaurantCameraFraming.RequiredDistance(
-                safeBounds, framingCenter, rotation, fieldOfView, outputCamera.aspect, framingPadding)) + Mathf.Max(0, extraDistance);
-            transform.SetPositionAndRotation(framingCenter + offset - rotation * Vector3.forward * distance, rotation);
+            Vector3 margin = Vector3.one * Mathf.Max(0, framingPadding)
+                + new Vector3(Mathf.Abs(maximumOffset.x), 0, Mathf.Abs(maximumOffset.y));
+            float requiredDistance = RestaurantCameraFraming.RequiredDistance(
+                framingParts, framingCenter, rotation, fieldOfView, outputCamera.aspect, margin, out float verticalOffset);
+            float distance = Mathf.Max(Mathf.Max(1, minimumDistance), requiredDistance) + Mathf.Max(0, extraDistance);
+            transform.SetPositionAndRotation(
+                framingCenter + offset + rotation * new Vector3(0, verticalOffset, -distance), rotation);
             var lens = virtualCamera.Lens;
             lens.ModeOverride = LensSettings.OverrideModes.Perspective;
             lens.FieldOfView = fieldOfView;
             lens.NearClipPlane = 0.3f;
-            lens.FarClipPlane = distance + Vector3.Distance(framingCenter, bounds.center) + safeBounds.extents.magnitude + 10;
+            lens.FarClipPlane = distance + Vector3.Distance(framingCenter, bounds.center) + (bounds.extents + margin).magnitude + 10;
             virtualCamera.Lens = lens;
         }
     }

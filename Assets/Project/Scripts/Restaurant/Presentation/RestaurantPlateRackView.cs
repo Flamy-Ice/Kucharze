@@ -1,4 +1,3 @@
-using TMPro;
 using UnityEngine;
 
 namespace ModularMovement
@@ -9,17 +8,13 @@ namespace ModularMovement
     {
         [SerializeField] private Transform[] displayPlates = System.Array.Empty<Transform>();
         private RestaurantPlateRack rack;
-        private TMP_Text label;
-        private void OnEnable() { if (Application.isPlaying) { rack = GetComponent<RestaurantPlateRack>(); label = RestaurantWorldLabel.Create(transform, "Plate Stock"); } }
+        private void OnEnable() => rack = GetComponent<RestaurantPlateRack>();
         private void LateUpdate()
         {
-            if (label == null || rack.Pool == null) return;
             var pool = rack.Pool;
-            label.text = pool.HasStockState ? pool.AvailableCount + "/" + pool.Capacity : "";
+            int available = pool != null && pool.HasStockState ? pool.AvailableCount : 0;
             for (int index = 0; index < displayPlates.Length; index++)
-                if (pool.HasStockState && displayPlates[index] != null) displayPlates[index].gameObject.SetActive(index < pool.AvailableCount);
-            RestaurantWorldLabel.Position(label, transform.position + Vector3.up * 2.4f);
+                if (displayPlates[index] != null) displayPlates[index].gameObject.SetActive(index < available);
         }
-        private void OnDisable() { if (label != null) Destroy(label.transform.parent.gameObject); }
     }
 }

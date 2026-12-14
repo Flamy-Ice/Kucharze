@@ -13,4 +13,5 @@ MonoBehaviour:
   m_Name: Kebab5Minutes
   m_EditorClassIdentifier: Assembly-CSharp::ModularMovement.RestaurantLevelVariant
   durationSeconds: 300
-  service: {fileID: 11400000, guid: 15dadbcaad5ec7642ac9048658fe6c71, type: 2}
+  service: {fileID: 11400000, guid: 72d3340cdfd535f488a59143f1ca583f, type: 2}
+  victoryCoins: 14

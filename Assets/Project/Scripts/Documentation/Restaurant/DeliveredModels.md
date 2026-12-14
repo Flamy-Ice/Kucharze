@@ -1,4 +1,4 @@
-﻿# Dostarczone modele restauracji
+# Dostarczone modele restauracji
 
 ## Aktualne foldery prefabów — 2026-12-11
 
@@ -69,7 +69,7 @@ Przy budowaniu ciągu pozostaw **Cell Size = 2**, **Equipment Offset = (0,0,0)**
 
 KebabCounter używa teraz zwykłego dostarczonego modelu Counter bez wygenerowanej deski Wrapping board. Stare, nieużywane stanowiska Pizza CheeseCounter, TomatoCounter, SauceCounter, ChocolateSupply i ChocolateShakingCounter oraz ich definicje zostały usunięte; zastępują je PreparationCounter, zwykłe powierzchnie robocze i docelowa toaleta ChocolateCounter. Używane modele jedzenia, krzesła i inne potrzebne placeholdery pozostają do czasu dostarczenia zamienników.
 
-1. Przykłady Burger, Pizza i Kebab otwieraj z `Project/Placeholders/Scenes/Restaurant`. Sceny online to `Project/Scenes/Levels/burgerlevels.unity`, `pizzalevels.unity` i `kebablevels.unity`, uruchamiane przez lobby z co najmniej dwoma graczami. Warianty 3/5/7 minut korzystają z tych samych modeli. Dotychczasowe przepisy pozostają aktualne.
+1. Przykłady Burger, Pizza i Kebab otwieraj z `Project/Placeholders/Scenes/Restaurant`. Sceny online to `Project/Scenes/Levels/burgerlevels.unity`, `pizzalevels.unity` i `kebablevels.unity`, uruchamiane przez lobby z co najmniej dwoma graczami. Warianty 3/4/5 minut korzystają z tych samych modeli. Dotychczasowe przepisy pozostają aktualne.
 2. Na kafelku wybieraj ten sam Equipment co wcześniej. Podgląd i zapis sceny używają już nowych prefabów.
 3. Prefab stanowiska można otworzyć dwuklikiem i obejrzeć **Delivered Model**. Komponent RestaurantStation nadal przechowuje konfigurację źródła lub powierzchni; materiały są na rendererach wewnątrz modelu.
 4. `RestaurantChocolateSupplySetup.ApplyBatch` konfiguruje aktualne receptury, aktualizuje tutoriale i uruchamia powtarzalną integrację modeli. `RestaurantDeliveredModelsSetup.ValidateBatch` sprawdza ponowne otwarcie czterech scen, kafelki, katalogi i materiały. Nie uruchamiaj migracji w trakcie własnej niezapisanej edycji.

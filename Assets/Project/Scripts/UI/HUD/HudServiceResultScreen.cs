@@ -33,7 +33,7 @@ namespace ModularMovement
 
         public void Present(int earnedCoins, int served, string elapsed, string reason, int votes, int players, bool voted)
         {
-            if (money != null) money.text = Mathf.Max(0, earnedCoins).ToString();
+            if (money != null) money.text = "+" + Mathf.Clamp(earnedCoins, 0, 99).ToString();
             if (guests != null) guests.text = served.ToString();
             if (timeWorked != null) timeWorked.text = elapsed;
             if (detail != null) detail.text = reason;

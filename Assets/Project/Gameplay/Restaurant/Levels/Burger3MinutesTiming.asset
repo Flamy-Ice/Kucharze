@@ -12,11 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ef2d71715a12e5140bc30692c5b45fdd, type: 3}
   m_Name: Burger3MinutesTiming
   m_EditorClassIdentifier: Assembly-CSharp::ModularMovement.RestaurantServiceDefinition
-  arrivalSeconds: 10
-  firstArrivalSeconds: 2
+  arrivalSeconds: 22
+  firstArrivalSeconds: 5
   thinkingSeconds: 3
-  orderPatienceSeconds: 35
-  foodPatienceSeconds: 50
+  orderPatienceSeconds: 44
+  foodPatienceSeconds: 72
   eatingSeconds: 8
-  queuePatienceSeconds: 45
-  queueRecoverySeconds: 5
+  queuePatienceSeconds: 72
+  queueRecoverySeconds: 8

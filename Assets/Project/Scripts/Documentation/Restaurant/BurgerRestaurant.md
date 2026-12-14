@@ -1,12 +1,12 @@
-﻿# burgerlevels — restauracja burgerowa
+# burgerlevels — restauracja burgerowa
 
 Scena: `Assets/Project/Scenes/Levels/burgerlevels.unity` (dawniej burger1/BurgerRestaurant, zachowany GUID).
-Pierwsze trzy pola lobby wybierają warianty **Burger 3/5/7 min** tej samej restauracji, bez lokalnej postaci i bez drugiego NetworkManagera. Uruchom Main Menu, utwórz lobby, dołącz drugą osobą, wybierz wariant i wejdźcie razem do strefy startowej na 5 s. Sama scena otwarta przez Play nie tworzy lokalnego gracza. Burger pozostaje niezależnym przykładem do pracy nad mechanikami. Profile: [Levels.md](Levels.md).
+Pierwsze trzy pola lobby wybierają **Burger Easy**, **Burger Normal** i **Burger Hard** w tej samej restauracji. Uruchom Main Menu, utwórz lobby, dołącz drugą osobą, wybierz wariant i wejdźcie razem do strefy startowej na 5 s. Graczy tworzy sesja online. [Profile poziomów](Levels.md).
 
 ## Układ
 
 - 11 × 8 przylegających kafelków po 2 m: 22 × 16 m. Układ inspirowany dostarczonymi referencjami: sala po lewej i kompaktowa kuchnia po prawej.
-- Kuchnia: lodówka (1, 4), dwie kuchenki (2, 4)/(3, 4), bułki (4, 4), blaty przy prawej ścianie oraz matcha (5, 0). Stojak z 10 talerzami jest przy spawnach w komórce (2, 1), czyli na pozycji świata (4, 0, 2). Zlew (2, −3) i śmietnik (3, −3) pozostają w dolnym ciągu zmywania. Stojak pokazuje tylko licznik dostępnych czystych naczyń, np. **10/10**.
+- Kuchnia ma lodówkę (1, 4), dwie kuchenki (2, 4)/(3, 4), bułki (4, 4), blaty przy prawej ścianie i matchę (5, 0). Stojak z sześcioma talerzami jest przy spawnach w komórce (2, 1), czyli na pozycji świata (4, 0, 2). Zlew (2, −3) i śmietnik (3, −3) są w dolnym ciągu zmywania. Na stojaku widać sześć czystych naczyń na początku zmiany.
 - Pionowa zielona ściana o wysokości 1,6 m oddziela pomieszczenia na X = −1 m. Jedyne przejście ma szerokość jednego kafelka (2 m), przy Z = −2 m. Pozostałe przerwy w ścianie wypełnia wydawka: można przekazywać przedmioty, ale nie przechodzić.
 - Dwupolowa wydawka w komórkach (0, 0) i (0, 1) leży tuż nad przejściem. Blaty zachowują zwykłe reguły przechowywania i składania, bez napisów i ograniczeń typu jedzenia.
 - Sala ma trzy stoliki przy (−3, 3), (−3, 0), (−3, −2), z miejscem na podejście i obsługę. Ruch skupia się przy wydawce oraz przejściu; dotychczasowe przepychanie i dash działają bez zmian.
@@ -16,7 +16,7 @@ Pierwsze trzy pola lobby wybierają warianty **Burger 3/5/7 min** tej samej rest
 
 Przygotuj zwykłego lub magicznego burgera zgodnie z [Assembly.md](Assembly.md) i przekaż go przez ladę. Zanieś dokładnie zamówione danie na czystym talerzu do stolika. Po posiłku odbierz brudny talerz, odłóż do zlewu, umyj przytrzymując pracę i ręcznie zwróć na stojak. Obowiązują istniejące reguły [Dining.md](Dining.md); pula naczyń jest wspólna dla wszystkich stolików.
 
-Poziom ma [trzyminutową zmianę, kolejkę i cierpliwość](ServiceLoop.md): dolny zegar 3:00, nowy klient co 10 s, namysł, ręczne zebranie zamówienia i Game Over po utracie cierpliwości. Dawny harmonogram sześciu gości jest tu wyłączony. Przed salą jest miejsce oczekiwania i wejście w przedniej ścianie. Zegar, goście, naczynia i stanowiska używają istniejących adapterów serwerowych.
+W Burger Easy dolny zegar startuje od 3:00, pierwszy klient pojawia się po 5 s, a kolejni co 22 s. Normal przyspiesza przyjścia do 19 s, a Hard do 16 s. Przed salą jest miejsce oczekiwania i wejście w przedniej ścianie. Czas, goście, naczynia i stanowiska są kontrolowane przez serwer. [Pętla obsługi](ServiceLoop.md).
 
 ## Start online
 
@@ -24,7 +24,7 @@ Poziom ma [trzyminutową zmianę, kolejkę i cierpliwość](ServiceLoop.md): dol
 
 Trzy sceny Levels są włączone we wspólnej liście scen Windows/Android. Wszystkie dziewięć pól lobby jest podłączonych: trzy warianty burgerów, trzy pizzy i trzy kebaba. Wszyscy uczestnicy muszą używać aktualnego, tego samego buildu.
 
-Podczas odbudowy kafelków RestaurantOnlineAuthoring ponownie dodaje adaptery do stanowisk tylko w scenach z RestaurantDiningServiceNetwork. Zwykłe prefaby i lokalne przykłady nie otrzymują adapterów. Nie edytuj komponentów wygenerowanego wyposażenia ręcznie. `BurgerLevelOnlineSetup.ValidateBatch` sprawdza zapisaną konfigurację, a jawny deweloperski `-burger1-online-probe` służy do testu rzeczywistych peerów.
+Podczas odbudowy kafelków RestaurantOnlineAuthoring ponownie dodaje adaptery do stanowisk w scenach z RestaurantDiningServiceNetwork. Edytuj wyposażenie przez kafelki. [Wyniki wykonanych sprawdzeń](../Movement/Validation.md).
 
 ## Edycja
 

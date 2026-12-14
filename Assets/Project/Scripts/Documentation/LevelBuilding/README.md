@@ -1,6 +1,6 @@
 # Budowanie restauracji
 
-System służy do budowania zapisanych scen w edytorze. Nie dodaje gotowania, zleceń, trybu jednoosobowego ani nowej integracji sieciowej. `Burger.unity` jest osobnym przykładem autorskim, poza dotychczasową listą scen gry i wyborem poziomów lobby.
+System służy do budowania zapisanych poziomów produkcyjnych w edytorze. Aktualne sceny to burgerlevels, pizzalevels i kebablevels; dawne osobne przykłady, testy i generatory zostały usunięte. Inspectory, kopiowanie, live preview i Undo/Redo pozostają dostępne. Szczegóły bieżących ścieżek: [mapa projektu](../ProjectStructure.md).
 
 ## Architektura i pliki
 
@@ -8,12 +8,11 @@ System służy do budowania zapisanych scen w edytorze. Nie dodaje gotowania, zl
 - `LevelBuilding/RestaurantTile.cs`: zapis konfiguracji jednego pola, adres `Cell`, podłoga, wyposażenie, ćwierćobroty, offset i cztery ściany.
 - `LevelBuilding/RestaurantEdge.cs`: wspólny adres krawędzi dla obu sąsiadujących kafelków.
 - `LevelBuilding/Definitions/`: definicje ScriptableObject prefabów podłóg, wyposażenia i ścian.
-- `LevelBuilding/Editor/`: aktualizacja zapisanej scenerii, Inspectory, generator przykładu i sprawdzenia edytorowe.
+- `LevelBuilding/Editor/`: aktualizacja zapisanej scenerii, Inspectory, kopiowanie i bieżąca walidacja konfiguracji kafelków.
 - `LevelBuilding/Editor/RestaurantTileCopy.cs`: kopiowanie konfiguracji do wybranego pola, z zastępowaniem konfiguracji zajętego kafelka.
 - `Camera/RestaurantCameraTarget.cs`: znacznik gracza, którego uwzględnia kamera.
 - `Camera/RestaurantCameraFraming.cs`: obliczanie bezpiecznej odległości kamery.
 - `Camera/RestaurantCameraRig.cs`: spokojny ruch kamery Cinemachine i konfiguracja obiektywu.
-- `LevelBuilding/Development/`: przypisanie urządzeń dwóm postaciom przykładu oraz test uruchamiany wyłącznie jawnym argumentem.
 
 Kod zachowuje namespace `ModularMovement`. Korzysta z istniejącego `PlayerMovementSystem3D`, Input System, Cinemachine i URP. Nie zmienia wykonywania ruchu: lokomocję nadal realizuje wyłącznie istniejący PlayerMotor. Kod poziomów i kamery nie używa Netcode. Kod edytora pozostaje w `Editor/`, poza buildem gracza.
 
@@ -96,7 +95,9 @@ Zaznacz **Restaurant Cinemachine Camera > Restaurant Camera Rig**:
 - **Minimum Distance**: `20` m, najmniejsza odległość od punktu kadrowania. Mała mapa nie przybliży kamery bardziej niż ten limit. Większa mapa automatycznie odsuwa kamerę dalej; nie ma limitu blokującego kadrowanie rozrastającej się restauracji.
 - **Bounds Refresh Interval**: `0.25` s, odstęp pomiędzy automatycznymi kontrolami rozmiaru planszy podczas Play Mode. W edytorze aktualizacja następuje od razu po zmianie scenerii.
 
-Bez graczy kamera płynnie wraca nad środek. Odległość uwzględnia cały dopuszczony zakres przesunięcia, więc ruch postaci nie powoduje pompowania zoomu. Zmiana proporcji ekranu ponownie dopasowuje odległość; widoczność całej restauracji ma pierwszeństwo. Dodawanie, kopiowanie, usuwanie i przesuwanie kafelków automatycznie zmienia granice kadru. Kamera obejmuje całą powiększoną planszę, a po jej zmniejszeniu wraca bliżej z zachowaniem Minimum Distance. Podczas gry środek kadru przesuwa się łagodnie, a odległość nadal chroni widoczność całej mapy. Nie jest potrzebne ręczne ustawianie rozmiaru restauracji. `RefreshRoomBounds()` pozwala dodatkowo wymusić natychmiastową aktualizację z kodu; automatyczne kontrole w runtime nie skanują scenerii w każdej klatce.
+Kamera dopasowuje kadr do granic poszczególnych kafelków, ścian i wyposażenia. Dzięki temu wcięcia w kształcie planszy nie powiększają wymaganego kadru. Środek obrazu dopasowuje się w pionie, z zapasem przy dolnej krawędzi na zegar. Zmiana proporcji ekranu ponownie oblicza kadr. Odległość uwzględnia cały dopuszczony zakres podążania za graczami, więc ich ruch nie powoduje zmian przybliżenia.
+
+Dodawanie i przesuwanie kafelków odświeża granice planszy. Po zmniejszeniu kuchni kamera wraca bliżej z zachowaniem **Minimum Distance**. `RefreshRoomBounds()` wymusza odczyt granic z kodu. Podczas gry kamera ponownie zbiera granice sceny w odstępach wyznaczonych przez **Bounds Refresh Interval**.
 
 ## Sprawdzenia
 

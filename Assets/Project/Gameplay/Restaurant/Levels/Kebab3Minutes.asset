@@ -14,3 +14,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ModularMovement.RestaurantLevelVariant
   durationSeconds: 180
   service: {fileID: 11400000, guid: 317767480ece47c4db31f855df2d8732, type: 2}
+  victoryCoins: 6

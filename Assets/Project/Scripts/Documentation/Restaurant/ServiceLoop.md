@@ -36,3 +36,7 @@ Wyczerpanie cierpliwości kolejki, oczekiwania na zebranie zamówienia lub na je
 - DiningServiceNetwork replikuje kolejkę, zegar i wynik oraz pozycje i animacje gości w kolejce, przy stoliku i podczas wychodzenia. StationNetwork replikuje fazy i postęp stolika, a istniejący RPC pracy waliduje zebranie zamówienia na serwerze. Po wspólnym ładowaniu serwer rozpoczyna zmianę przy GO, po trzysekundowym odliczaniu LobbySession. Zmiana danych gości wymaga zgodnych buildów wszystkich peerów. Faktycznie wykonane testy są w Validation.md.
 
 Inspiracja etapami obsługi: [PlateUp Wiki — patience stages](https://wiki.plateupgame.com/Decorations). Nasze wartości czasów i prosty wspólny budżet kolejki są lokalnym balansem; nie kopiują wszystkich modyfikatorów PlateUp, grup, pogody ani kart.
+
+## Dźwięk przyjścia gościa
+
+Klip `guest_arrival.wav` z grupy SFX odtwarza się przy utworzeniu gościa w kolejce zewnętrznej. Klient korzysta z istniejącej replikacji gości. Osoby z początkowej migawki nie powtarzają dźwięku pojawienia się.

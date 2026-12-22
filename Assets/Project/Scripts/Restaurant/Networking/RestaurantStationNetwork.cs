@@ -21,6 +21,7 @@ namespace ModularMovement
             {
                 station.ApplyReplica(default, 0);
                 station.ItemChanged += Publish;
+                station.InteractionConfirmed += InteractionRpc;
                 Publish();
                 if (preparation != null) { preparation.ProgressChanged += PublishPreparation; PublishPreparation(); }
                 if (dining != null) { dining.Changed += PublishDining; PublishDining(); }
@@ -43,11 +44,20 @@ namespace ModularMovement
         private void PreparationChanged(RestaurantPreparationNetworkState previous, RestaurantPreparationNetworkState current)
         { if (preparation != null) preparation.ApplyReplica(current.Seconds, current.Working); }
         private void Publish() => state.Value = new RestaurantItemNetworkState(station.Item, station.Revision);
+
+        // A confirmed interaction is a one-shot event, separate from the replicated slot snapshot.
+        [Rpc(SendTo.NotServer, InvokePermission = RpcInvokePermission.Server)]
+        private void InteractionRpc(RestaurantStationInteraction interaction)
+        {
+            if (!IsServer) station.NotifyInteraction(interaction);
+        }
+
         private void Changed(RestaurantItemNetworkState previous, RestaurantItemNetworkState current)
             => station.ApplyReplica(current.Resolve(station.Catalog), current.Revision);
         public override void OnNetworkDespawn()
         {
             station.ItemChanged -= Publish;
+            station.InteractionConfirmed -= InteractionRpc;
             state.OnValueChanged -= Changed;
             preparationState.OnValueChanged -= PreparationChanged;
             if (preparation != null) preparation.ProgressChanged -= PublishPreparation;

@@ -17,3 +17,6 @@ Wygląd podąża za lokalnym punktem również na replikach sieciowych. Host i k
 
 Poza noszenia ustawia obie ręce symetrycznie, nisko przed tułowiem. Jest stałą pozą rąk z początku istniejącego rig_throw, a nie odtwarzaną animacją rzucania. Pierwotne podnoszenie jednej dłoni z rig_interact występuje teraz wyłącznie w animacji pracy przy matchy. Zmiana CarryPoint nadal ustawia położenie przedmiotu niezależnie od maskowanej pozy rąk.
 
+## Dźwięki potwierdzonych interakcji
+
+**Restaurant Interaction Audio** odtwarza lodówkę po użyciu zapasu surowego mięsa w Burgerze. Odkładanie przedmiotu na blat, stół lub stanowisko losuje jeden z czterech klipów `item_place_1.wav`, `item_place_2.wav`, `item_place_3.wav` i `item_place_5.wav`. Udane wyrzucenie używa `trash_discard.wav`. W trybie online host rozsyła zdarzenie po zatwierdzeniu interakcji. Samo podniesienie lub odrzucona akcja nie wywołują dźwięku odkładania.

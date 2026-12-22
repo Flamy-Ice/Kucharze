@@ -17,6 +17,7 @@ namespace ModularMovement
             public AudioClip[] clips;
             [Range(0f, 1f)] public float volume;
             public bool loop;
+            [Min(0f)] public float repeatSeconds;
         }
 
         private sealed class StationPlayback
@@ -26,6 +27,7 @@ namespace ModularMovement
             public RestaurantStove Stove;
             public AudioSource Source;
             public int Playing = -1;
+            public float NextHit;
         }
 
         [SerializeField] private AudioMixerGroup output;
@@ -50,11 +52,18 @@ namespace ModularMovement
             foreach (var station in stations)
             {
                 int next = FindSound(station);
-                if (station.Playing == next) continue;
-                station.Playing = next;
-                if (station.Source != null) station.Source.Stop();
+                if (station.Playing != next)
+                {
+                    station.Playing = next;
+                    station.NextHit = float.PositiveInfinity;
+                    if (station.Source != null) station.Source.Stop();
+                    if (next >= 0) station.NextHit = Time.time;
+                }
                 if (next < 0) continue;
                 WorkSound sound = sounds[next];
+                if (Time.time < station.NextHit) continue;
+                station.NextHit = !sound.loop && sound.repeatSeconds > 0f
+                    ? Time.time + sound.repeatSeconds : float.PositiveInfinity;
                 AudioClip clip = sound.clips[random.Next(sound.clips.Length)];
                 if (clip == null) continue;
                 if (station.Source == null) station.Source = CreateSource(station.Station);

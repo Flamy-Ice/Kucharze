@@ -22,6 +22,7 @@ namespace ModularMovement
         private readonly List<Vector3> lineSlots = new();
 
         internal IReadOnlyDictionary<int, RestaurantGuestBody> Guests => guests;
+        internal event System.Action<Vector3> GuestAppeared;
         internal bool HasDepartures => departures.Count > 0;
         internal bool IsConfigured => origin != null && door != null && pathfinder != null && lineSlots.Count > 0 && guestModel != null;
         internal bool HeadIsReady => HeadAtEntrance && !ExitNeedsRoom();
@@ -171,7 +172,7 @@ namespace ModularMovement
             departures.Add(id);
         }
 
-        internal RestaurantGuestBody Create(int id, Vector3 position, Quaternion rotation, bool authoritative)
+        internal RestaurantGuestBody Create(int id, Vector3 position, Quaternion rotation, bool authoritative, bool announce = true)
         {
             var root = new GameObject("Restaurant Guest " + id);
             root.transform.SetParent(transform, false);
@@ -181,6 +182,7 @@ namespace ModularMovement
             body.Initialize(authoritative, model.transform, rotation);
             model.AddComponent<RestaurantGuestAnimation>().Bind(body);
             guests.Add(id, body);
+            if (announce) GuestAppeared?.Invoke(position);
             return body;
         }
 

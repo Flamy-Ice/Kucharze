@@ -64,7 +64,7 @@ namespace ModularMovement
                 state.OnValueChanged += Changed;
                 guestStates.OnListChanged += GuestsChanged;
                 Changed(default, state.Value);
-                RefreshGuests();
+                RefreshGuests(false);
             }
         }
         private void Update()
@@ -114,7 +114,7 @@ namespace ModularMovement
 
         private void GuestsChanged(NetworkListEvent<RestaurantGuestNetworkState> change) => RefreshGuests();
 
-        private void RefreshGuests()
+        private void RefreshGuests(bool announce = true)
         {
             var entrance = shift != null ? shift.Entrance : null;
             if (entrance == null) return;
@@ -125,7 +125,7 @@ namespace ModularMovement
             {
                 var state = guestStates[i];
                 if (!entrance.Guests.TryGetValue(state.Id, out var guest))
-                    guest = entrance.Create(state.Id, state.Position, state.Rotation, false);
+                    guest = entrance.Create(state.Id, state.Position, state.Rotation, false, announce);
                 guest.ApplyReplica(state.Position, state.Rotation, state.Walking, state.Seated, state.Eating);
                 guestIds.Remove(state.Id);
             }

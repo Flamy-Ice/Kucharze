@@ -1,5 +1,15 @@
 # Wykonane sprawdzenia
 
+## 2026-12-22 — usunięcie wariantu dźwięku odkładania
+
+Sprawdzono zapisane sceny Burger, Pizza i Kebab. Każda ma cztery prawidłowe odwołania w puli odkładania, a GUID usuniętego klipu nie występuje w Assets. Sprawdzenie statyczne, bez Play Mode.
+
+## 2026-12-22 — nowe dźwięki restauracji i materiał podłogi
+
+Zweryfikowano zachowanie GUID wszystkich 14 klipów, materiału i shadera oraz referencje w scenach. Unity 6000.6.3f1 zaimportowało klipy i Shader Graph bez błędu kompilacji grafu. Renderery FloorA i FloorB używają materiału we wszystkich trzech scenach restauracji. Play Mode potwierdził dźwięki lodówki, odłożenia przedmiotu, kosza i pojawienia się gościa, pętlę smażenia wraz z zatrzymaniem po opróżnieniu kuchenki oraz powtarzane krojenie kończące się po puszczeniu pracy.
+
+W lokalnym teście Unity Transport host zatwierdził odłożenie przedmiotu, a klient odtworzył efekt. Podniesienie tego samego przedmiotu nie odtworzyło dźwięku odkładania. Weryfikacja obejmowała lokalny Play Mode i loopback.
+
 ## 2026-12-22 — hover i kliknięcia w Options menu pauzy
 
 Play Mode w Unity 6000.6.3f1 potwierdził dźwięk hover w Main Menu i w Lobby otwartym bezpośrednio bez MenuUISounds. Nieaktywny przycisk pozostał cichy. Rzeczywisty raycast UI w pustym miejscu wewnątrz karty Options nie zamknął pauzy. Back wrócił do menu pauzy, a klik poza kartą wznowił grę. Sprawdzono także przypisanie klipu w pięciu scenach i cel raycastu karty we wszystkich czterech scenach z pauzą.

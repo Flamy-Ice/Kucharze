@@ -4,6 +4,8 @@ Ten sam moduł obsługuje teraz PizzaOven z osobnym profilem PizzaBaking (4 s + 
 
 W scenie pizzalevels **Restaurant Work Audio** odtwarza `pizza_oven.wav` z pozycji pieca podczas grzania według profilu PizzaBaking. Wyjęcie pizzy, dodanie talerza, spalenie lub koniec zmiany zatrzymują źródło.
 
+Profil MeatCooking w Burgerze zapętla `frying_loop.wav` przy kuchence przez cały czas smażenia. Zabranie mięsa, jego spalenie lub koniec zmiany zatrzymuje efekt.
+
 Zakres: smażenie pojedynczej porcji, jej zdjęcie, przeniesienie, ponowne grzanie i przypalenie. Składanie burgera i czyste talerze dodano w kolejnym etapie, opisanym w [Assembly.md](Assembly.md). Klienci, zmywanie, nagrody i wyniki pozostają poza tym modułem.
 
 ## Reguły i dane

@@ -8,6 +8,7 @@ System służy do budowania zapisanych poziomów produkcyjnych w edytorze. Aktua
 - `LevelBuilding/RestaurantTile.cs`: zapis konfiguracji jednego pola, adres `Cell`, podłoga, wyposażenie, ćwierćobroty, offset i cztery ściany.
 - `LevelBuilding/RestaurantEdge.cs`: wspólny adres krawędzi dla obu sąsiadujących kafelków.
 - `LevelBuilding/Definitions/`: definicje ScriptableObject prefabów podłóg, wyposażenia i ścian.
+- `Project/Gameplay/LevelBuilding/Materials/`: shader `TilesShader` i materiał `tiles` od Szymona. Prefaby podłóg FloorA i FloorB używają tego materiału w Burgerze, Pizzy i Kebabie.
 - `LevelBuilding/Editor/`: aktualizacja zapisanej scenerii, Inspectory, kopiowanie i bieżąca walidacja konfiguracji kafelków.
 - `LevelBuilding/Editor/RestaurantTileCopy.cs`: kopiowanie konfiguracji do wybranego pola, z zastępowaniem konfiguracji zajętego kafelka.
 - `Camera/RestaurantCameraTarget.cs`: znacznik gracza, którego uwzględnia kamera.

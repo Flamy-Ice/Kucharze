@@ -85,6 +85,18 @@ namespace ModularMovement
             if (!CanReach(carrier, station) || !carrier.HasAuthority || !station.HasAuthority) return false;
             if (station.TryGetComponent(out RestaurantPreparationStation preparation) && preparation.IsWorking) return false;
             RestaurantItem held = carrier.Item;
+            uint revision = station.Revision;
+            if (!CommitInteraction(carrier, station, preparation, held)) return false;
+            if (station.Kind == RestaurantStationKind.Trash) station.NotifyInteraction(RestaurantStationInteraction.DiscardedItem);
+            else if (station.Kind == RestaurantStationKind.IngredientSupply) station.NotifyInteraction(RestaurantStationInteraction.UsedSupply);
+            else if (!held.IsEmpty && !station.Item.IsEmpty && station.Revision != revision)
+                station.NotifyInteraction(RestaurantStationInteraction.PlacedItem);
+            return true;
+        }
+
+        private static bool CommitInteraction(RestaurantCarrier carrier, RestaurantStation station,
+            RestaurantPreparationStation preparation, RestaurantItem held)
+        {
             if (station.TryGetComponent(out RestaurantPreparationSupply supply) && supply.isActiveAndEnabled
                 && (!held.IsEmpty || !supply.CanCollect)) return false;
             if (station.TryGetComponent(out RestaurantPlateRack rack) && rack.isActiveAndEnabled)

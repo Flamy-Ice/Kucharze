@@ -29945,6 +29945,7 @@ GameObject:
   - component: {fileID: 1751489142}
   - component: {fileID: 1751489141}
   - component: {fileID: 9055225300108322501}
+  - component: {fileID: 5311032050098754011}
   m_Layer: 0
   m_Name: Restaurant - Editable Tiles
   m_TagString: Untagged
@@ -39096,6 +39097,28 @@ MonoBehaviour:
     - {fileID: 8300000, guid: f364f2e14bf949b4fa87efc90fed5520, type: 3}
     volume: 0.6
     loop: 0
+--- !u!114 &5311032050098754011
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1751489140}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6d722c999fa8418cb579ef6acbf7b40e, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::ModularMovement.RestaurantInteractionAudio
+  output: {fileID: -4757237335097505805, guid: 0ba3cd64f5ac0b148be99de3d8836fa2, type: 2}
+  guestArrival: {fileID: 8300000, guid: 25b9d299f59aa494b93ddad00f6a966c, type: 3}
+  fridge: {fileID: 8300000, guid: ec540eed36c7645498f9d8c9cb7f06ae, type: 3}
+  trash: {fileID: 8300000, guid: 62f280fd16b043b499010b01272f583a, type: 3}
+  fridgeIngredient: {fileID: 11400000, guid: b1a669e09fe4b89479b8581da060779e, type: 2}
+  placingClips:
+  - {fileID: 8300000, guid: 1703c108e9fa3ff489640679d753ba8b, type: 3}
+  - {fileID: 8300000, guid: 9e545b03cea2c17409e4887a9447e4f3, type: 3}
+  - {fileID: 8300000, guid: e50ec84f421fe214f976063aba9072fc, type: 3}
+  - {fileID: 8300000, guid: 2fecbb4e510961d4cbe198d0ee9e4b27, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

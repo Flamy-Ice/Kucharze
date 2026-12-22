@@ -6,6 +6,7 @@ namespace ModularMovement
 {
     // Holds one counter slot or describes an unlimited ingredient supply.
     public enum RestaurantStationKind { Counter, IngredientSupply, Stove, Trash, Preparation, DiningTable }
+    internal enum RestaurantStationInteraction : byte { PlacedItem, UsedSupply, DiscardedItem }
 
     [DisallowMultipleComponent, AddComponentMenu("Kucharze/Restaurant/Station")]
     public sealed class RestaurantStation : MonoBehaviour, IRestaurantItemSlot
@@ -29,6 +30,7 @@ namespace ModularMovement
         public Quaternion ItemRotation => transform.rotation;
         public Vector3 InteractionPoint => transform.position + Vector3.up * 0.8f;
         public event Action ItemChanged;
+        internal event Action<RestaurantStationInteraction> InteractionConfirmed;
         private void OnEnable() => active.Add(this);
         private void OnDisable() => active.Remove(this);
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
@@ -37,6 +39,7 @@ namespace ModularMovement
         public void SetServiceStopped(bool value) => ServiceStopped = value;
         internal void SetItem(RestaurantItem item) { Item = item; Revision++; }
         internal void NotifyChanged() => ItemChanged?.Invoke();
+        internal void NotifyInteraction(RestaurantStationInteraction interaction) => InteractionConfirmed?.Invoke(interaction);
         internal void MarkChanged() { Revision++; NotifyChanged(); }
         internal void ApplyCooking(RestaurantItem item)
         {

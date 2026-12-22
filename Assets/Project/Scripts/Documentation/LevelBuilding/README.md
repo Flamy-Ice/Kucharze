@@ -17,6 +17,8 @@ System służy do budowania zapisanych poziomów produkcyjnych w edytorze. Aktua
 
 Kod zachowuje namespace `ModularMovement`. Korzysta z istniejącego `PlayerMovementSystem3D`, Input System, Cinemachine i URP. Nie zmienia wykonywania ruchu: lokomocję nadal realizuje wyłącznie istniejący PlayerMotor. Kod poziomów i kamery nie używa Netcode. Kod edytora pozostaje w `Editor/`, poza buildem gracza.
 
+W materiale `tiles` parametr **TileCount** steruje gęstością wzoru w przestrzeni świata. Przy wartości `1` jeden kwadrat szachownicy ma bok około 0,5 m. Fuga biegnie wzdłuż wszystkich krawędzi kwadratów i zachowuje ciągłość między prefabami podłogi. Stonowane kolory, płytka fuga i matowe wykończenie ograniczają migotanie z perspektywy kamery gry.
+
 ## Otwieranie przykładu
 
 1. Zapisz własną pracę przez **File > Save** i wyjdź z Play Mode.

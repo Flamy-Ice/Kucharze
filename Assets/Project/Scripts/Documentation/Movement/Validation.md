@@ -1,5 +1,9 @@
 # Wykonane sprawdzenia
 
+## 2026-12-22 — wygląd kafelków restauracji
+
+Unity 6000.6.3f1 zaimportowało materiał i graf bez błędów shadera. Materiał odczytały renderery w Burgerze (52), Pizzy (58) i Kebabie (58). Porównano ujęcia 960 × 540 z zapisanej kamery Pizzy w Direct3D12. Nowy wzór ma większe, wyraźne kafelki, równe fugi i mniej widoczne odblaski. Test wykonano w edytorze, bez Play Mode i bez urządzenia z Androidem.
+
 ## 2026-12-22 — usunięcie wariantu dźwięku odkładania
 
 Sprawdzono zapisane sceny Burger, Pizza i Kebab. Każda ma cztery prawidłowe odwołania w puli odkładania, a GUID usuniętego klipu nie występuje w Assets. Sprawdzenie statyczne, bez Play Mode.

@@ -51,15 +51,15 @@ Material:
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
-    - _GroutWidth: 0.05
+    - _GroutWidth: 0.04
     - _QueueControl: 0
     - _QueueOffset: 0
-    - _TileCount: 4
+    - _TileCount: 1
     - _blend: 5
-    - _height: 0.5
+    - _height: 0.04
     m_Colors:
-    - _GroutColor: {r: 0.5411765, g: 0.5529412, b: 0.5686275, a: 1}
-    - _TileColorA: {r: 0.95686275, g: 0.94509804, b: 0.91764706, a: 1}
-    - _TileColorB: {r: 0.18039216, g: 0.1882353, b: 0.2, a: 1}
+    - _GroutColor: {r: 0.53, g: 0.52, b: 0.48, a: 1}
+    - _TileColorA: {r: 0.82, g: 0.79, b: 0.71, a: 1}
+    - _TileColorB: {r: 0.56, g: 0.58, b: 0.53, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

@@ -4,7 +4,7 @@ using UnityEngine.SceneManagement;
 
 namespace ModularMovement
 {
-    // Saves this computer's volume settings and plays an optional music clip only in the main menu.
+    // Saves local volume settings and keeps one music source across the menu and lobby.
     [DisallowMultipleComponent, RequireComponent(typeof(AudioSource))]
     public sealed class MenuAudioSettings : MonoBehaviour
     {
@@ -15,8 +15,14 @@ namespace ModularMovement
         [SerializeField, Tooltip("Drag the music file for the main menu here. An empty field means no menu music.")]
         private AudioClip menuMusic;
         [SerializeField] private AudioMixerGroup musicOutput;
+        [SerializeField] private AudioMixerGroup effectsOutput;
+        [SerializeField] private AudioClip buttonClick;
+        [SerializeField] private AudioClip buttonHover;
         [SerializeField] private string menuScene;
+        [SerializeField] private string lobbyScene;
         private AudioSource music;
+        private AudioSource effects;
+        private float nextButtonHoverTime;
 
         public static MenuAudioSettings Instance => instance;
         public float MusicVolume { get; private set; }
@@ -72,6 +78,32 @@ namespace ModularMovement
 
         public void Save() => PlayerPrefs.Save();
 
+        public void PlayButtonClick() => PlayEffect(buttonClick);
+
+        // A scene opened directly has the audio settings service but may lack the main menu's player.
+        public void PlayButtonHover()
+        {
+            if (buttonHover == null || Time.unscaledTime < nextButtonHoverTime) return;
+            nextButtonHoverTime = Time.unscaledTime + 0.04f;
+            PlayEffect(buttonHover, 0.14f);
+        }
+
+        // Keep short UI sounds alive while a scene transition replaces their caller.
+        public void PlayEffect(AudioClip clip) => PlayEffect(clip, 0.7f);
+
+        private void PlayEffect(AudioClip clip, float volume)
+        {
+            if (clip == null || effectsOutput == null) return;
+            if (effects == null)
+            {
+                effects = gameObject.AddComponent<AudioSource>();
+                effects.playOnAwake = false;
+                effects.spatialBlend = 0f;
+                effects.outputAudioMixerGroup = effectsOutput;
+            }
+            effects.PlayOneShot(clip, volume);
+        }
+
         private void ApplyVolumes()
         {
             if (mixer == null) return;
@@ -84,7 +116,11 @@ namespace ModularMovement
         private void RefreshMusic(Scene scene)
         {
             if (music == null) return;
-            if (scene.path != menuScene || menuMusic == null) { music.Stop(); return; }
+            if (menuMusic == null || string.IsNullOrEmpty(scene.path) || (scene.path != menuScene && scene.path != lobbyScene))
+            {
+                music.Stop();
+                return;
+            }
             if (music.clip == menuMusic && music.isPlaying) return;
             music.clip = menuMusic;
             music.Play();

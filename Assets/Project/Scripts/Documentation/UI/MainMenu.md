@@ -24,6 +24,8 @@ W Credits każda osoba ma mniejszą kartę z MainMenu_Group: miętową (#C8EFE0)
 
 Checkboxy Fullscreen i VSync mają turkusowe wypełnienie #059E94, ciemny obrys #064F4A i powiększony ciemny znacznik #252138, aby odróżniały się od jasnego panelu i miały czytelny stan zaznaczenia.
 
+Fullscreen i VSync tworzą wspólny wiersz pod limitem klatek w Options menu głównego i pauzy. Etykiety są wyśrodkowane względem pól wyboru, a pola wyrównane do lewej krawędzi swoich kolumn.
+
 Unity stosuje limit FPS na PC przy wyłączonym VSync; na Androidzie/iOS limit może zostać dopasowany do odświeżania wyświetlacza. Wybrana wartość jest celem, nie obietnicą osiągnięcia tylu klatek na każdym urządzeniu. Szczegóły: [Application.targetFrameRate](https://docs.unity.com/en-us/engine/6000.6/script-reference/unityengine/application/targetframerate), [FullScreenMode](https://docs.unity.com/en-us/engine/6000.6/script-reference/unityengine/fullscreenmode).
 - `MainMenuOnlinePanel`, pod `KUCHARZE_ONLINE`, korzysta z istniejącego LobbyConnection.prefab i RelayConnection. W czasie próby blokuje ponowne żądania i pozwala anulować połączenie. Błędy i timeout są widoczne na ekranie.
 
@@ -35,14 +37,14 @@ Wejście przez menu ustawia powrót po opuszczeniu sesji lub utracie hosta na Ma
 
 Przypisano dostarczone dźwięki z `Assets/Project/MainMenu/Audio/`: `button_hover.mp3` do najechania/fokusu, `button_click.mp3` do zwykłych akcji oraz `button_click_start.mp3` do Play/Host/Join. Wszystkie korzystają z odtwarzacza MenuUISounds i grupy SFX, więc reagują na **Sounds**, również po powrocie do menu. **Start Click** na MenuSoundFeedback wybiera wariant startowy; brak tego klipu używa zwykłego kliknięcia. Checkboxy i listy nadal nie odtwarzają hoveru. Generator szuka istniejącego MenuUISounds także w dzieciach obiektów sceny, aby nie tworzyć drugiego odtwarzacza.
 
-Folder dostaw zespołu to teraz `Assets/Project/Tutaj wstawic prosze/`. Przeniesienie zachowało GUID-y klipów i folderu. W dostawie były trzy efekty UI; nie było pliku muzycznego, więc pole Menu Music pozostaje puste. GameAudio ma niezależne grupy **Master > Music** i **Master > SFX**, z parametrami MusicVolume i SoundsVolume; istniejące kroki/Dash używają tej samej SFX. Mixer i jego GUID pozostają zachowane.
+Folder dostaw zespołu to `Assets/Project/Tutaj wstawic prosze/`. **Menu Audio Settings > Menu Music** w Main Menu i Lobby używa `Project/MainMenu/Audio/music_menu.wav`. To samo źródło gra dalej po przejściu z Main Menu do Lobby, zachowując pozycję w utworze. Muzyka jest zapętlona i strumieniowana przez **Master > Music**, a po wejściu do restauracji zatrzymuje się. Dźwięki przycisków, lobby, gracza i restauracji trafiają do **Master > SFX**. Suwaki **Music** i **Sounds** regulują te grupy niezależnie.
 
 Trzy krótkie klipy UI używają **Decompress On Load** z **Preload Audio Data**, bez ładowania w tle. Pierwsze kliknięcie nie musi rozpoczynać dekodowania pliku. Zachowano pozostałe ustawienia importu. Weryfikacja Play Mode czeka na zakończenie wejścia panelu: CanvasGroup celowo blokuje interakcje podczas tej animacji.
 
 **Tools > Kucharze > Main Menu > Assign Supplied UI Sounds** przypisuje te klipy tylko do pustych pól i odświeża feedback bez przebudowy układu menu. Zapisz scenę przed użyciem. Nowe, inne dostawy wymagają przeglądu i przypisania odpowiedniego do ich przeznaczenia; narzędzie nie importuje automatycznie dowolnych plików.
 
 1. W oknie **Project** otwórz **Assets > Project > Scenes > Debug > Kuba**, a następnie dwukrotnie **Main Menu**.
-2. W **Hierarchy** zaznacz **MenuAudio - assign your music here**. W **Inspector > Menu Audio Settings > Menu Music** przeciągnij plik muzyczny z Project. Jeśli plik nie jest jeszcze w projekcie, przeciągnij go najpierw z Eksploratora do wybranego folderu Assets. Puste Menu Music oznacza ciszę. Utwór zapętla się tylko w Main Menu i zatrzymuje po wejściu do lobby.
+2. W **Hierarchy** zaznacz obiekt **MenuAudio**. W **Inspector > Menu Audio Settings > Menu Music** przypisz ten sam klip w Main Menu i Lobby. Pola **Menu Scene** i **Lobby Scene** wskazują pełne ścieżki tych scen.
 3. W **Hierarchy > MainMenuCanvas > CreditsCanvas** zaznacz CreditsCanvas. W **Inspector > Menu Credits > Team** rozwiń cztery elementy i wpisz **Name** oraz **Role**. Pozostaw cztery wpisy. Nie trzeba edytować referencji Name Labels i Role Labels.
 4. Zapisz przez **File > Save** lub **Ctrl+S**. Uruchom **Play**, sprawdź Options i Credits. **Play > Host a game** uruchamia lobby; w drugim egzemplarzu gry wybierz **Play**, wpisz kod z lobby i kliknij **Join**.
 

@@ -2,6 +2,8 @@
 
 Ten sam moduł obsługuje teraz PizzaOven z osobnym profilem PizzaBaking (4 s + 1,5 s). Nie używa identyfikatorów mięsa na stałe; CanHeat oznacza zgodność z przypisanym profilem. W piecu pizzy grzeje się kompletna surowa/gotowa pizza bez talerza, pozostałe przedmioty można tylko przechować. Instrukcja: [Pizza.md](Pizza.md).
 
+W scenie pizzalevels **Restaurant Work Audio** odtwarza `pizza_oven.wav` z pozycji pieca podczas grzania według profilu PizzaBaking. Wyjęcie pizzy, dodanie talerza, spalenie lub koniec zmiany zatrzymują źródło.
+
 Zakres: smażenie pojedynczej porcji, jej zdjęcie, przeniesienie, ponowne grzanie i przypalenie. Składanie burgera i czyste talerze dodano w kolejnym etapie, opisanym w [Assembly.md](Assembly.md). Klienci, zmywanie, nagrody i wyniki pozostają poza tym modułem.
 
 ## Reguły i dane

@@ -6,6 +6,8 @@ Postać demonstracyjna została usunięta z Gameplay. RestaurantPreparationAnima
 
 Dotychczasowy adapter animacji pozostaje lokalnym widokiem i nie używa Netcode.
 Replika wybiera animację z PlayerStates i odczytuje ReplicaDashProgress zamiast nieaktywnej symulacji PlayerDash. Serwer i standalone nadal używają lokalnego PlayerDash.DashProgress.
+
+PlayerAudio odtwarza dźwięk bezpośrednio na każdym markerze stopy w animacji. Wymaga kontaktu z podłożem i żądania Walk lub Run. Kroki pozostają słyszalne przy chodzeniu w ścianę, a bierne odepchnięcie bez żądania ruchu ich nie uruchamia. Źródła gracza mają wyłączony efekt Dopplera.
 Przy aktywnym celu lokomocji animacja Run i jej tempo wynikają z żądanej prędkości poziomej, niezależnie od redukcji prędkości przez kolizję. Dzięki temu przy ścianie, blacie i innym graczu klip nie zwalnia, nie przełącza się na Idle i nie zmienia obrotu po skosie. Bez aktywnego celu animacja przechodzi w Idle, również podczas przepychania, korekcji pozycji lub końcowego hamowania. Rzeczywista prędkość nie uruchamia Run ani nie ustawia tempa klipu. Jeśli gracz sam próbuje iść podczas popchnięcia, jego żądanie nadal uruchamia Run. Ta sama reguła obowiązuje lokalnie i na zdalnych replikach. Fizyczna lokomocja, IsMoving i kroki nadal wynikają wyłącznie z PlayerMotor po kolizjach. Wszyscy uczestnicy muszą używać tej samej konfiguracji prefabu i kontrolera animacji.
 Nie należy dodawać drugiego NetworkAnimator sterującego tymi samymi parametrami.
 

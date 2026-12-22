@@ -24,6 +24,12 @@ Before the server receives a valid nickname, LobbyPlayerNickname exposes `Loadin
 
 HudGameMenu opens from the Android Menu button or Escape on PC. Resume restores local input. Leave Game uses the existing connection shutdown and entry-scene return. The popup explains that the online game continues and that the host leaving ends the session. New local controls are blocked and touch controls are hidden while the popup is open. An already accepted Dash completes normally, including its cooldown; opening the menu does not reset its input version. New presses during the menu are discarded. Full input disable, focus loss and application suspension retain their existing hard-reset behavior. Time.timeScale is never changed.
 
+**Hud Game Menu > Open / Close Sound** supplies `Project/Gameplay/UI/Audio/button_click_pause.wav` for opening and closing the game menu through the touch button, Resume, Escape, or gamepad. Lobby and all three restaurants use the same clip and route it through the Sounds slider.
+
+Game Over, Victory and Recipes use the shared button click. **Menu Audio Settings > Button Click** supplies it when a level is opened directly and the Main Menu sound player has not been created. Recipe bumper shortcuts activate the same Previous and Next buttons as pointer and Submit input.
+
+**Menu Audio Settings > Button Hover** supplies the same hover sound for desktop pointer and controller focus when Lobby or a level is opened directly. It uses the Sounds slider through the SFX group.
+
 The timer is outside the requested HUD. Only its graphics are hidden through CanvasGroup; its GameObject, countdown logic and network adapter remain active. CoinDisplay continues to read the existing shared CoinWallet.
 
 Editor setup: `Tools > Kucharze > HUD > Configure Kuba HUD`. This updates the saved scene without rebuilding level geometry. Save Kuba first if it is open and modified. The setup checks bindings and generates temporary desktop, wide-phone and tablet previews; these previews contain sample names for inspection only. Runtime roster rows always use connected players.
@@ -68,6 +74,8 @@ Standalone visual preview: open **Assets > Project > Placeholders > Scenes > Dev
 
 `LobbySession.prefab` contains one persistent `LoadingScreen` canvas. `HudLoadingScreen` presents the supplied Main Menu logo, Jua font, dark background and a small rotating mark. Labels remain English like the other menus: **Loading...** while the local scene loads, then **Waiting for other players...** after the local NGO LoadComplete event. There are no estimated percentages or artificial minimum display times. The canvas covers the viewport; its content uses HudSafeArea, CanvasScaler and HudPanelFit for landscape Android and desktop proportions.
 
+After all peers load a restaurant, the same canvas displays **3**, **2**, **1**, and **GO!** in Jua over the level. The host sets the shared time for GO and starts movement and the restaurant clock then. **Lobby Loading Screen > Level Start Sound** plays on GO, including on retries. The countdown label uses the same safe-area fitting as the HUD.
+
 `Networking/Lobby/LobbyLoadingScreen` reads the existing session and NGO scene events. The screen survives lobby-to-level and level-to-lobby transitions, and disappears only after global load completion and the session loading flag clears. It blocks local controls, pointer clicks and navigation while visible, restores prior input/navigation state afterward and releases subscriptions/locks when disabled or destroyed. HudGameMenu cannot open over it. It does not own readiness, change scenes, pause time or start the restaurant clock; existing server rules keep those responsibilities.
 
 The saved prefab is ready to use. To rebuild only this owned UI hierarchy after saving work and leaving Play Mode, choose **Tools > Kucharze > HUD > Configure Loading Screen**. This changes LobbySession, not the restaurant scenes. Update the build for all peers after changing its component configuration. The explicit two-process variant probe accepts `-loading-screen-probe` to additionally check visibility, uniqueness, cleared input locks and capture a waiting-state screenshot when observed.
@@ -102,6 +110,8 @@ Recipe Back / Previous / Next reuse MenuSelectableScale and MenuSoundFeedback: d
 ## Responsive pause Options and Recipes
 
 Options and Recipes live under GameMenu > MenuSafeArea, which reuses HudSafeArea and UnityEngine.Device.Screen so both cards respect Android/Device Simulator cutouts. The dimmer and blur remain under the fullscreen GameMenu; the regular HUD keeps its own safe-area container. MenuSafeArea is independent of the existing entrance animation on PauseOptions.
+
+The Options card catches pointer hits in the gaps between controls. A click outside the card still resumes the game.
 
 HudPanelFit on OptionsCard and RecipeCard uniformly fits the authored card inside its parent with **Padding = 24** canvas units per edge and **Maximum Scale = 1**. It reads the current parent rect in LateUpdate, so window resizing, aspect changes and safe-area changes are applied after HUD updates without altering the global CanvasScaler, fonts or control proportions. Smaller viewports shrink the whole card; larger viewports restore its authored size. Disabling the optional fitter stops automatic resizing and leaves the latest layout intact. OptionsCard is centered at (0, 0), replacing the Main Menu-only (0, -85) offset; the Main Menu scene itself is unchanged.
 

@@ -5,14 +5,16 @@ using UnityEngine.EventSystems;
 
 namespace ModularMovement
 {
-    // Keeps a local overlay on the persistent session until NGO finishes loading every peer.
+    // Presents loading and the host's synchronized round-start countdown.
     [DisallowMultipleComponent, RequireComponent(typeof(LobbySession))]
     public sealed class LobbyLoadingScreen : MonoBehaviour
     {
         [SerializeField] private HudLoadingScreen view;
+        [SerializeField] private AudioClip levelStartSound;
         private LobbySession session;
         private NetworkManager manager;
         private bool transition, localReady;
+        private double presentedGo;
         private PlayerInputActions blockedInput;
         private bool previouslyBlocked;
         private EventSystem blockedEvents;
@@ -27,10 +29,28 @@ namespace ModularMovement
                 manager = session.NetworkManager;
                 manager.SceneManager.OnSceneEvent += OnSceneEvent;
             }
-            bool visible = session.IsSpawned && manager != null && manager.IsListening
-                && (transition || session.IsLoading);
+            bool connected = session.IsSpawned && manager != null && manager.IsListening;
+            bool visible = connected && (transition || session.IsLoading);
             if (view != null) view.Present(visible, localReady);
-            if (visible) BlockLocalControls(); else RestoreLocalControls();
+            int? countdown = connected && !visible && !session.IsLobby && session.PlayerCount >= 2
+                ? GetCountdown() : null;
+            if (view != null) view.PresentCountdown(countdown);
+            if (visible || countdown.GetValueOrDefault() > 0) BlockLocalControls(); else RestoreLocalControls();
+        }
+
+        private int? GetCountdown()
+        {
+            double start = session.RoundStartTime;
+            if (start <= 0) return null;
+            double remaining = start - manager.ServerTime.Time;
+            if (remaining > 0) return Mathf.Clamp(Mathf.CeilToInt((float)remaining), 1, 3);
+            if (remaining <= -0.75) return null;
+            if (presentedGo != start)
+            {
+                presentedGo = start;
+                MenuAudioSettings.Instance?.PlayEffect(levelStartSound);
+            }
+            return 0;
         }
 
         private void OnSceneEvent(SceneEvent sceneEvent)
@@ -40,7 +60,11 @@ namespace ModularMovement
                 case SceneEventType.Load:
                     transition = true;
                     localReady = false;
-                    if (view != null) view.Present(true, false);
+                    if (view != null)
+                    {
+                        view.PresentCountdown(null);
+                        view.Present(true, false);
+                    }
                     BlockLocalControls();
                     break;
                 case SceneEventType.LoadComplete:
@@ -70,7 +94,7 @@ namespace ModularMovement
             // Release the result screen's local input lock before remembering the loading lock's prior state.
             foreach (var result in FindObjectsByType<HudServiceResultScreen>()) result.DismissForSceneChange();
             foreach (var menu in FindObjectsByType<HudGameMenu>())
-                if (menu.IsOpen) menu.Close();
+                if (menu.IsOpen) menu.Dismiss();
             blockedInput = manager.LocalClient.PlayerObject.GetComponent<PlayerInputActions>();
             if (blockedInput == null) return;
             previouslyBlocked = blockedInput.ControlsBlocked;
@@ -96,7 +120,12 @@ namespace ModularMovement
                 manager.SceneManager.OnSceneEvent -= OnSceneEvent;
             manager = null;
             transition = localReady = false;
-            if (view != null) view.Present(false, false);
+            presentedGo = 0;
+            if (view != null)
+            {
+                view.PresentCountdown(null);
+                view.Present(false, false);
+            }
             RestoreLocalControls();
         }
     }

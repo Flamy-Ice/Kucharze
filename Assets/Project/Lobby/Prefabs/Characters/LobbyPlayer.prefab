@@ -4892,9 +4892,16 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: PlayerMovementSystem3D::ModularMovement.PlayerAudio
   outputMixerGroup: {fileID: -4757237335097505805, guid: 0ba3cd64f5ac0b148be99de3d8836fa2, type: 2}
-  walkClips: []
+  walkClips:
+  - {fileID: 8300000, guid: d12c53bd925c6eb48bebe6bc24c37298, type: 3}
+  - {fileID: 8300000, guid: 180e2cd745add0942a6b966f294603f7, type: 3}
+  - {fileID: 8300000, guid: 59d370549169756468a4f6c889d54c64, type: 3}
+  - {fileID: 8300000, guid: 041aea3e85b4ec14081d1582a22ce66c, type: 3}
+  - {fileID: 8300000, guid: 9ff4868135078204aa8632a3517ea05e, type: 3}
+  - {fileID: 8300000, guid: fea2791ae90afee4086794a2a33ef151, type: 3}
   walkClip: {fileID: 0}
-  dashClip: {fileID: 0}
+  dashClip: {fileID: 8300000, guid: abdcda391827b784ca2f3be8fce1588a, type: 3}
+  dashImpactClip: {fileID: 8300000, guid: 31ae33988bb50c044ae3a12f73205803, type: 3}
   footstepVolume: 0.7
   pitchVariation: 0.08
   dashVolume: 0.8

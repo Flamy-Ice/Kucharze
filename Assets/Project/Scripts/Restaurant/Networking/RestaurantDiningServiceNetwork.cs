@@ -80,8 +80,8 @@ namespace ModularMovement
             if (IsSpawned && IsServer && waitingForPlayers)
             {
                 var session = FindAnyObjectByType<LobbySession>();
-                // Do not spend restaurant time or guest patience while peers are still loading the level.
-                if (session != null && (session.IsLoading || session.IsLobby)) return;
+                // Start the shift on the same server deadline that releases the chefs.
+                if (session != null && !session.CanStartRestaurant) return;
                 shift.SetAuthority(true); shift.Begin(); waitingForPlayers = false;
             }
             if (IsSpawned && IsServer && shift != null && Time.unscaledTime >= nextPublish)

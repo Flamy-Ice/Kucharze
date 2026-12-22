@@ -2038,7 +2038,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 230, y: -202}
+  m_AnchoredPosition: {x: 218, y: -212}
   m_SizeDelta: {x: 300, y: 56}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &332847037
@@ -2715,7 +2715,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 30, y: 0}
+  m_AnchoredPosition: {x: 30, y: -9}
   m_SizeDelta: {x: -60, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &475999321
@@ -6293,9 +6293,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ModularMovement.MenuAudioSettings
   mixer: {fileID: 24100000, guid: 0ba3cd64f5ac0b148be99de3d8836fa2, type: 2}
-  menuMusic: {fileID: 0}
+  menuMusic: {fileID: 8300000, guid: ca71c03714202ce4e9b0c0163e980a65, type: 3}
   musicOutput: {fileID: 24300010, guid: 0ba3cd64f5ac0b148be99de3d8836fa2, type: 2}
+  effectsOutput: {fileID: -4757237335097505805, guid: 0ba3cd64f5ac0b148be99de3d8836fa2, type: 2}
+  buttonClick: {fileID: 8300000, guid: d4c2c6712fda54244ac0fb79f7581a36, type: 3}
+  buttonHover: {fileID: 8300000, guid: 513588595f7287c4bbe5497bdeb53deb, type: 3}
   menuScene: Assets/Project/Scenes/Debug/Kuba/Main Menu.unity
+  lobbyScene: Assets/Project/Scenes/Debug/Kuba/Lobby.unity
 --- !u!82 &1049223700
 AudioSource:
   m_ObjectHideFlags: 0
@@ -6800,7 +6804,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 30, y: 0}
+  m_AnchoredPosition: {x: 30, y: -9}
   m_SizeDelta: {x: -60, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1123659770
@@ -7121,7 +7125,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -210, y: -202}
+  m_AnchoredPosition: {x: -222, y: -212}
   m_SizeDelta: {x: 300, y: 56}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1137716552

@@ -31,7 +31,11 @@ namespace ModularMovement
             timeline.Clear();
             if (IsServer)
             {
-                if (bus != null) bus.DashStarted += OnDashStarted;
+                if (bus != null)
+                {
+                    bus.DashStarted += OnDashStarted;
+                    bus.DashImpactReceived += OnDashImpactReceived;
+                }
                 PublishState();
             }
             else if (!IsOwner)
@@ -85,11 +89,19 @@ namespace ModularMovement
         }
 
         private void OnDashStarted() => dashId++;
+        private void OnDashImpactReceived() => DashImpactRpc();
+
+        [Rpc(SendTo.NotServer, InvokePermission = RpcInvokePermission.Server)]
+        private void DashImpactRpc() => bus?.ReceiveDashImpact();
 
         public override void OnNetworkDespawn()
         {
             frame.OnValueChanged -= OnFrame;
-            if (bus != null) bus.DashStarted -= OnDashStarted;
+            if (bus != null)
+            {
+                bus.DashStarted -= OnDashStarted;
+                bus.DashImpactReceived -= OnDashImpactReceived;
+            }
             if (rotation != null) rotation.enabled = rotationEnabled;
             timeline.Clear();
         }

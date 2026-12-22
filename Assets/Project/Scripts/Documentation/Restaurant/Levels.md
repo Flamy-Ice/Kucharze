@@ -26,7 +26,7 @@ Kod testu działa po bezpośrednim uruchomieniu kuchni w Unity. Sesje z lobby na
 
 Pierwszy klient przychodzi po 5 s na każdym poziomie. Kolejni przychodzą w odstępie z tabeli, dopóki kuchnia jest otwarta. Łączna liczba przyjść wynika z odstępu i czasu otwarcia. Namysł trwa 3 s, jedzenie 8 s, a wpuszczenie gościa odzyskuje 8/6/5 s cierpliwości kolejki na Easy/Normal/Hard. Dla każdego gościa serwer losuje jeden z dwóch przepisów danej kuchni. Każda dodatkowa osoba w kolejce przyspiesza ubytek jej cierpliwości.
 
-Host wybiera pole. Po pięciu sekundach wspólnej gotowości 2–4 graczy serwer ładuje odpowiednią scenę. Wariant wynika z wybranego indeksu lobby. Zmiana zaczyna się po zakończeniu ładowania. Przy stoliku trzeba zebrać zamówienie, podać pasujące danie na talerzu, a po jedzeniu zabrać naczynie, żeby zwolnić miejsce. Po zamknięciu kuchnia obsługuje gości przy stolikach i w kolejce. Wyczerpanie któregokolwiek limitu cierpliwości daje porażkę.
+Host wybiera pole. Po pięciu sekundach wspólnej gotowości 2–4 graczy serwer ładuje odpowiednią scenę. Wariant wynika z wybranego indeksu lobby. Gdy wszyscy wczytają poziom, pojawia się wspólne **3, 2, 1, GO!**. Przy GO serwer odblokowuje ruch i uruchamia zmianę. Przy stoliku trzeba zebrać zamówienie, podać pasujące danie na talerzu, a po jedzeniu zabrać naczynie, żeby zwolnić miejsce. Po zamknięciu kuchnia obsługuje gości przy stolikach i w kolejce. Wyczerpanie któregokolwiek limitu cierpliwości daje porażkę.
 
 ## Balans dań i naczyń
 

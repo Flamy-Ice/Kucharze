@@ -26,17 +26,24 @@ namespace ModularMovement
 
         private void OnEnable()
         {
-            if (button != null) button.onClick.AddListener(PlayClick);
+            if (button != null) button.onClick.AddListener(PlayAcceptedClick);
             if (toggle != null) toggle.onValueChanged.AddListener(OnToggle);
             if (dropdown != null) dropdown.onValueChanged.AddListener(OnDropdown);
         }
 
         private bool Available => control != null && control.IsActive() && control.IsInteractable();
-        // A button can hide its screen before this listener runs, so keep its accepted click audible.
         private void PlayClick()
         {
-            if (control == null || !control.IsInteractable() || MenuUISounds.Instance == null) return;
-            if (startClick) MenuUISounds.Instance.PlayStartClick(); else MenuUISounds.Instance.PlayClick();
+            if (control != null && control.IsInteractable()) PlayAcceptedClick();
+        }
+
+        // Unity has already accepted the button press. Its action may close the panel or disable the button.
+        private void PlayAcceptedClick()
+        {
+            var sounds = MenuUISounds.Instance;
+            if (sounds == null) MenuAudioSettings.Instance?.PlayButtonClick();
+            else if (startClick) sounds.PlayStartClick();
+            else sounds.PlayClick();
         }
         private void OnToggle(bool value) => PlayClick();
         private void OnDropdown(int value) => PlayClick();
@@ -44,7 +51,7 @@ namespace ModularMovement
         public void OnPointerEnter(PointerEventData eventData)
         {
             MenuInputMode.UsePointer();
-            if (button != null && !MenuPlatform.IsMobile && Available && MenuUISounds.Instance != null) MenuUISounds.Instance.PlayHover();
+            PlayHover();
         }
 
         public void OnPointerClick(PointerEventData eventData)
@@ -54,15 +61,22 @@ namespace ModularMovement
 
         public void OnSelect(BaseEventData eventData)
         {
-            if (button != null && MenuInputMode.UsingNavigation && !MenuPlatform.IsMobile && Available && MenuUISounds.Instance != null)
-                MenuUISounds.Instance.PlayHover();
+            if (MenuInputMode.UsingNavigation) PlayHover();
+        }
+
+        private void PlayHover()
+        {
+            if (button == null || MenuPlatform.IsMobile || !Available) return;
+            var sounds = MenuUISounds.Instance;
+            if (sounds != null) sounds.PlayHover();
+            else MenuAudioSettings.Instance?.PlayButtonHover();
         }
 
         public void OnSubmit(BaseEventData eventData) { if (dropdown != null) PlayClick(); }
 
         private void OnDisable()
         {
-            if (button != null) button.onClick.RemoveListener(PlayClick);
+            if (button != null) button.onClick.RemoveListener(PlayAcceptedClick);
             if (toggle != null) toggle.onValueChanged.RemoveListener(OnToggle);
             if (dropdown != null) dropdown.onValueChanged.RemoveListener(OnDropdown);
         }

@@ -1119,7 +1119,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 30, y: 0}
+  m_AnchoredPosition: {x: 30, y: -9}
   m_SizeDelta: {x: -60, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &65478489
@@ -2139,7 +2139,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 230, y: -202}
+  m_AnchoredPosition: {x: 218, y: -212}
   m_SizeDelta: {x: 300, y: 56}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &99516182
@@ -5184,7 +5184,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 30, y: 0}
+  m_AnchoredPosition: {x: 30, y: -9}
   m_SizeDelta: {x: -60, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &281051539
@@ -13992,7 +13992,11 @@ MonoBehaviour:
   mixer: {fileID: 24100000, guid: 0ba3cd64f5ac0b148be99de3d8836fa2, type: 2}
   menuMusic: {fileID: 0}
   musicOutput: {fileID: 24300010, guid: 0ba3cd64f5ac0b148be99de3d8836fa2, type: 2}
+  effectsOutput: {fileID: -4757237335097505805, guid: 0ba3cd64f5ac0b148be99de3d8836fa2, type: 2}
+  buttonClick: {fileID: 8300000, guid: d4c2c6712fda54244ac0fb79f7581a36, type: 3}
+  buttonHover: {fileID: 8300000, guid: 513588595f7287c4bbe5497bdeb53deb, type: 3}
   menuScene: Assets/Project/Scenes/Debug/Kuba/Main Menu.unity
+  lobbyScene: Assets/Project/Scenes/Debug/Kuba/Lobby.unity
 --- !u!82 &791020558
 AudioSource:
   m_ObjectHideFlags: 0
@@ -18624,6 +18628,7 @@ MonoBehaviour:
   resumeButton: {fileID: 1321419975}
   leaveButton: {fileID: 286605041}
   panel: {fileID: 1422341014}
+  openSound: {fileID: 8300000, guid: 13b7b7decce8bc14e99da9ee544747b6, type: 3}
   touchControls:
   - {fileID: 101712966}
   - {fileID: 1186163767}
@@ -18949,7 +18954,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -210, y: -202}
+  m_AnchoredPosition: {x: -222, y: -212}
   m_SizeDelta: {x: 300, y: 56}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1002960032
@@ -20299,7 +20304,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 0
+  m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
@@ -29939,6 +29944,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1751489142}
   - component: {fileID: 1751489141}
+  - component: {fileID: 9055225300108322501}
   m_Layer: 0
   m_Name: Restaurant - Editable Tiles
   m_TagString: Untagged
@@ -39058,6 +39064,38 @@ MonoBehaviour:
   blendDistance: 0
   weight: 1
   sharedProfile: {fileID: 11400000, guid: f3a5ab19c2e94f4fb4e8386e1d23c579, type: 2}
+--- !u!114 &9055225300108322501
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1751489140}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a4cee095b0204712806a5a36dbe73764, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::ModularMovement.RestaurantWorkAudio
+  output: {fileID: -4757237335097505805, guid: 0ba3cd64f5ac0b148be99de3d8836fa2, type: 2}
+  sounds:
+  - preparation: {fileID: 11400000, guid: 03983b04eaf5f994bb5c1bf59c512961, type: 2}
+    cooking: {fileID: 0}
+    clips:
+    - {fileID: 8300000, guid: 421d3a1cbb0ecaa42a069713a471bfe2, type: 3}
+    volume: 0.35
+    loop: 1
+  - preparation: {fileID: 11400000, guid: 39a72ee9cdb83dc44b63dffd3cfe9dec, type: 2}
+    cooking: {fileID: 0}
+    clips:
+    - {fileID: 8300000, guid: f364f2e14bf949b4fa87efc90fed5520, type: 3}
+    volume: 0.6
+    loop: 0
+  - preparation: {fileID: 11400000, guid: 60554377a28843a48891b1c34aa1ea9c, type: 2}
+    cooking: {fileID: 0}
+    clips:
+    - {fileID: 8300000, guid: f364f2e14bf949b4fa87efc90fed5520, type: 3}
+    volume: 0.6
+    loop: 0
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

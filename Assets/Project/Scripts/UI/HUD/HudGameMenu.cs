@@ -23,6 +23,7 @@ namespace ModularMovement
         [SerializeField] private GameObject optionsPanel;
         [SerializeField] private Button recipesButton, recipesBackButton;
         [SerializeField] private GameObject recipesPanel;
+        [SerializeField, InspectorName("Open / Close Sound")] private AudioClip openSound;
         private bool[] controlsWereActive;
         private PlayerInputActions blockedInput;
         private bool controlsWereBlocked;
@@ -53,7 +54,10 @@ namespace ModularMovement
                 if(IsOpen && optionsPanel!=null && optionsPanel.activeSelf)
                     foreach(var dropdown in optionsPanel.GetComponentsInChildren<Dropdown>())
                         if(dropdown.transform.Find("Dropdown List")!=null) return;
-                if (IsOpen && (optionsPanel != null && optionsPanel.activeSelf || recipesPanel!=null && recipesPanel.activeSelf)) BackToMenu();
+                if (IsOpen && recipesPanel != null && recipesPanel.activeSelf && recipesBackButton != null
+                    && recipesBackButton.IsActive() && recipesBackButton.IsInteractable())
+                    recipesBackButton.onClick.Invoke();
+                else if (IsOpen && (optionsPanel != null && optionsPanel.activeSelf || recipesPanel != null && recipesPanel.activeSelf)) BackToMenu();
                 else if (IsOpen) Close(); else Open();
             }
         }
@@ -82,7 +86,7 @@ namespace ModularMovement
         {
             if (panel == null || IsOpen) return;
             var loadingScreen = FindAnyObjectByType<HudLoadingScreen>();
-            if (loadingScreen != null && loadingScreen.IsVisible) return;
+            if (loadingScreen != null && (loadingScreen.IsVisible || loadingScreen.IsCountingDown)) return;
             if (FindAnyObjectByType<HudServiceResultScreen>() != null) return;
 #if KUCHARZE_ONLINE
             NetworkManager manager = NetworkManager.Singleton;
@@ -111,6 +115,7 @@ namespace ModularMovement
                 touchControls[i].SetActive(false);
             }
             panel.SetActive(true);
+            MenuAudioSettings.Instance?.PlayEffect(openSound);
             BackToMenu();
         }
 
@@ -152,6 +157,12 @@ namespace ModularMovement
 
         public void Close()
         {
+            if (IsOpen) MenuAudioSettings.Instance?.PlayEffect(openSound);
+            Dismiss();
+        }
+
+        public void Dismiss()
+        {
             BackToMenu();
             if (panel != null) panel.SetActive(false);
             pendingSelection=false; preferredSelection=null;
@@ -167,7 +178,7 @@ namespace ModularMovement
 
         private void Leave()
         {
-            Close();
+            Dismiss();
 #if KUCHARZE_ONLINE
             var manager = NetworkManager.Singleton;
             if (manager == null) return;
@@ -185,7 +196,7 @@ namespace ModularMovement
             if (optionsBackButton != null) optionsBackButton.onClick.RemoveListener(BackToMenu);
             if (recipesButton != null) recipesButton.onClick.RemoveListener(OpenRecipes);
             if (recipesBackButton != null) recipesBackButton.onClick.RemoveListener(BackToMenu);
-            Close();
+            Dismiss();
         }
     }
 }

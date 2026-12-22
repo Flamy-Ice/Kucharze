@@ -33,7 +33,7 @@ namespace ModularMovement
 
             if (screen == null)
             {
-                foreach (var menu in FindObjectsByType<HudGameMenu>()) if (menu.IsOpen) menu.Close();
+                foreach (var menu in FindObjectsByType<HudGameMenu>()) if (menu.IsOpen) menu.Dismiss();
                 var prefab = shift.Status == RestaurantServiceStatus.Failed ? gameOverPrefab : victoryPrefab;
                 if (prefab == null) return;
                 screen = Instantiate(prefab);

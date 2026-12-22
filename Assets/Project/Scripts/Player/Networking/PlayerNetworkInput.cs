@@ -12,6 +12,7 @@ namespace ModularMovement
     {
         private PlayerInputActions input;
         private PlayerMovementResolver resolver;
+        private PlayerBus bus;
         private PlayerNetworkPrediction prediction;
         private NetworkTransform networkTransform;
         private bool originalInputEnabled, originalSimulationEnabled;
@@ -22,6 +23,7 @@ namespace ModularMovement
         {
             input = GetComponent<PlayerInputActions>();
             resolver = GetComponent<PlayerMovementResolver>();
+            bus = GetComponent<PlayerBus>();
             networkTransform = GetComponent<NetworkTransform>();
             originalInputEnabled = input.InputEnabled;
             originalSimulationEnabled = resolver.SimulationEnabled;
@@ -53,6 +55,7 @@ namespace ModularMovement
                 }
             }
             prediction.Initialize(this);
+            if (IsServer && !IsOwner && bus != null) bus.DashImpactReceived += SendImpactCheckpoint;
         }
 
         private void Update()
@@ -74,16 +77,30 @@ namespace ModularMovement
 
         internal void SendCheckpoint(PlayerServerFrame state) => CheckpointRpc(state);
 
+        private void SendImpactCheckpoint()
+        {
+            if (IsSpawned && IsServer && !IsOwner) ImpactCheckpointRpc(prediction.Capture());
+        }
+
         [Rpc(SendTo.Owner, InvokePermission = RpcInvokePermission.Server, Delivery = RpcDelivery.Unreliable)]
         private void CheckpointRpc(PlayerServerFrame state, RpcParams rpcParams = default)
         {
             if (!IsServer && IsOwner && rpcParams.Receive.SenderClientId == Unity.Netcode.NetworkManager.ServerClientId) prediction.Receive(state);
         }
 
+        // A confirmed push should reach the receiving owner even if the next periodic checkpoint is lost.
+        [Rpc(SendTo.Owner, InvokePermission = RpcInvokePermission.Server)]
+        private void ImpactCheckpointRpc(PlayerServerFrame state, RpcParams rpcParams = default)
+        {
+            if (!IsServer && IsOwner && rpcParams.Receive.SenderClientId == Unity.Netcode.NetworkManager.ServerClientId)
+                prediction.Receive(state);
+        }
+
         public PlayerInputSnapshot ReadInput() => input != null ? input.CaptureSnapshot() : default;
 
         public override void OnNetworkDespawn()
         {
+            if (bus != null) bus.DashImpactReceived -= SendImpactCheckpoint;
             GetComponent<PlayerMotor>().CanApplyExternalImpulses = false;
             prediction.Stop();
             input.SetExternalSource(null);

@@ -27,6 +27,7 @@ namespace ModularMovement
     public struct PlayerServerFrame : INetworkSerializable
     {
         public uint Sequence, Epoch;
+        public uint CheckpointId;
         public bool CanSimulate;
         public PlayerMotorSnapshot Motor;
         public PlayerRun.SimulationState Run;
@@ -36,6 +37,7 @@ namespace ModularMovement
         {
             serializer.SerializeValue(ref Sequence);
             serializer.SerializeValue(ref Epoch);
+            serializer.SerializeValue(ref CheckpointId);
             serializer.SerializeValue(ref CanSimulate);
             serializer.SerializeValue(ref Motor.Position);
             serializer.SerializeValue(ref Motor.Velocity);

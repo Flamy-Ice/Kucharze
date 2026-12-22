@@ -193,10 +193,14 @@ namespace ModularMovement
 
         void IMovementSelectionListener.OnMovementSelected()
         {
-            if (!isActiveAndEnabled || !pendingDashStarted) return;
-            // Selection confirms the burst was used, even if a wall blocked its displacement.
-            pendingDashStarted = false;
-            if (context != null && context.Bus != null) context.Bus.PublishDashStarted();
+            if (!isActiveAndEnabled) return;
+            if (pendingDashStarted)
+            {
+                // Selection confirms the burst was used, even if a wall blocked its displacement.
+                pendingDashStarted = false;
+                if (context != null && context.Bus != null) context.Bus.PublishDashStarted();
+            }
+            contacts.PublishImpacts();
         }
 
         private void ResetDash()

@@ -21,6 +21,8 @@ namespace ModularMovement
                 submitted = false;
                 nickname.Value = default;
             }
+            if (NetworkManager.TryGetComponent(out LobbyConnectionAudio audio))
+                audio.OnPlayerLoading(this);
             string savedName = PlayerNicknameProfile.SavedName;
             if (IsOwner && PlayerNicknameProfile.IsValid(savedName))
                 SubmitNicknameRpc(new FixedString64Bytes(savedName));

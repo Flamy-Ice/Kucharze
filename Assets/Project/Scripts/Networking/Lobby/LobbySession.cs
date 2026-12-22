@@ -11,6 +11,7 @@ namespace ModularMovement
     [RequireComponent(typeof(NetworkObject), typeof(LobbyLevelSelection))]
     public sealed class LobbySession : NetworkBehaviour
     {
+        private const double RoundCountdownSeconds = 3;
         [SerializeField] private string lobbyScene;
         [SerializeField, Tooltip("Legacy destination used to seed Level 1 during editor setup. Players still need to select it.")]
         private string gameScene;
@@ -21,6 +22,7 @@ namespace ModularMovement
         private readonly NetworkVariable<double> deadline = new NetworkVariable<double>();
         private readonly NetworkVariable<bool> inLobby = new NetworkVariable<bool>(true);
         private readonly NetworkVariable<bool> loading = new NetworkVariable<bool>();
+        private readonly NetworkVariable<double> roundStartTime = new NetworkVariable<double>();
         private readonly NetworkVariable<FixedString128Bytes> error = new NetworkVariable<FixedString128Bytes>();
         private readonly NetworkVariable<FixedString64Bytes> joinCode = new NetworkVariable<FixedString64Bytes>();
         private readonly LobbyRoomAssignments rooms = new LobbyRoomAssignments();
@@ -36,6 +38,9 @@ namespace ModularMovement
         public bool AcceptingPlayers => IsSpawned && inLobby.Value && !loading.Value;
         public bool IsLobby => inLobby.Value;
         public bool IsLoading => loading.Value;
+        public double RoundStartTime => roundStartTime.Value;
+        public bool CanStartRestaurant => IsSpawned && !IsLoading && !IsLobby && PlayerCount >= 2
+            && RoundStartTime > 0 && NetworkManager.ServerTime.Time >= RoundStartTime;
         public int PlayerCount => total.Value;
         public int ReadyCount => ready.Value;
         public string Error => error.Value.ToString();
@@ -84,6 +89,7 @@ namespace ModularMovement
             if (sceneFinished)
             {
                 sceneFinished = false;
+                roundStartTime.Value = inLobby.Value ? 0 : NetworkManager.ServerTime.Time + RoundCountdownSeconds;
                 loading.Value = false;
                 rooms.BeginScene();
                 FindLayout();
@@ -101,12 +107,13 @@ namespace ModularMovement
             if (loading.Value) return;
             if (layout == null) FindLayout();
             rooms.PlacePlayers(NetworkManager, layout);
-            if (!resultPaused) RestoreMovement();
             if (!inLobby.Value)
             {
                 if (total.Value < 2) ReturnToLobby();
+                if (CanStartRestaurant && !resultPaused) RestoreMovement();
                 return;
             }
+            if (!resultPaused) RestoreMovement();
             if (hostLevelSelector.TrySelect(NetworkManager, levelSelection, levelZones, Time.unscaledDeltaTime))
             {
                 deadline.Value = 0;
@@ -144,6 +151,7 @@ namespace ModularMovement
                 return;
             }
             inLobby.Value = destinationLobby;
+            roundStartTime.Value = 0;
             loading.Value = true;
             error.Value = default;
             PauseMovement();
@@ -167,7 +175,7 @@ namespace ModularMovement
             if (!IsServer || !IsSpawned) return;
             resultPaused = paused;
             if (paused) PauseMovement();
-            else if (!loading.Value) RestoreMovement();
+            else if ((IsLobby && !IsLoading) || CanStartRestaurant) RestoreMovement();
         }
 
         private void RestoreMovement()

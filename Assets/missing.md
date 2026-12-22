@@ -1,7 +1,3 @@
-Main Menu
-    Mati
-        Music
-
 Lobby
     Kto robi lobby? (Tutorial Level do każdego dania)
         Ikony dań

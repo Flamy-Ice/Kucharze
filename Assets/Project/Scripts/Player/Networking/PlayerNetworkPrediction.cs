@@ -19,10 +19,12 @@ namespace ModularMovement
         private PlayerRun run;
         private PlayerDash dash;
         private PlayerBus bus;
+        private CharacterController controller;
         private Transform visual;
-        private Vector3 baseVisualPosition, visualError, lastServerPosition;
+        private Vector3 baseVisualPosition, visualError, lastServerPosition, presentedCenter;
         private uint epoch, sequence, acknowledged, runBaseline, dashBaseline;
         private uint deviceRunReset, deviceDashReset;
+        private uint checkpointId, latestCheckpointId, sentDashPressCount;
         private float accumulator, nextSend, lastCommandTime;
         private bool ready, lastAllowed, timedOut;
         private PlayerServerFrame? pending;
@@ -42,6 +44,8 @@ namespace ModularMovement
             run = GetComponent<PlayerRun>();
             dash = GetComponent<PlayerDash>();
             bus = GetComponent<PlayerBus>();
+            controller = GetComponent<CharacterController>();
+            presentedCenter = controller.transform.TransformPoint(controller.center);
             var rotation = GetComponent<PlayerRotation>();
             if (rotation != null && rotation.ResolvedModel != null)
             {
@@ -57,6 +61,7 @@ namespace ModularMovement
             timedOut = false;
             epoch = network.IsServer ? 1u : 0u;
             sequence = acknowledged = 0;
+            checkpointId = latestCheckpointId = sentDashPressCount = 0;
             accumulator = 0;
             nextSend = Time.unscaledTime;
             lastServerPosition = transform.position;
@@ -82,8 +87,9 @@ namespace ModularMovement
         {
             if (network.IsServer || !network.IsOwner) return;
             if (unchecked((int)(frame.Epoch - epoch)) < 0) return;
-            if (pending.HasValue && (frame.Epoch < pending.Value.Epoch
-                || (frame.Epoch == pending.Value.Epoch && frame.Sequence < pending.Value.Sequence))) return;
+            // A periodic packet can arrive out of order with the immediate impact checkpoint.
+            if (unchecked((int)(frame.CheckpointId - latestCheckpointId)) <= 0) return;
+            latestCheckpointId = frame.CheckpointId;
             pending = frame;
             lastSnapshotTime = Time.unscaledTime;
         }
@@ -105,10 +111,15 @@ namespace ModularMovement
                 }
                 lastAllowed = resolver.SimulationEnabled;
             }
-            else if (pending.HasValue)
+            else
             {
-                Reconcile(pending.Value);
-                pending = null;
+                // NetworkTransform moves the replicas between physics updates. Sweep against their displayed positions.
+                if (pending.HasValue || (ready && accumulator + deltaTime >= StepSeconds)) Physics.SyncTransforms();
+                if (pending.HasValue)
+                {
+                    Reconcile(pending.Value);
+                    pending = null;
+                }
             }
             SnapshotAge = network.IsServer ? 0 : Time.unscaledTime - lastSnapshotTime;
             accumulator = Mathf.Min(accumulator + deltaTime, StepSeconds * 6);
@@ -154,15 +165,25 @@ namespace ModularMovement
                 }
                 accumulator -= StepSeconds;
             }
-            if (Time.unscaledTime >= nextSend)
+            bool sendNow = Time.unscaledTime >= nextSend;
+            if (sendNow)
             {
                 nextSend += 1f / 30;
                 if (nextSend < Time.unscaledTime - 1f / 30) nextSend = Time.unscaledTime + 1f / 30;
-                if (network.IsServer && !network.IsOwner) network.SendCheckpoint(Capture());
-                else if (!network.IsServer && history.Count > 0 && ready)
+            }
+            if (network.IsServer && !network.IsOwner && sendNow)
+            {
+                network.SendCheckpoint(Capture());
+            }
+            else if (!network.IsServer && history.Count > 0 && ready)
+            {
+                int last = history.Count - 1;
+                var newest = history[last];
+                // Send a new dash press immediately instead of waiting for the regular input packet.
+                if (sendNow || newest.Input.DashPressCount != sentDashPressCount)
                 {
-                    int last = history.Count - 1;
-                    network.SendControls(history[last], history[Mathf.Max(0, last - 1)], history[Mathf.Max(0, last - 2)]);
+                    sentDashPressCount = newest.Input.DashPressCount;
+                    network.SendControls(newest, history[Mathf.Max(0, last - 1)], history[Mathf.Max(0, last - 2)]);
                 }
             }
             if (network.IsServer) lastServerPosition = transform.position;
@@ -197,9 +218,9 @@ namespace ModularMovement
             if (dash != null) dash.RestoreSimulation(default);
         }
 
-        private PlayerServerFrame Capture() => new PlayerServerFrame
+        internal PlayerServerFrame Capture() => new PlayerServerFrame
         {
-            Epoch = epoch, Sequence = acknowledged, CanSimulate = resolver.SimulationEnabled,
+            Epoch = epoch, Sequence = acknowledged, CheckpointId = unchecked(++checkpointId), CanSimulate = resolver.SimulationEnabled,
             Motor = motor.CaptureSimulation(), Run = run != null ? run.CaptureSimulation() : default,
             Dash = dash != null ? dash.CaptureSimulation() : default
         };
@@ -235,13 +256,16 @@ namespace ModularMovement
             LastCorrection = error.magnitude;
             if (LastCorrection > 0.02f) CorrectionCount++;
             visualError = reset || LastCorrection > 2 ? Vector3.zero : Vector3.ClampMagnitude(visualError + error, 1);
+            if (reset) presentedCenter = controller.transform.TransformPoint(controller.center);
         }
 
         private void LateUpdate()
         {
             if (network == null || !network.IsSpawned || network.IsServer || !network.IsOwner || visual == null) return;
             visualError *= Mathf.Exp(-20 * Time.unscaledDeltaTime);
-            visual.localPosition = baseVisualPosition + transform.InverseTransformVector(visualError);
+            Vector3 offset = PlayerNetworkContactPresentation.LimitOffset(network.NetworkObject, controller, visualError, presentedCenter);
+            presentedCenter = controller.transform.TransformPoint(controller.center) + offset;
+            visual.localPosition = baseVisualPosition + transform.InverseTransformVector(offset);
         }
 
         internal void Stop()

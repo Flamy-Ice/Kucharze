@@ -24,8 +24,8 @@ namespace ModularMovement
         private void Update()
         {
             var pad=Gamepad.current; if(pad==null) return;
-            if(pad.leftShoulder.wasPressedThisFrame && Available(previousButton)) { MenuInputMode.UseNavigation(); book.PreviousStep(); }
-            else if(pad.rightShoulder.wasPressedThisFrame && Available(nextButton)) { MenuInputMode.UseNavigation(); book.NextStep(); }
+            if(pad.leftShoulder.wasPressedThisFrame && Available(previousButton)) { MenuInputMode.UseNavigation(); previousButton.onClick.Invoke(); }
+            else if(pad.rightShoulder.wasPressedThisFrame && Available(nextButton)) { MenuInputMode.UseNavigation(); nextButton.onClick.Invoke(); }
         }
         private void LateUpdate()=>Refresh();
         private void Refresh()

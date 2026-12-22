@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 5585041097117121357}
   - component: {fileID: 6666079684121931936}
   - component: {fileID: 6718400588528025732}
+  - component: {fileID: 8844907278055306011}
   m_Layer: 0
   m_Name: LobbyConnection
   m_TagString: Untagged
@@ -147,3 +148,18 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ModularMovement.LobbySessionBootstrap
   sessionPrefab: {fileID: 2980076602136996151, guid: e32ef7a06d3d83b4f8999fe8c620cef7, type: 3}
+--- !u!114 &8844907278055306011
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3105707154951944694}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbbd0439eb8d485caaf4e352f80af353, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::ModularMovement.LobbyConnectionAudio
+  connectionError: {fileID: 8300000, guid: 4b9d888f1dca4444bb59c3030d4230f0, type: 3}
+  playerJoin: {fileID: 8300000, guid: 19b8c947683251b4889e498a52754c43, type: 3}
+  playerLeave: {fileID: 8300000, guid: 9810ec192eb6a784c8f13b6f3957bc50, type: 3}

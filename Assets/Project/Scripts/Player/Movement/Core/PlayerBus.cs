@@ -24,6 +24,8 @@ namespace ModularMovement
         public event Action<string, string> MovementSourceChanged;
         // Reports each accepted dash, even when the previous movement source was also Dash.
         public event Action DashStarted;
+        // Reports a confirmed dash push on this player.
+        public event Action DashImpactReceived;
 
         // These internal methods let the movement system send notifications after updating state.
         internal void PublishMovementStarted(string sourceId, Vector3 actualVelocity)
@@ -47,6 +49,7 @@ namespace ModularMovement
         }
 
         internal void PublishDashStarted() => Publish(DashStarted);
+        public void ReceiveDashImpact() => Publish(DashImpactReceived);
 
         // A replica receives accepted effects from the server, without starting an ability locally.
         public void ReceiveReplicaDash()

@@ -13,6 +13,7 @@ namespace ModularMovement
         private readonly NetworkVariable<bool> working = new NetworkVariable<bool>();
         private RestaurantCarrier carrier;
         private RestaurantPreparationAction preparation;
+        private PlayerMovementResolver movement;
         private uint nextSequence;
         private uint lastSequence;
         private float nextAcceptedTime;
@@ -20,6 +21,7 @@ namespace ModularMovement
         private void Awake()
         {
             carrier = GetComponent<RestaurantCarrier>();
+            movement = GetComponent<PlayerMovementResolver>();
             carrier.SetAuthority(false);
             preparation = GetComponent<RestaurantPreparationAction>();
             if (preparation != null) preparation.SetRequester(this);
@@ -63,6 +65,7 @@ namespace ModularMovement
         {
             if (!IsServer || rpcParams.Receive.SenderClientId != OwnerClientId || sequence <= lastSequence) return;
             lastSequence = sequence;
+            if (movement != null && !movement.SimulationEnabled) return;
             if ((carrier.Item.IsEmpty ? 0 : carrier.Item.Identifier) != expectedHeldIdentifier) return;
             if (Time.unscaledTime < nextAcceptedTime || !NetworkManager.SpawnManager.SpawnedObjects.TryGetValue(stationIdentifier, out NetworkObject target)) return;
             RestaurantStation station = target.GetComponent<RestaurantStation>();
@@ -87,6 +90,7 @@ namespace ModularMovement
             if (!IsServer || preparation == null || rpcParams.Receive.SenderClientId != OwnerClientId || sequence <= lastSequence) return;
             lastSequence = sequence;
             if (!pressed) { preparation.CancelAuthoritative(); return; }
+            if (movement != null && !movement.SimulationEnabled) return;
             if (!NetworkManager.SpawnManager.SpawnedObjects.TryGetValue(stationIdentifier, out var target)) return;
             var station = target.GetComponent<RestaurantStation>();
             if (station == null || target.GetComponent<RestaurantStationNetwork>() == null || station.Revision != revision

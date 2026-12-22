@@ -20,6 +20,8 @@ Każda restauracja obsługuje profile 3/4/5 minut z `Project/Gameplay/Restaurant
 - `Project/Gameplay/LevelBuilding`: używane definicje kafelków, podłóg, ścian i wyposażenia.
 - `Project/Gameplay/Restaurant`: przepisy, składniki, stacje, animacje interakcji i profile obsługi; dostarczone modele mają tu funkcjonalne prefaby.
 - `Project/Gameplay/UI`, `Project/MainMenu`: dostarczone grafiki HUD/menu oraz dźwięki.
+- `Project/MainMenu/Audio`: muzyka i klipy przycisków menu głównego. `Project/Gameplay/UI/Audio`: otwieranie menu gry. `Project/Lobby/Audio`: sygnały połączenia i startu poziomu.
+- `Project/Scripts/Player/Audio/Clips`: kroki, dash i uderzenie dasha w prefabie LobbyPlayer. `Project/Gameplay/Restaurant/Audio`: dźwięki stanowisk pracy.
 - `Project/Models/Environment`, `Project/Models/Food/Burger`, `Project/textures`, `Project/Shared/Characters`: używane modele, tekstury, materiały i animacje zespołu.
 - `Project/Shared/UI`: fonty, materiały i shadery, w tym źródło rozmycia menu.
 - `Project/Shared/Networking/DefaultNetworkPrefabs.asset`: produkcyjna lista prefabów wykrywana również przez ustawienia Netcode.

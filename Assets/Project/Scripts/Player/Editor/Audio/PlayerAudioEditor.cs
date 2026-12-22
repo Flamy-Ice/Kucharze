@@ -61,6 +61,7 @@ namespace ModularMovement.Editor
             AddField(footsteps, "footstepVolume", "Footstep Volume", "0–1", "Footstep loudness from silent (0) to full volume (1).");
             VisualElement dash = AddSection(root, "Dash");
             AddField(dash, "dashClip", "Dash Clip", null, "Sound played once for each accepted dash.");
+            AddField(dash, "dashImpactClip", "Dash Impact Clip", null, "Sound played when a confirmed dash pushes this player.");
             AddField(dash, "dashVolume", "Dash Volume", "0–1", "Dash loudness from silent (0) to full volume (1).");
             MovementInspectorCheckboxes.Apply(root);
             return root;

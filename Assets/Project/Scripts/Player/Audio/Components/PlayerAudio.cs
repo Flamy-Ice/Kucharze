@@ -4,7 +4,7 @@ using UnityEngine.Audio;
 
 namespace ModularMovement
 {
-    // Plays this player's footsteps and dash sound without changing movement.
+    // Plays this player's footsteps, dash and received dash impacts.
     [DisallowMultipleComponent, AddComponentMenu("Audio/Player Audio")]
     [RequireComponent(typeof(PlayerStates), typeof(PlayerBus))]
     public sealed class PlayerAudio : MonoBehaviour
@@ -14,6 +14,7 @@ namespace ModularMovement
         // Keep the old saved field only to move existing Walk assignments into the list.
         [SerializeField, HideInInspector] private AudioClip walkClip;
         [SerializeField] private AudioClip dashClip;
+        [SerializeField, Tooltip("Plays when a confirmed dash pushes this player.")] private AudioClip dashImpactClip;
         [SerializeField, Range(0f, 1f)] private float footstepVolume = 0.7f;
         [SerializeField, Range(0f, 0.3f)] private float pitchVariation = 0.08f;
         [SerializeField, Range(0f, 1f)] private float dashVolume = 0.8f;
@@ -30,8 +31,6 @@ namespace ModularMovement
         private int nextFootstepSource;
         private int nextDashSource;
         private float previousPitch = 1f;
-        private Vector3 previousPosition;
-        private bool pendingAnimationFootstep;
         private const float ReferenceRefreshInterval = 0.5f;
         private readonly List<Animator> animatorCandidates = new List<Animator>();
         private PlayerAnimation playerAnimation;
@@ -93,17 +92,22 @@ namespace ModularMovement
             MigrateWalkClip();
             states = GetComponent<PlayerStates>();
             bus = GetComponent<PlayerBus>();
-            previousPosition = transform.position;
-            pendingAnimationFootstep = false;
             referencesDirty = true;
             RefreshFootstepReceiver();
-            if (bus != null) bus.DashStarted += OnDashStarted;
+            if (bus != null)
+            {
+                bus.DashStarted += OnDashStarted;
+                bus.DashImpactReceived += OnDashImpactReceived;
+            }
         }
 
         private void OnDisable()
         {
-            if (bus != null) bus.DashStarted -= OnDashStarted;
-            pendingAnimationFootstep = false;
+            if (bus != null)
+            {
+                bus.DashStarted -= OnDashStarted;
+                bus.DashImpactReceived -= OnDashImpactReceived;
+            }
             BindFootstepReceiver(null);
             receiverAnimator = null;
             // These sources belong only to this component; other player sounds keep playing.
@@ -118,33 +122,13 @@ namespace ModularMovement
             if (audioObject != null) Destroy(audioObject);
         }
 
-        // Check markers after the motor finishes this frame's movement.
-        private void LateUpdate() => StepAudio(Time.deltaTime);
-
-        private void OnTransformChildrenChanged() => referencesDirty = true;
-
-        internal void StepAudio(float deltaTime)
+        private void LateUpdate()
         {
             RefreshMixerRouting();
-            Vector3 position = transform.position;
-            Vector3 displacement = position - previousPosition;
-            // Remember the current position even when silent, so old movement is not counted later.
-            previousPosition = position;
             RefreshFootstepReceiver();
-            bool animationStep = pendingAnimationFootstep;
-            pendingAnimationFootstep = false;
-            if (!animationStep || !isActiveAndEnabled || !IsFinite(deltaTime) || deltaTime <= 0f
-                || states == null || !states.isActiveAndEnabled || !states.IsGrounded || !states.IsMoving)
-                return;
-
-            string source = states.ActiveMovementSource;
-            if (source != "Walk" && source != "Run")
-                return;
-            // A blocked player must stay silent even if the animation still reaches a marker.
-            if (!IsFinite(displacement.x) || !IsFinite(displacement.z)
-                || (displacement.x == 0f && displacement.z == 0f)) return;
-            PlayFootstep();
         }
+
+        private void OnTransformChildrenChanged() => referencesDirty = true;
 
         private bool IsLocalAnimator(Animator animator)
             => states != null && animator != null && animator.GetComponentInParent<PlayerStates>(true) == states;
@@ -209,19 +193,21 @@ namespace ModularMovement
         private void BindFootstepReceiver(PlayerFootstepEvents receiver)
         {
             if (footstepEvents == receiver) return;
-            if (footstepEvents != null) footstepEvents.Footstep -= QueueAnimationFootstep;
+            if (footstepEvents != null) footstepEvents.Footstep -= OnAnimationFootstep;
             footstepEvents = receiver;
-            pendingAnimationFootstep = false;
-            if (footstepEvents != null) footstepEvents.Footstep += QueueAnimationFootstep;
+            if (footstepEvents != null) footstepEvents.Footstep += OnAnimationFootstep;
         }
 
-        private void QueueAnimationFootstep()
+        private void OnAnimationFootstep()
         {
             if (!isActiveAndEnabled
                 || footstepEvents == null || !footstepEvents.isActiveAndEnabled
                 || receiverAnimator != ResolvedFootstepAnimator || !IsLocalAnimator(receiverAnimator)) return;
-            // Wait until movement is finished and play at most one footstep for markers received this frame.
-            pendingAnimationFootstep = true;
+            if (!states.isActiveAndEnabled || !states.IsGrounded || Time.deltaTime <= 0f) return;
+            string source = states.ActiveMovementSource;
+            // The walk animation still reaches its foot contacts when the requested movement hits a wall.
+            if ((source == "Walk" || source == "Run") && states.RequestedHorizontalVelocity.sqrMagnitude > 0.000001f)
+                PlayFootstep();
         }
 
         private void OnDashStarted()
@@ -229,7 +215,6 @@ namespace ModularMovement
             // A selected dash counts even when a wall prevents it from travelling.
             if (!isActiveAndEnabled) return;
             RefreshMixerRouting();
-            pendingAnimationFootstep = false;
             // A dash cuts off this player's footstep tails, even when its own sound is muted.
             foreach (AudioSource footstepSource in footstepSources)
                 if (footstepSource != null) footstepSource.Stop();
@@ -246,6 +231,13 @@ namespace ModularMovement
             AudioSource source = GetSource(footstepSources, ref nextFootstepSource);
             if (!source.isActiveAndEnabled) return;
             PlaySound(source, clip, footstepVolume);
+        }
+
+        private void OnDashImpactReceived()
+        {
+            if (dashImpactClip == null || dashVolume <= 0f) return;
+            AudioSource source = GetSource(dashSources, ref nextDashSource);
+            if (source.isActiveAndEnabled) PlaySound(source, dashImpactClip, dashVolume);
         }
 
         private void PlaySound(AudioSource source, AudioClip clip, float volume)
@@ -302,6 +294,7 @@ namespace ModularMovement
             source.playOnAwake = false;
             source.loop = false;
             source.spatialBlend = 1f;
+            source.dopplerLevel = 0f;
             source.minDistance = 1f;
             source.maxDistance = 25f;
             source.outputAudioMixerGroup = outputMixerGroup;

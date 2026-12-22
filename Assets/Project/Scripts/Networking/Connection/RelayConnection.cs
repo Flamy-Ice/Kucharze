@@ -29,6 +29,7 @@ namespace ModularMovement
         public string Status { get; private set; } = "Ready";
         public bool IsBusy => busy || connecting;
         public bool IsListening => manager != null && manager.IsListening;
+        public event Action ConnectionFailed;
 
         private void Awake()
         {
@@ -109,6 +110,7 @@ namespace ModularMovement
                 JoinCode = "";
                 manager.Shutdown();
                 Status = "Connection failed: " + exception.Message;
+                ConnectionFailed?.Invoke();
             }
             finally
             {
@@ -123,6 +125,7 @@ namespace ModularMovement
             if (!connecting || Time.unscaledTime < connectionDeadline) return;
             Disconnect();
             Status = "Connection timed out. Check the code and try again.";
+            ConnectionFailed?.Invoke();
         }
 
         public void Disconnect()
@@ -144,9 +147,11 @@ namespace ModularMovement
         private void OnDisconnected(ulong clientId)
         {
             if (manager.IsServer || clientId != manager.LocalClientId) return;
+            bool failedToJoin = connecting;
             connecting = false;
             JoinCode = "";
             Status = "Disconnected from the host. " + manager.DisconnectReason;
+            if (failedToJoin) ConnectionFailed?.Invoke();
         }
 
         private void OnDisable() => Disconnect();

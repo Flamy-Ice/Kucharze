@@ -1,5 +1,27 @@
 # Wykonane sprawdzenia
 
+## 2026-12-22 — hover i kliknięcia w Options menu pauzy
+
+Play Mode w Unity 6000.6.3f1 potwierdził dźwięk hover w Main Menu i w Lobby otwartym bezpośrednio bez MenuUISounds. Nieaktywny przycisk pozostał cichy. Rzeczywisty raycast UI w pustym miejscu wewnątrz karty Options nie zamknął pauzy. Back wrócił do menu pauzy, a klik poza kartą wznowił grę. Sprawdzono także przypisanie klipu w pięciu scenach i cel raycastu karty we wszystkich czterech scenach z pauzą.
+
+## 2026-12-22 — markery kroków, kontakt dasha i przyciski HUD
+
+Unity 6000.6.3f1 załadowało układ Options ze wszystkich pięciu scen. Sprawdzono wspólny wiersz Fullscreen/VSync, położenie etykiet, klip przycisków i odwołania w panelu Recipes. W Play Mode dwa markery odtworzone w tej samej klatce uruchomiły dwa kroki przy żądaniu ruchu bez przemieszczenia, a bierne przesunięcie bez żądania pozostało ciche. Przyciski obu prefabów wyników odtworzyły klik bez uruchamiania Main Menu, w tym zaakceptowany przycisk blokowany w trakcie własnej akcji.
+
+W próbie host–gość przez lokalny Unity Transport dash gościa trafił hosta raz. Zasymulowana korekta modelu w środek kapsuły hosta zatrzymała się na jej granicy. Minimalny zaobserwowany odstęp poziomy środków wyświetlanych postaci wyniósł 0,840 m. Kompilacja z KUCHARZE_ONLINE przeszła. Próba nie mierzyła opóźnień Relay i nie obejmowała Androida.
+
+## 2026-12-22 — ciągłość muzyki, odliczanie i dash klienta
+
+Play Mode w tymczasowej kopii Unity 6000.6.3f1 potwierdził ciągłość tego samego źródła muzyki z Main Menu do Lobby, zatrzymanie muzyki po przejściu do restauracji, dźwięk zamknięcia menu, stany etykiety Jua od 3 do GO i jej ukrycie. Markery kroków dla ruchu na wprost i po skosie odtworzyły dźwięk przy zapisanym stanie ruchu bez przemieszczenia w klatce renderowania. Dla zablokowanego gracza efekt pozostał cichy. Sprawdzono wspólny klip sosów na wszystkich trzech scenach. Kompilacja skryptów ruchu, edytora i Assembly-CSharp przeszła z KUCHARZE_ONLINE.
+
+Host i klient połączyli się przez Unity Transport na adresie lokalnym. Po rzeczywistej kolizji serwer zarejestrował jedno trafienie, a właściciel odtworzył odepchnięcie przy wstrzymanej okresowej wysyłce checkpointów. Dash rozpoczęty u klienta dotarł do hosta przy wstrzymanej okresowej wysyłce wejścia. Próba nie mierzyła opóźnień na Relay. Weryfikacja odliczania obejmowała stany HUD w Play Mode; pełne przejście dwóch graczy od ekranu ładowania do rozpoczęcia rundy oraz Android pozostają niesprawdzone.
+
+## 2026-12-22 — dostawa audio do menu, lobby, gracza i restauracji
+
+Przeniesiono 24 klipy wraz z GUID-ami. Sprawdzono referencje w pięciu scenach i trzech prefabach oraz tożsamość folderu dostaw. FFmpeg odczytał wszystkie klipy. Szesnaście poddano obróbce, a zapis pozostałych ośmiu pozostał identyczny z wersją z Git. Przy progu −50 dB żaden efekt nie miał co najmniej 20 ms ciszy na początku. Kompilator z Unity 6000.6.3f1 skompilował PlayerMovementSystem3D, PlayerMovementSystem3D.Editor i Assembly-CSharp z KUCHARZE_ONLINE.
+
+Unity w trybie batch na tymczasowej kopii projektu zaimportowało 24 klipy i potwierdziło przypisania w pięciu scenach i trzech prefabach oraz zgodność profili audio z ustawieniami rzeczywistych stanowisk. Usunięto kopie użyte do sprawdzenia. Odsłuch w Play Mode, sesja Relay i Android pozostają niesprawdzone.
+
 ## 2026-12-14 — postprocessing lobby i restauracji
 
 W Unity 6000.6.3f1 sprawdzono globalne Volume, maski kamer i cztery aktywne efekty w lobby, Burgerze, Pizzy i Kebabie. Rendery przed i po wykonane pełną ścieżką renderowania URP w każdej z czterech scen potwierdziły zmianę obrazu. Obejrzano render każdej sceny po zmianie. Pierwsza próba uproszczonym żądaniem pojedynczej kamery nie odświeżała stosu Volume przy zmianie scen. Bez testu Play Mode, buildu i pomiarów Androida. Usunięto tymczasowy skrypt, rendery i logi.

@@ -31,7 +31,7 @@ RestaurantInteractionRules nadal jest jedynym miejscem zatwierdzającym transfer
 | 10 | RawMeatOnPlate | surowe mięso na pustym talerzu, bez dalszych dodatków |
 | 11 | BurntMeatOnPlate | spalone mięso na pustym talerzu, bez dalszych dodatków |
 
-ID 1/2/3 pozostają surowym/gotowym/spalonym mięsem. IngredientCatalog zawiera te jedenaście definicji oraz MagicBurger (ID 12) i MagicBurgerWithoutPlate (ID 13) z etapu polewania matchą. Bułka, mięso i burgery korzystają z [dostarczonych modeli](DeliveredModels.md#jedzenie-w-burgerowni--2026-12-14). Talerze korzystają z dotychczasowej geometrii. Prefaby wizualne nie mają colliderów ani NetworkObject. Wyświetlają je RestaurantItemView i RestaurantCarryAnimation.
+ID 1/2/3 pozostają surowym/gotowym/spalonym mięsem. IngredientCatalog zawiera te jedenaście definicji oraz MagicBurger (ID 12) i MagicBurgerWithoutPlate (ID 13) z etapu polewania matchą. Bułka, mięso i burgery korzystają z [dostarczonych modeli](DeliveredModels.md#jedzenie-w-burgerowni--2026-12-14). Czyste i brudne talerze korzystają z modeli Szymona opisanych w [dostawie](DeliveredModels.md). Prefaby wizualne nie mają colliderów ani NetworkObject. Wyświetlają je RestaurantItemView i RestaurantCarryAnimation.
 
 ## Budowanie własnych blatów i poziomów
 

@@ -9,6 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8430746005607147700}
+  - component: {fileID: 3513982024634427981}
   - component: {fileID: 4875897082775357365}
   m_Layer: 0
   m_Name: LowWall
@@ -255,7 +256,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: e4e801c1f47a28e4583e3213fc1c1997, type: 2}
+  - {fileID: 2100000, guid: ff542478e8c22e245bb28a4533d8a39e, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -279,3 +280,15 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!114 &3513982024634427981
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1262294931675379258}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1f2019b900ceca42bc6b9efbc1e05d1c, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::ModularMovement.RestaurantLowWall

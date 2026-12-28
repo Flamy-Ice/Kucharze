@@ -40,7 +40,7 @@ namespace ModularMovement
             if (dashCooldown != null) dashCooldown.Bind(localController != null ? localController.GetComponent<PlayerDash>() : null);
             if (pickupButton != null) pickupButton.interactable = target != null
                 && RestaurantInteractionRules.CanInteract(localController.GetComponent<RestaurantCarrier>(), target);
-            if (interactButton != null) interactButton.interactable = target != null
+            if (interactButton != null) interactButton.interactable = target != null && localController.TargetAllowsWork
                 && (target.TryGetComponent(out RestaurantDiningTable orderTable) && orderTable.CanTakeOrder
                 || target.TryGetComponent(out RestaurantPreparationStation availableWork) && availableWork.CanPrepare
                 && availableWork.CanWorkWith(localController.GetComponent<RestaurantCarrier>()));
@@ -50,6 +50,13 @@ namespace ModularMovement
             var input = localController.GetComponent<RestaurantInteractionInput>();
             string button = input != null ? input.ButtonHint : "E";
             string workButton = input != null ? input.WorkButtonHint : "F";
+            if (!localController.TargetAllowsWork)
+            {
+                prompt.text = target.Item.IsEmpty ? "Approach a station"
+                    : target.TryGetComponent(out RestaurantPreparationStation workAcrossWall) && workAcrossWall.IsWorking
+                        ? "Item is being prepared" : button + ": Pick up " + target.Item.Definition.DisplayName;
+                return;
+            }
             if (target.TryGetComponent(out RestaurantPreparationStation preparation)
                 && (target.Kind == RestaurantStationKind.Preparation || preparation.CanPrepare || preparation.IsWorking))
             {

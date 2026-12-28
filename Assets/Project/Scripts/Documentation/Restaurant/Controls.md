@@ -17,6 +17,8 @@ Przycisk podnoszenia jest dostępny wyłącznie wtedy, gdy bieżący stan rąk i
 
 **Praca** zaczyna się od razu po przytrzymaniu osobnego przycisku; nie ma opóźnienia rozpoznawania 0,18 s. Służy do krojenia, wałkowania, ugniatania, rozsmarowywania, polewania, zwijania, zbierania z rusztu i mycia. Najpierw odłóż składnik przyciskiem podnoszenia. Przycisk pracy sam niczego nie odkłada ani nie podnosi. Wyjątkiem wynikającym z przepisu pozostaje ruszt: po zakończeniu zbierania mięso trafia do rąk lub trzymanej pasującej tortilli. Zakończenie zwykłej pracy zostawia danie na stanowisku; odbierasz je osobnym przyciskiem.
 
+Przez **LowWall** i **DiningLowWall** można użyć podnoszenia pustymi rękami na zajętym blacie Counter lub Preparation. Nadal liczą się zasięg, kierunek spojrzenia, inne przeszkody i blokada stanowiska w trakcie pracy. Odkładanie i praca wymagają dojścia do blatu bez ściany po drodze.
+
 Puszczenie pracy, utrata zaznaczonego celu/zasięgu, utrata fokusu i blokada wejścia przerywają pracę. Sam ruch oraz przepychanie nie resetują postępu, dopóki ten sam obiekt pozostaje zaznaczony. Otwarcie menu nie pauzuje świata. Przytrzymany podczas blokady przycisk trzeba puścić i nacisnąć ponownie. Podnoszenie podczas własnej pracy najpierw ją przerywa; nie pozwala zabrać przedmiotu zajętego przez inną osobę.
 
 ## Mobile i lobby

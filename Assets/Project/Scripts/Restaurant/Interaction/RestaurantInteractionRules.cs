@@ -12,8 +12,19 @@ namespace ModularMovement
         internal static RestaurantItem CreateItem(RestaurantItemDefinition definition) => definition != null
             ? new RestaurantItem(nextItemIdentifier++, definition) : default;
 
-        public static bool CanReach(RestaurantCarrier carrier, RestaurantStation station)
+        public static bool CanReach(RestaurantCarrier carrier, RestaurantStation station) =>
+            CanReach(carrier, station, false, out _);
+
+        internal static bool CanReachForInteraction(RestaurantCarrier carrier, RestaurantStation station, out bool canReachForWork)
         {
+            bool pickingUpFromCounter = carrier != null && station != null && carrier.Item.IsEmpty && !station.Item.IsEmpty
+                && (station.Kind == RestaurantStationKind.Counter || station.Kind == RestaurantStationKind.Preparation);
+            return CanReach(carrier, station, pickingUpFromCounter, out canReachForWork);
+        }
+
+        private static bool CanReach(RestaurantCarrier carrier, RestaurantStation station, bool pickingUpFromCounter, out bool canReachForWork)
+        {
+            canReachForWork = false;
             if (carrier == null || station == null || station.ServiceStopped || !carrier.isActiveAndEnabled || !station.isActiveAndEnabled
                 || carrier.gameObject.scene != station.gameObject.scene) return false;
             Vector3 delta = station.InteractionPoint - carrier.transform.position;
@@ -25,21 +36,28 @@ namespace ModularMovement
             RaycastHit[] hits = count == reachHits.Length
                 ? Physics.RaycastAll(carrier.transform.position, delta.normalized, delta.magnitude, ~0, QueryTriggerInteraction.Ignore) : reachHits;
             if (hits != reachHits) count = hits.Length;
+            bool reachedOverLowWall = false;
             for (int index = 0; index < count; index++)
             {
                 RaycastHit hit = hits[index];
                 if (hit.collider.GetComponentInParent<RestaurantCarrier>() != null
                     || hit.collider.TryGetComponent<RestaurantGuestBody>(out _)
                     || hit.transform.IsChildOf(station.transform)) continue;
+                if (pickingUpFromCounter && hit.collider.GetComponentInParent<RestaurantLowWall>() is { isActiveAndEnabled: true })
+                {
+                    reachedOverLowWall = true;
+                    continue;
+                }
                 return false;
             }
+            canReachForWork = !reachedOverLowWall;
             return true;
         }
 
         // Read-only availability for HUDs, including replicas; the server still validates every commit.
         public static bool CanInteract(RestaurantCarrier carrier, RestaurantStation station)
         {
-            if (!CanReach(carrier, station)) return false;
+            if (!CanReachForInteraction(carrier, station, out _)) return false;
             var held = carrier.Item;
             if (station.TryGetComponent(out RestaurantPreparationStation preparation) && preparation.IsWorking
                 && !preparation.IsWorkedBy(carrier)
@@ -82,7 +100,7 @@ namespace ModularMovement
 
         public static bool TryInteract(RestaurantCarrier carrier, RestaurantStation station)
         {
-            if (!CanReach(carrier, station) || !carrier.HasAuthority || !station.HasAuthority) return false;
+            if (!CanReachForInteraction(carrier, station, out _) || !carrier.HasAuthority || !station.HasAuthority) return false;
             if (station.TryGetComponent(out RestaurantPreparationStation preparation) && preparation.IsWorking) return false;
             RestaurantItem held = carrier.Item;
             uint revision = station.Revision;

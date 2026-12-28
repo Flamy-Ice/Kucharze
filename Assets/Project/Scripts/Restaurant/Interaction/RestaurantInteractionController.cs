@@ -22,6 +22,7 @@ namespace ModularMovement
         private bool requestedWork;
         private float nextHoldRequest;
         public RestaurantStation Target { get; private set; }
+        public bool TargetAllowsWork { get; private set; }
         public bool CanRequest => isActiveAndEnabled && (requester == null || requester.CanRequest)
             && (movementInput == null || movementInput.InputEnabled);
         private void Awake() { carrier = GetComponent<RestaurantCarrier>(); movementInput = GetComponent<PlayerInputActions>(); preparation = GetComponent<RestaurantPreparationAction>(); }
@@ -29,6 +30,7 @@ namespace ModularMovement
         private void Update()
         {
             Target = null;
+            TargetAllowsWork = false;
             if (!CanRequest) { CancelInteraction(); return; }
             float bestDistance = float.PositiveInfinity;
             foreach (RestaurantStation station in RestaurantStation.Active)
@@ -36,9 +38,10 @@ namespace ModularMovement
                 if (station == null) continue;
                 float distance = (station.transform.position - transform.position).sqrMagnitude;
                 if (distance >= bestDistance) continue;
-                if (!RestaurantInteractionRules.CanReach(carrier, station)) continue;
+                if (!RestaurantInteractionRules.CanReachForInteraction(carrier, station, out bool canReachForWork)) continue;
                 bestDistance = distance;
                 Target = station;
+                TargetAllowsWork = canReachForWork;
             }
             UpdateHeldInteraction();
         }
@@ -61,14 +64,15 @@ namespace ModularMovement
         private void UpdateHeldInteraction()
         {
             if (!held || preparation == null) return;
-            if (pressedStation != null && Target == pressedStation && pressedStation.TryGetComponent(out RestaurantDiningTable table) && table.CanTakeOrder)
+            if (TargetAllowsWork && pressedStation != null && Target == pressedStation
+                && pressedStation.TryGetComponent(out RestaurantDiningTable table) && table.CanTakeOrder)
             {
                 if (Time.unscaledTime < nextHoldRequest) return;
                 nextHoldRequest = Time.unscaledTime + .1f;
                 preparation.RequestHold(pressedStation, true);
                 return;
             }
-            if (pressedStation == null || Target != pressedStation
+            if (!TargetAllowsWork || pressedStation == null || Target != pressedStation
                 || !pressedStation.TryGetComponent(out RestaurantPreparationStation work) || !work.CanPrepare || !work.CanWorkWith(carrier))
             {
                 if (requestedWork) { preparation.RequestHold(null, false); requestedWork = false; }

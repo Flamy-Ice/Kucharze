@@ -2,7 +2,7 @@
 
 Wspólny system Preparation obsługuje również wałkowanie, pomidor, ser i czekoladę w osobnej scenie Pizza oraz mycie talerzy. Przepisy wariantowe zachowują talerz przy polewaniu. Ser do pizzy dodajemy dopiero po zakończeniu rozsmarowywania pomidora. Szczegóły: [Pizza.md](Pizza.md).
 
-Stanowisko **MatchaStation** ma niewyczerpany zapas matchy w stałym dzbanku. Zgodnie z wybranym przez użytkownika wariantem nie nosimy osobnej porcji matchy: odkładamy burgera na stanowisko i pracujemy przy nim. Obsługę gości i mycie naczyń opisuje [Dining.md](Dining.md).
+Stanowisko **MatchaStation** ma niewyczerpany zapas matchy w pompie na blacie. Zgodnie z wybranym przez użytkownika wariantem nie nosimy osobnej porcji matchy: odkładamy burgera na stanowisko i pracujemy przy nim. Obsługę gości i mycie naczyń opisuje [Dining.md](Dining.md).
 
 ## Obsługa
 
@@ -28,7 +28,7 @@ Na pustym stanowisku można przechowywać i odbierać każdy przedmiot, także s
 
 ## Własny poziom i sprawdzanie
 
-W Equipment kafelka wybierz `Assets/Project/Gameplay/Restaurant/Definitions/MatchaStation.asset`. Przepis i czas ustawiasz w `MatchaPreparation.asset`. Wygląd dzbanka to osobny `MatchaJug.prefab`, a burgerów `MagicBurger.prefab` i `MagicBurgerWithoutPlate.prefab`. Modele są placeholderami bez colliderów jedzenia.
+W Equipment kafelka wybierz `Assets/Project/Gameplay/Restaurant/Definitions/MatchaStation.asset`. Przepis i czas ustawiasz w `MatchaPreparation.asset`. Model pompy F_MatchaPump_03 jest w prefabie `Project/Gameplay/Restaurant/Shared/Prefabs/MatchaJug.prefab`. Pompa ma jednakową skalę na osiach X, Y i Z, dzięki czemu zachowuje proporcje modelu. Wylot pompy kończy się nad punktem odkładania, a Matcha Stream pokazuje polewanie podczas pracy. Prefaby `MagicBurger.prefab` i `MagicBurgerWithoutPlate.prefab` zawierają modele jedzenia bez colliderów.
 
 **Tools > Kucharze > Restaurant > Prepare Ingredient Interaction** aktualizuje Burger oraz osobny prototyp online, przypina komponenty pracy do obu lokalnych graczy i prefabu sieciowego. Dodaje jedno stanowisko zamiast skrajnego dostępnego interaktywnego blatu w tylnym rzędzie; kolejny przebieg nie duplikuje stanowiska. Usuwa wcześniejszą postać demonstracyjną i jej osobne assety podglądu. Normalny wybór poziomów lobby nie jest zmieniany. Host i klienci muszą używać aktualnego wspólnego buildu — doszły nowe wiadomości i stany sieciowe.
 

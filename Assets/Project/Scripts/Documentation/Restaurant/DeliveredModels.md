@@ -1,5 +1,20 @@
 # Dostarczone modele restauracji
 
+## Dostawa Szymona — 2026-12-28
+
+| Asset | Zastosowanie |
+|---|---|
+| F_Bin_01 / M_Bin_01 | 3 kosze w Burgerze, po 1 w Pizzy i Kebabie |
+| F_Chair_02 / M_Chair_01 | 4 krzesła przy stolikach w Burgerze, po 3 w Pizzy i Kebabie |
+| F_MatchaPump_03 / M_MatchaPump_01 | 2 pompy na blatach MatchaStation w Burgerze, z wylotami nad istniejącymi punktami odkładania |
+| F_Plate_01 / M_Plate_01 | Czyste talerze na stojakach i pod daniami we wszystkich trzech restauracjach |
+| F_DirtyPlate_01 / M_DirtyPlate_01 | Brudny talerz po jedzeniu lub wyrzuceniu posiłku, także podczas noszenia i mycia |
+| M_WallsKitchen_01 / M_WallsDining_01 | Lica ścian kuchni oraz sali, werandy i przegrody we wszystkich trzech restauracjach |
+
+Modele, materiały i tekstury przeniesiono z dostawy do `Project/Models/Environment/Szymon` z zachowaniem GUID-ów. Prefaby talerzy, stojaków, kosza i matchy są w odpowiednich folderach `Project/Gameplay/Restaurant`. Talerze korzystają z odrębnych materiałów grafika, a mapy metaliczności i gładkości importują się liniowo. Scena Szymon pozostaje podglądem dostawy.
+
+Prefab stołu zachowuje punkt siedzenia i dotychczasowe collidery, a pompa korzysta z istniejącego strumienia. Wymiary kolizji ścian i ich górne listwy są zachowane. Kafelki sali i werandy wskazują warianty DiningHighWall, DiningSideWall i DiningLowWall w Inspectorze. Rozmiary i ustawienia prefabów opisuje [budowanie restauracji](../LevelBuilding/README.md).
+
 ## Jedzenie w burgerowni — 2026-12-14
 
 Definicje jedzenia w `burgerlevels` korzystają z nowych FBX w wariantach z talerzem i bez talerza.

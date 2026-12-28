@@ -1,5 +1,23 @@
 # Wykonane sprawdzenia
 
+## 2026-12-28 — usunięcie starych materiałów restauracji
+
+Usunięto pięć nieużywanych materiałów placeholderów i ich pliki .meta po podmianie naczyń, koszy i pomp. Przed usunięciem jedynym wystąpieniem każdego z pięciu GUID-ów był jego własny plik .meta. Po usunięciu wyszukiwanie w Assets, ProjectSettings i Packages nie znalazło żadnego z tych GUID-ów. Sprawdzenie statyczne.
+
+## 2026-12-28 — proporcje pomp i podnoszenie przez niskie ściany
+
+Unity 6000.6.3f1 zweryfikowało obie pompy w Burgerze. Mają jednakową skalę XYZ, stoją na blatach, a podgląd Direct3D 11 pokazał strumień pod wylotem. W zapisanych scenach potwierdzono 15 niskich ścian w Burgerze i po 19 w Pizzy oraz Kebabie. Każda zachowuje barierę kolizji 2,48 m.
+
+Po zmniejszeniu skali pomp z 4,25 do 3,9 sprawdzono statycznie 879 wierzchołków modelu FBX i zapisane ustawienie obu stanowisk w Burgerze. Obliczony minimalny odstęp od krawędzi listew bocznych wynosi około 2 cm. Dolny koniec strumienia i punkt odkładania zachowały położenie. Korekta skali nie była ponownie sprawdzana w Play Mode.
+
+W lokalnym Play Mode pustymi rękami podniesiono przedmiot z blatu Counter przez LowWall i z blatu Preparation przez DiningLowWall. Sprawdzono brak odkładania i dostępu do pracy przez ścianę, blokadę przez SideWall, HighWall i dodatkową przeszkodę, zasięg, kierunek, autorytet oraz próbę pobrania tego samego talerza przez drugiego gracza. Test używał dwóch lokalnych instancji RestaurantCarrier. Relay i Android pozostają niesprawdzone.
+
+## 2026-12-28 — modele i materiały Szymona w restauracjach
+
+Unity 6000.6.3f1 otworzyło wszystkie trzy sceny i potwierdziło 5 koszy, 10 krzeseł, 2 pompy, 30 miejsc na modele talerzy w stojakach oraz materiały na 151 odcinkach ścian. Zapisane pozycje i parametry colliderów ścian odpowiadają poprzedniemu układowi. W podglądzie Direct3D 11 sprawdzono pokój Burgera, osadzenie krzesła, wylot pompy nad burgerem i różnice między czystym a brudnym talerzem.
+
+W lokalnym Play Mode kucharz testowy w każdej restauracji pobrał i oddał czysty talerz. Zapasy i widoczne naczynia zmieniały się 6 → 5 → 6. Sprawdzono unikalność GUID-ów i zgodność wdrożonych plików z weryfikowaną kopią. Próba nie obejmowała sesji Relay ani urządzenia z Androidem.
+
 ## 2026-12-22 — wygląd kafelków restauracji
 
 Unity 6000.6.3f1 zaimportowało materiał i graf bez błędów shadera. Materiał odczytały renderery w Burgerze (52), Pizzy (58) i Kebabie (58). Porównano ujęcia 960 × 540 z zapisanej kamery Pizzy w Direct3D12. Nowy wzór ma większe, wyraźne kafelki, równe fugi i mniej widoczne odblaski. Test wykonano w edytorze, bez Play Mode i bez urządzenia z Androidem.

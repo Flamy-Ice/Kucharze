@@ -22,10 +22,10 @@ Każda restauracja obsługuje profile 3/4/5 minut z `Project/Gameplay/Restaurant
 - `Project/Gameplay/UI`, `Project/MainMenu`: dostarczone grafiki HUD/menu oraz dźwięki.
 - `Project/MainMenu/Audio`: muzyka i klipy przycisków menu głównego. `Project/Gameplay/UI/Audio`: otwieranie menu gry. `Project/Lobby/Audio`: sygnały połączenia i startu poziomu.
 - `Project/Scripts/Player/Audio/Clips`: kroki, dash i uderzenie dasha w prefabie LobbyPlayer. `Project/Gameplay/Restaurant/Audio`: dźwięki stanowisk pracy.
-- `Project/Models/Environment`, `Project/Models/Food/Burger`, `Project/textures`, `Project/Shared/Characters`: używane modele, tekstury, materiały i animacje zespołu.
+- `Project/Models/Environment`, `Project/Models/Food/Burger`, `Project/textures`, `Project/Shared/Characters`: używane modele, tekstury, materiały i animacje zespołu. Dostawa kosza, krzesła, pompy, talerzy i materiałów ścian znajduje się w `Project/Models/Environment/Szymon`.
 - `Project/Shared/UI`: fonty, materiały i shadery, w tym źródło rozmycia menu.
 - `Project/Shared/Networking/DefaultNetworkPrefabs.asset`: produkcyjna lista prefabów wykrywana również przez ustawienia Netcode.
-- `Project/Placeholders`: nadal używane tymczasowe jedzenie, krzesła, podłogi, ściany, elementy lobby i oprawa UI. `UI/Results/Prefabs` zawiera GameOverScreen i VictoryScreen; usunięto ich osobne sceny podglądu, ale nie prefaby używane przez grę.
+- `Project/Placeholders`: nadal używane tymczasowe jedzenie, podłogi, geometrię ścian, elementy lobby i oprawa UI. `UI/Results/Prefabs` zawiera GameOverScreen i VictoryScreen; usunięto ich osobne sceny podglądu, ale nie prefaby używane przez grę.
 - `Project/Settings/BuildProfiles`: Windows i Android ze wspólną listą pięciu scen.
 - `Project/Tutaj wstawic prosze`: zachowane miejsce dostaw zespołu.
 - `Unity`, `ThirdParty`: zasoby silnika, TMP, renderowanie i biblioteki dostawców; nie usuwano ich na podstawie samego braku użycia w scenie.

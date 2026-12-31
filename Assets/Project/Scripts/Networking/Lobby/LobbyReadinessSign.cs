@@ -1,38 +1,31 @@
 #if KUCHARZE_ONLINE
+using TMPro;
 using Unity.Netcode;
 using UnityEngine;
 
 namespace ModularMovement
 {
-    // Displays the server's ready-player count and start countdown on the room sign.
-    [DisallowMultipleComponent, RequireComponent(typeof(TextMesh))]
+    // Shows the selected level and the server's ready-player count on the lobby noticeboard.
+    [DisallowMultipleComponent, RequireComponent(typeof(TextMeshPro))]
     public sealed class LobbyReadinessSign : MonoBehaviour
     {
-        private TextMesh label;
+        private TMP_Text label;
         private LobbyConnectionView view;
-        private string lastText;
 
-        private void Awake() => label = GetComponent<TextMesh>();
+        private void Awake() => label = GetComponent<TextMeshPro>();
 
         private void LateUpdate()
         {
+            if (label == null) return;
             if (view == null && NetworkManager.Singleton != null)
                 view = NetworkManager.Singleton.GetComponent<LobbyConnectionView>();
             LobbySession session = view != null ? view.Session : null;
-            int total = session != null ? session.PlayerCount : 0;
+            int total = Mathf.Max(LobbySession.MinimumPlayers, session != null ? session.PlayerCount : 0);
             int ready = session != null ? session.ReadyCount : 0;
-            string status = session == null || !session.HasSelectedLevel ? "HOST: SELECT A LEVEL"
-                : total < 2 ? "2 PLAYERS MINIMUM" : "STEP INSIDE";
-            if (session != null)
-            {
-                if (session.IsLoading) status = "LOADING...";
-                else if (!string.IsNullOrEmpty(session.Error)) status = "LEAVE AND RE-ENTER";
-                else if (session.SecondsRemaining > 0) status = "STARTING IN " + session.SecondsRemaining + "...";
-            }
-            string text = "READY ROOM\n" + ready + "/" + total + " READY\n" + status;
-            if (lastText == text) return;
-            lastText = text;
-            label.text = text;
+            LobbyLevelSelection selection = session != null ? session.LevelSelection : null;
+            string level = selection != null && selection.HasSelection ? selection.GetTitle(selection.SelectedIndex) : "None";
+            string text = "Selected: " + level + "\n" + ready + "/" + total + " ready";
+            if (label.text != text) label.text = text;
         }
     }
 }

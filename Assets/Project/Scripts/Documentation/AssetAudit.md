@@ -103,3 +103,7 @@ Pierwotne zbiorcze usuwanie zostało odrzucone przez automatyczną kontrolę ze 
 - Usunięto tekstury `LowPollyBunCasket_DefaultMaterial_MaskMap.png` i `LowPollyBunCasket_DefaultMaterial_Normal.png` z folderu tekstur burgera. Materiały i importery FBX nie odwoływały się do tych plików. Zachowano mapę koloru koszyka, materiały przypisywane przez importery, osobny model polewy matcha i cały katalog `Placeholders`.
 - Usunięto wpis globalnych akcji Input System wskazujący nieistniejący asset. Sceny i prefab gracza korzystają z odrębnych przypisań. Profile Windows i Android nadal współdzielą kolejność pięciu scen.
 - Dwa RPC ekranu wyników przeszły na aktualny zapis `RpcInvokePermission.Everyone`. Serwer nadal sprawdza nadawcę i stan rundy przed przyjęciem żądania.
+
+## Placeholdery lobby — 2026-12-31
+
+Usunięto `Project/Placeholders/Lobby/Prefabs/Architecture.prefab` i 19 materiałów dawnej geometrii, umeblowania oraz kolorów pokojów. Usunięto odpowiadające pliki `.meta` i dwa opróżnione katalogi. Materiał `WallCap.mat` obsługuje prefaby ścian restauracji, `LobbyCode.mat` ma odwołania w HUD-ach scen, a zasoby postaci są używane przez `LobbyPlayer` i `GuestModel`.

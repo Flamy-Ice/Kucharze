@@ -1,5 +1,29 @@
 # Wykonane sprawdzenia
 
+## 2026-12-31 — porządki w placeholderach lobby
+
+Usunięto prefab dawnej architektury lobby i 19 materiałów z ich plikami `.meta`. Przed usunięciem sprawdzono odwołania do GUID-ów w Assets, ProjectSettings i Packages oraz użycie ścieżek w kodzie i konfiguracji. Po usunięciu wyszukiwanie nie znalazło żadnego z usuniętych GUID-ów. Sprawdzenie statyczne.
+
+## 2026-12-31 — podświetlenie okręgów gotowości
+
+W Unity 6000.6.3f1 podgląd Direct3D 11 pokazał jasnozielone obręcze pod dwiema postaciami. W dwóch instancjach Play Mode połączonych lokalnym Unity Transport sprawdzono podświetlenie samotnego hosta, stan dla dołączającego klienta, zmianę okręgu przy tej samej liczbie gotowych i wspólne zajęcie jednego okręgu. Po zejściu lub rozłączeniu obręcz gasła. Wyłączenie widoku ukryło obręcze, a ponowne włączenie odtworzyło stan serwera. Test ustawiał postacie programowo i obejmował lokalne połączenie Windows.
+
+## 2026-12-31 — okręgi gotowości w lobby
+
+Unity 6000.6.3f1 sprawdziło zgodność czterech znaczników z geometrią zielonych okręgów, punkty przy brzegu, odstępy na dywanie i zakres wysokości. Sprawdzono starszą strefę prostokątną w układzie bez znaczników. W Play Mode samotny host widział `0/2 ready` poza okręgiem i `1/2 ready` po jego zajęciu. Odliczanie pozostało zatrzymane.
+
+W dwóch instancjach Unity Play Mode połączonych lokalnie przez Unity Transport ta sama tarcza dla dwóch postaci liczyła się jako jedno miejsce. Osobne okręgi uruchomiły pięciosekundowe odliczanie. Zejście na dywan zresetowało czas i przywróciło `1/2 ready` również na tablicy klienta. Po ponownym zajęciu osobnych okręgów obaj uczestnicy załadowali Burger Easy. Test ustawiał pozycje postaci programowo. Relay i Android pozostały poza zakresem próby.
+
+## 2026-12-30 — podświetlenie i tablica lobby
+
+W Unity 6000.6.3f1 w Play Mode lokalny host wybrał kolejno dziewięć poziomów. Za każdym razem świeciło wyłącznie wnętrze aktualnego pola, a obręcz zachowała kolor materiału. Tablica w czcionce Jua pokazała brak wyboru, wybrane nazwy oraz zmianę `0/1 ready` na `1/1 ready` po wejściu na podest. Sprawdzono czcionkę wszystkich tytułów, usunięcie podpisów pokojów i kadry Direct3D 11 w proporcjach 4:3 i 16:9.
+
+## 2026-12-30 — dostarczona oprawa lobby
+
+Unity 6000.6.3f1 zaimportowało `F_Lobby_01` z materiałami zespołu. Podglądy Direct3D 11 w proporcjach 16:9 i 9:4 objęły wszystkie pokoje, tablicę, pady i podest. Próbkowanie kolizji z promieniem, wysokością i progiem kapsuły kucharza wykazało przejścia z czterech pokojów do dziewięciu padów i czterech miejsc gotowości. Sprawdzono indeksy padów, granice gotowości, unikalność GUID-ów oraz referencję do FBX w scenie grafików.
+
+Dwa tymczasowe procesy Windows połączono lokalnie przez Unity Transport. Postacie ruszyły z osobnych pokojów przez normalny PlayerMotor. Samotny host wybrał Burger Easy i nie wystartował z podestu. Wejście klienta na inny pad nie zmieniło wyboru hosta. Wyjście klienta z podestu wyzerowało odliczanie. Ponowne wejście załadowało restaurację obu graczom, a wspólny powrót umieścił ich w przydzielonych pokojach. Test używał podanego programowo wejścia kierunkowego, bez Relay i urządzenia z Androidem.
+
 ## 2026-12-28 — usunięcie starych materiałów restauracji
 
 Usunięto pięć nieużywanych materiałów placeholderów i ich pliki .meta po podmianie naczyń, koszy i pomp. Przed usunięciem jedynym wystąpieniem każdego z pięciu GUID-ów był jego własny plik .meta. Po usunięciu wyszukiwanie w Assets, ProjectSettings i Packages nie znalazło żadnego z tych GUID-ów. Sprawdzenie statyczne.

@@ -11,11 +11,12 @@ namespace ModularMovement
     [RequireComponent(typeof(NetworkObject), typeof(LobbyLevelSelection))]
     public sealed class LobbySession : NetworkBehaviour
     {
+        internal const int MinimumPlayers = 2;
         private const double RoundCountdownSeconds = 3;
         [SerializeField] private string lobbyScene;
         [SerializeField, Tooltip("Legacy destination used to seed Level 1 during editor setup. Players still need to select it.")]
         private string gameScene;
-        [SerializeField, Min(0.1f), Tooltip("Time everyone must stay inside the start zone, in seconds.")]
+        [SerializeField, Min(0.1f), Tooltip("Time everyone must remain ready before the level starts, in seconds.")]
         private float readySeconds = 5f;
         private readonly NetworkVariable<int> total = new NetworkVariable<int>();
         private readonly NetworkVariable<int> ready = new NetworkVariable<int>();
@@ -25,9 +26,11 @@ namespace ModularMovement
         private readonly NetworkVariable<double> roundStartTime = new NetworkVariable<double>();
         private readonly NetworkVariable<FixedString128Bytes> error = new NetworkVariable<FixedString128Bytes>();
         private readonly NetworkVariable<FixedString64Bytes> joinCode = new NetworkVariable<FixedString64Bytes>();
+        private readonly NetworkVariable<uint> readySpotMask = new NetworkVariable<uint>();
         private readonly LobbyRoomAssignments rooms = new LobbyRoomAssignments();
         private readonly LobbyHostLevelSelector hostLevelSelector = new LobbyHostLevelSelector();
         private readonly List<PlayerMovementResolver> pausedMovement = new List<PlayerMovementResolver>();
+        private readonly HashSet<int> occupiedReadySpots = new HashSet<int>();
         private LobbyLayout layout;
         private LobbyLevelZones levelZones;
         private LobbyLevelSelection levelSelection;
@@ -39,10 +42,12 @@ namespace ModularMovement
         public bool IsLobby => inLobby.Value;
         public bool IsLoading => loading.Value;
         public double RoundStartTime => roundStartTime.Value;
-        public bool CanStartRestaurant => IsSpawned && !IsLoading && !IsLobby && PlayerCount >= 2
+        public bool CanStartRestaurant => IsSpawned && !IsLoading && !IsLobby && PlayerCount >= MinimumPlayers
             && RoundStartTime > 0 && NetworkManager.ServerTime.Time >= RoundStartTime;
         public int PlayerCount => total.Value;
         public int ReadyCount => ready.Value;
+        internal bool IsReadySpotOccupied(int index)
+            => index >= 0 && index < 32 && (readySpotMask.Value & (1u << index)) != 0;
         public string Error => error.Value.ToString();
         public string JoinCode => joinCode.Value.ToString();
         public string LobbyScenePath => lobbyScene;
@@ -100,7 +105,7 @@ namespace ModularMovement
             {
                 string scene = pendingScene;
                 pendingScene = null;
-                if (scene != lobbyScene && total.Value < 2) scene = lobbyScene;
+                if (scene != lobbyScene && total.Value < MinimumPlayers) scene = lobbyScene;
                 BeginSceneChange(scene);
                 return;
             }
@@ -109,7 +114,7 @@ namespace ModularMovement
             rooms.PlacePlayers(NetworkManager, layout);
             if (!inLobby.Value)
             {
-                if (total.Value < 2) ReturnToLobby();
+                if (total.Value < MinimumPlayers) ReturnToLobby();
                 if (CanStartRestaurant && !resultPaused) RestoreMovement();
                 return;
             }
@@ -119,12 +124,9 @@ namespace ModularMovement
                 deadline.Value = 0;
                 error.Value = default;
             }
-            int inside = 0;
-            foreach (NetworkClient client in NetworkManager.ConnectedClientsList)
-                if (client.PlayerObject != null && client.PlayerObject.IsSpawned && layout != null
-                    && layout.Contains(client.PlayerObject.transform.position)) inside++;
-            ready.Value = inside;
-            if (total.Value < 2 || total.Value > 4 || inside != total.Value || !HasSelectedLevel)
+            ready.Value = CountReadyPlayers(out uint spotMask);
+            readySpotMask.Value = spotMask;
+            if (total.Value < MinimumPlayers || total.Value > 4 || ready.Value != total.Value || !HasSelectedLevel)
             {
                 deadline.Value = 0;
                 error.Value = default;
@@ -133,6 +135,27 @@ namespace ModularMovement
             if (error.Value.Length > 0) return;
             if (deadline.Value <= 0) deadline.Value = NetworkManager.ServerTime.Time + readySeconds;
             if (NetworkManager.ServerTime.Time >= deadline.Value) BeginSceneChange(levelSelection.SelectedScenePath);
+        }
+
+        private int CountReadyPlayers(out uint spotMask)
+        {
+            spotMask = 0;
+            if (layout == null) return 0;
+            occupiedReadySpots.Clear();
+            int count = 0;
+            foreach (NetworkClient client in NetworkManager.ConnectedClientsList)
+            {
+                NetworkObject player = client.PlayerObject;
+                if (player == null || !player.IsSpawned) continue;
+                if (!layout.TryGetReadySpot(player.transform.position, out int spot)) continue;
+                if (spot >= 0)
+                {
+                    if (!occupiedReadySpots.Add(spot)) continue;
+                    if (spot < 32) spotMask |= 1u << spot;
+                }
+                count++;
+            }
+            return count;
         }
 
         private void BeginSceneChange(string scene)
@@ -153,6 +176,7 @@ namespace ModularMovement
             inLobby.Value = destinationLobby;
             roundStartTime.Value = 0;
             loading.Value = true;
+            readySpotMask.Value = 0;
             error.Value = default;
             PauseMovement();
         }

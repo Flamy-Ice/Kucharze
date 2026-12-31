@@ -17,6 +17,7 @@ Każda restauracja obsługuje profile 3/4/5 minut z `Project/Gameplay/Restaurant
 ## Zasoby
 
 - `Project/Lobby/Prefabs`: produkcyjne postacie, kamera i konfiguracja sesji/połączenia.
+- `Project/Lobby/Art`: model `F_Lobby_01.fbx`, materiały i tekstury używane w produkcyjnym Lobby oraz podglądzie zespołu w `Project/Scenes/Debug/Szymon.unity`. `LevelPadSelected.mat` nadaje jasnozielony kolor wnętrzu wybranego pola i zajętym obręczom `ReadySpotRing.asset`.
 - `Project/Gameplay/LevelBuilding`: używane definicje kafelków, podłóg, ścian i wyposażenia.
 - `Project/Gameplay/Restaurant`: przepisy, składniki, stacje, animacje interakcji i profile obsługi; dostarczone modele mają tu funkcjonalne prefaby.
 - `Project/Gameplay/UI`, `Project/MainMenu`: dostarczone grafiki HUD/menu oraz dźwięki.
